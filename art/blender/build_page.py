@@ -88,6 +88,7 @@ pre#preview { white-space:pre-wrap; background:var(--bg); border:1px solid var(-
 <h1>Rawe Ceek: art proposals</h1>
 <p class="muted">RW.ART.PROPOSALS. Pick one option in each question; every comment box is optional. Then copy or save your answers at the end and paste them back. Your picks are kept in this browser until you send them.</p>
 <div class="notice">Fan-made and unofficial. Brick-style art drawn for this app: colours, shapes and numbers only, with no team, series or toy-maker logos or wordmarks. The cars and heads are Blender renders (Eevee, 24 samples); the icons are SVG.</div>
+<div class="notice"><b>The brick cars are superseded.</b> You said on 26 Nov that the cars should look like the real cars, as drawings, not Lego. A separate item (RW.CARS.DESIGN) draws four styles of the real cars in SVG next. The brick cars stay on this page only to show the colours and the WEC tile choice: your answers to questions 3, 4 and 5 carry over to those drawings. Question 2 now picks the look of Charles's head for the floating button.</div>
 
 <section class="q" id="menu">
   <h2>In the app: the series menu with your current picks</h2>
@@ -96,7 +97,7 @@ pre#preview { white-space:pre-wrap; background:var(--bg); border:1px solid var(-
     <div class="phone light" data-phone></div>
     <div class="phone" data-phone></div>
   </div>
-  <p class="mocknote">The backgrounds here are abstract stand-ins for the faded pictures; the corner pictures are a separate item (RW.CORNERS.REVIEW).</p>
+  <p class="mocknote">The backgrounds here are abstract stand-ins for the faded pictures; the corner pictures are a separate item (RW.CORNERS.REVIEW). The brick cars in the tiles will be replaced by the drawn cars of RW.CARS.DESIGN.</p>
 </section>
 
 <section class="q" data-q="icon">
@@ -109,8 +110,8 @@ pre#preview { white-space:pre-wrap; background:var(--bg); border:1px solid var(-
 </section>
 
 <section class="q" data-q="look">
-  <h2><span class="qnum">2</span>Which look for the cars and the head?</h2>
-  <p class="muted">Four ways to build the brick-style replicas. Each look is previewed with the F1 car in Ferrari colours and Charles's head, with the rest of the set below it.</p>
+  <h2><span class="qnum">2</span>Which look for Charles's head (the floating button)?</h2>
+  <p class="muted">Four ways to build the brick-style head. Pick by the head on the right of each card: it becomes the floating button. The cars beside it are the superseded brick cars, kept only as a record of each look.</p>
   <div class="cards two" id="lookcards"></div>
   <div class="choices" data-name="look"></div>
   <label class="clabel" for="c-look">Comment on the look (optional)</label>
@@ -119,7 +120,7 @@ pre#preview { white-space:pre-wrap; background:var(--bg); border:1px solid var(-
 
 <section class="q" data-q="f2f3">
   <h2><span class="qnum">3</span>F2 and F3 colours: keep your answer?</h2>
-  <p class="muted">You answered F2 blue and F3 orange. Here they are next to the research's other options, in the look you picked (A until you pick). Shown in the menu preview above.</p>
+  <p class="muted">You answered F2 blue and F3 orange. Here they are next to the research's other options, in the look you picked (A until you pick). Shown in the menu preview above. The colours carry over to the drawn cars of RW.CARS.DESIGN.</p>
   <div class="cards four">
     <div class="card"><h3>F2 blue</h3><p class="muted"><span class="sw" style="background:#1C5FD8"></span>#1C5FD8, white and black</p><img class="render" data-img="{look}-f2" alt="F2 car in blue"></div>
     <div class="card"><h3>F2 red (Prema-style)</h3><p class="muted"><span class="sw" style="background:#D50032"></span>#D50032, white and black</p><img class="render" data-img="{look}-f2alt" alt="F2 car in red"></div>
@@ -133,7 +134,7 @@ pre#preview { white-space:pre-wrap; background:var(--bg); border:1px solid var(-
 
 <section class="q" data-q="fe">
   <h2><span class="qnum">4</span>Formula E: which colour for the GEN4 car?</h2>
-  <p class="muted">Formula E is the sixth series. The car is the current GEN4 shape (from season 13, 2026-27): a wide nose, a full-width front wing, pods ahead of the front wheels, guards behind the rear wheels and a big rear wing. It has no team tie-in here, so its colour is a free choice: each look came with one, or pick one for every look. Shown in the look you picked (A until you pick).</p>
+  <p class="muted">Formula E is the sixth series. The car is the current GEN4 shape (from season 13, 2026-27): a wide nose, a full-width front wing, pods ahead of the front wheels, guards behind the rear wheels and a big rear wing. It has no team tie-in here, so its colour is a free choice: each look came with one, or pick one for every look. Shown in the look you picked (A until you pick). The colour carries over to the drawn Formula E car of RW.CARS.DESIGN.</p>
   <div class="cards four">
     <div class="card"><h3>Cyan (comes with look A)</h3><p class="muted"><span class="sw" style="background:#00B8D9"></span>#00B8D9 with black and white</p><img class="render" data-img="{look}-fe-A" alt="Formula E car in cyan"></div>
     <div class="card"><h3>Violet (comes with look B)</h3><p class="muted"><span class="sw" style="background:#7A3CF0"></span>#7A3CF0 with white and black</p><img class="render" data-img="{look}-fe-B" alt="Formula E car in violet"></div>
@@ -147,7 +148,7 @@ pre#preview { white-space:pre-wrap; background:var(--bg); border:1px solid var(-
 
 <section class="q" data-q="wec">
   <h2><span class="qnum">5</span>WEC menu tile: one car or both?</h2>
-  <p class="muted">The 499P-style hypercar in gloss red with the yellow arrow to the rear wing, the double yellow stripe round the cabin and white door numbers. In the look you picked (A until you pick).</p>
+  <p class="muted">The 499P-style hypercar in gloss red with the yellow arrow to the rear wing, the double yellow stripe round the cabin and white door numbers. In the look you picked (A until you pick). The answer carries over to the drawn WEC tile of RW.CARS.DESIGN.</p>
   <div class="cards four">
     <div class="card"><h3>Both, #50 and #51</h3><img class="render" data-img="{look}-wecpair" alt="Both hypercars"></div>
     <div class="card"><h3>One car, #50</h3><img class="render" data-img="{look}-wec50" alt="Hypercar number 50"></div>
@@ -179,7 +180,7 @@ pre#preview { white-space:pre-wrap; background:var(--bg); border:1px solid var(-
       ['2', 'Icon 2: glossy three-quarter', 'Turned towards you with a big gloss highlight and a red chin stripe, 16 on the side, on baby blue.'],
       ['3', 'Icon 3: white emblem', 'Flat front view in the white Monaco one-off colours with red accents and a red 16, on deep red.'],
       ['4', 'Icon 4: brick helmet', 'A brick-style helmet with a stud on top and a visor slot, 16 on the red, on charcoal.'] ] },
-    { id:'look', title:'Look', options:[
+    { id:'look', title:'Look of the head', options:[
       ['A', 'Look A: classic brick-built', 'Studs on every top, stepped slopes, small crisp bevels, grey rims. The closest to a real brick set.'],
       ['B', 'Look B: smooth toy', 'Rounded, no studs, a glossy coat, white rims. Soft, and quiet behind text.'],
       ['C', 'Look C: chunky', 'Big studs, short and tall, oversized wheels with rims in the car colour. Playful and readable at small sizes.'],
@@ -354,7 +355,7 @@ def main():
             with open(os.path.join(idir, name), 'rb') as f:
                 images[name[:-4]] = 'data:image/svg+xml;base64,' + base64.b64encode(f.read()).decode('ascii')
     html = PAGE.replace('__IMAGES__', json.dumps(images, separators=(',', ':')))
-    bad = [ch for ch in ('–', '—') if ch in html]
+    bad = [ch for ch in (chr(0x2013), chr(0x2014)) if ch in html]
     if bad:
         raise SystemExit('the page holds an en or em dash')
     out = os.path.join(root, 'RW.ART.PROPOSALS.html')
