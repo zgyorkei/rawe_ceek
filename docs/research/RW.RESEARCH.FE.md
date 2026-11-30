@@ -175,6 +175,14 @@ All fetched on 2026-11-29. "Me" means I made the request or read the saved page;
 
 I did not open the sitemap file (`https://www.fiaformulae.com/sitemap.xml`, named in the robots file) and I did not read the other race pages, so the claim "every round has the same table" is a guess (mine).
 
+**Checked again on 2026-11-30 (VERIFIED (me), plain `curl` with an identifying user agent and a script, no AI reading the pages).** The calendar page (HTTP 200) holds the `calendar-schema` script with 21 `SportsEvent` entries, and all 21 dates agree with the table in section 1.3. Three details the service must allow for:
+
+1. **`endDate` is the race day, and `startDate` is always the day before it** (every one of the 21 entries spans exactly one day: R01 Mexico City `2027-01-15` to `2027-01-16`, race on Saturday 16 January; R06 Jeddah `2027-04-15` to `2027-04-16`, race on Friday 16 April). A double-header is two entries that overlap by one day (R06 and R07). Reading `startDate` as the race day would put every race one day early.
+2. **`location.name` is not a venue key.** It reads "Americas" for Austin (the circuit's own name), "Miami IA", "Monte Carlo" for Monaco, "Tempelhof", "Jarama" and "Brands Hatch" for the rounds whose event name says "London". Use the event name's city and `address.addressLocality` / `addressCountry` (Austin, US) to map a round to a venue in the app's own table, and keep the circuit name from the app's table.
+3. **Each entry carries an `image` address** on Formula E's content host (`images.ctfassets.net`). Those are Formula E's own pictures: not a source, under the no-image rule of section 4.1.
+
+The Mexico City race page (HTTP 200) lists "Practice 1" Fri 15 Jan 16:15 to 17:00, "Practice 2" Sat 07:30 to 08:15, "Qualifying" Sat 10:00 to 11:10 and "Race" Sat 15:05 to 16:00 under "Track time", as section 1.4 says (the page's own labels are "Practice 1" and "Practice 2"). The terms clause quoted in section 2.3 and the robots file (`Disallow: /api/`, `/en/my-account`, `/en/logout`, no crawl delay) read as quoted.
+
 ### 2.2 How the local service should read it (mine)
 
 1. **Identify the service.** Send a plain user agent that names the app and a contact. A third party reported an HTTP 403 for a default Python user agent (UNVERIFIED); my own requests with an identifying agent all returned HTTP 200 (VERIFIED (me)).
