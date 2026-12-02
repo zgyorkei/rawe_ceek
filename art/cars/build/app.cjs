@@ -47,7 +47,7 @@ const cw = (style, id, w, extra) => '<span class="cw' + (extra ? ' ' + extra : '
 
 /* ---------- series rail: open (names), folded (small car and code), drawer (phone) ---------- */
 function rail(style, mode) {
-  const w = mode === 'folded' ? 46 : (mode === 'drawer' ? 100 : 94);
+  const w = mode === 'folded' ? 50 : (mode === 'drawer' ? 100 : 94);
   let h = mode === 'folded' ? '' : '<div class="menu-h">Series</div>';
   for (const s of SERIES) {
     const pair = s.cars.length > 1;
@@ -155,7 +155,7 @@ function gallery(style, w) {
 }
 function sizes(style) {
   const row = (w, label) => '<div class="szr"><span class="szl">' + label + '</span>' + SERIES.map((s) => '<span class="szc" style="--c:' + s.c + '">' + s.cars.map((id) => cw(style, id, w)).join('') + '</span>').join('') + '</div>';
-  return '<div class="sizes">' + row(46, '46 px folded rail') + row(94, '94 px open rail') + row(36, '36 px day cell') + '</div>';
+  return '<div class="sizes">' + row(50, '50 px folded rail') + row(94, '94 px open rail') + row(36, '36 px day cell') + '</div>';
 }
 
 /* ---------- CSS ---------- */
@@ -184,7 +184,8 @@ p{margin:6px 0}
 .glass{border:1px solid rgba(255,255,255,.16);border-radius:4px;background:rgba(255,255,255,.05);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 10px 34px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.08)}
 .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px;margin:12px 0}
 .gal figure,.cg{margin:0;padding:10px;border:1px solid color-mix(in srgb,var(--c) 40%,transparent);border-radius:4px;background:radial-gradient(90% 70% at 100% 0%,color-mix(in srgb,var(--c) 26%,transparent),transparent 65%),rgba(255,255,255,.045);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 0 26px -12px var(--c)}
-.gal figcaption,.cg figcaption{margin-top:6px;font:11px var(--mono);letter-spacing:.06em;color:var(--pg-mut);text-transform:uppercase}
+.gal figure,.cg{display:flex;flex-direction:column}
+.gal figcaption,.cg figcaption{margin-top:auto;padding-top:6px;font:11px var(--mono);letter-spacing:.06em;color:var(--pg-mut);text-transform:uppercase}
 .gal figcaption b,.cg figcaption b{color:color-mix(in srgb,var(--c) 55%,#fff)}
 .cw{display:inline-flex;align-items:center;justify-content:center;max-width:100%;padding:3px 4px;border:1px solid color-mix(in srgb,var(--c) 42%,transparent);border-radius:3px;background:var(--plate,linear-gradient(135deg,color-mix(in srgb,var(--c) 20%,transparent),rgba(255,255,255,.04)));box-shadow:0 0 14px -6px var(--c)}
 .gal .cw{display:flex;width:100%;padding:8px}
@@ -199,6 +200,9 @@ p{margin:6px 0}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,390px),1fr));gap:18px;align-items:start}
 .nat{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start}
 .nat>*{flex:1 1 220px;max-width:100%}
+.cell.wide .sr .cr svg.car{width:58px}
+.cell.wide .sr{padding:5px 6px}
+.cell.wide .sr .tm{font-size:12px}
 
 /* the app mock: Pit wall structure with Night glass material */
 .rw{--bg:#0b0d10;--ln:#262d36;--ln2:#36404c;--fg:#e6eaee;--mut:#98a3b0;--dim:#6c7783;--cy:#38d6ea;--am:#ffb62e;--gr:#30e07a;--bf:blur(12px) saturate(1.3);
@@ -290,7 +294,7 @@ position:relative;isolation:isolate;display:flex;flex-direction:column;overflow:
 .wt b{font:700 14px var(--mono);letter-spacing:.04em;text-transform:uppercase}
 .tag{padding:1px 6px;border:1px solid rgba(255,182,46,.5);border-radius:2px;font:600 10px var(--mono);font-style:normal;letter-spacing:.08em;text-transform:uppercase;color:var(--am)}
 .ws{margin:3px 0 10px;font:10.5px/1.4 var(--mono);color:var(--mut)}
-.cargrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
+.cargrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(98px,1fr));gap:8px}
 .cg{padding:6px}
 .cg .cw{display:flex;width:100%}
 .cg .cw svg.car{width:100%}
@@ -359,7 +363,7 @@ function stylePage(k) {
   const S = STYLES.find((x) => x.k === k);
   const plate = k === 'B' ? '<style>.rw,.gal,.sizes,.cards4{--plate:var(--b-bg)}</style>' : '';
   const dc = dayCells(k);
-  const cellsHtml = '<div class="nat">' + [dc.fri, dc.sat, dc.sun].map((c) => '<div class="grid1" style="max-width:260px">' + c.replace('class="cell ', 'class="cell wide ') + '</div>').join('') + '</div>';
+  const cellsHtml = '<div class="nat">' + [dc.fri, dc.sat, dc.sun].map((c) => '<div class="grid1" style="max-width:300px">' + c.replace('class="cell ', 'class="cell wide ') + '</div>').join('') + '</div>';
   return head('Rawe Ceek cars, style ' + k + ': ' + S.name) + '<body>' + st.symbols(k, cars) + plate +
     '<main class="pg"><div class="k">RW.CARS.DESIGN | style ' + k + ' of 4</div><h1>' + S.k + ' ' + S.name + '</h1><p>' + esc(S.line) + '</p>' + NAVHTML(k) + feToggle +
     '<h2>The seven drawings</h2><p class="mut">Six series, seven cars: the Ferrari 499P is drawn twice (#50 and #51, with the crown on #51). Side-on, like the logo\'s classic profile. Colours, shapes and numbers only, no logos or sponsor marks.</p>' + gallery(k) +
