@@ -115,7 +115,7 @@ function paintB(id, car, small) {
     } else if (l.k === 'line') {
       o.push('<path d="' + l.d + '"' + at({ fill: 'none', stroke: line(P[l.c]), 'stroke-width': r1(Math.max(1, Math.min(2.6, l.w * S * 0.5))), 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }) + '/>');
     } else {
-      o.push('<path d="' + l.d + '"' + at({ fill: l.k === 'fill' ? line(P[l.c]) : mix(P[l.c], l.c === 'body' || l.c === 'cover' ? 22 : 10, bg), stroke: line(P[l.c]), 'stroke-width': lw, 'stroke-linejoin': 'round' }) + '/>');
+      o.push('<path d="' + l.d + '"' + at({ fill: l.k === 'fill' ? line(P[l.c]) : mix(P[l.c], l.c === 'body' ? 58 : (l.c === 'cover' ? 40 : 16), bg), stroke: line(P[l.c]), 'stroke-width': lw, 'stroke-linejoin': 'round' }) + '/>');
     }
   }
   if (!small) {
@@ -145,7 +145,7 @@ function paintC(id, car, small) {
       ik.push(circ(w.cx, w.cy, w.R, { fill: 'none' }));
       ik.push(circ(w.cx, w.cy, w.R * 0.58, { fill: 'none' }));
       ik.push(circ(w.cx, w.cy, w.R * 0.14, { fill: 'none' }));
-      if (!small) for (let k = 0; k < 5; k++) { const a = (k * 72 - 80) * Math.PI / 180; ik.push('<path d="M' + r1(w.cx + Math.cos(a) * w.R * 0.15) + ',' + r1(w.cy + Math.sin(a) * w.R * 0.15) + 'L' + r1(w.cx + Math.cos(a) * w.R * 0.56) + ',' + r1(w.cy + Math.sin(a) * w.R * 0.56) + '" fill="none"/>'); }
+      if (false) for (let k = 0; k < 5; k++) { const a = (k * 72 - 80) * Math.PI / 180; ik.push('<path d="M' + r1(w.cx + Math.cos(a) * w.R * 0.15) + ',' + r1(w.cy + Math.sin(a) * w.R * 0.15) + 'L' + r1(w.cx + Math.cos(a) * w.R * 0.56) + ',' + r1(w.cy + Math.sin(a) * w.R * 0.56) + '" fill="none"/>'); }
     } else if (l.arch) {
       const c = { cx: px(l.arch.x), cy: r1(G - (l.arch.r - 0.022) * S) };
       mk.push(circ(c.cx, c.cy, l.arch.r * S, { fill: '#171A22' }));
