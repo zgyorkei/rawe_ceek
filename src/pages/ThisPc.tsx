@@ -30,8 +30,8 @@ export default function ThisPc() {
       <section>
         <h1>This PC</h1>
         <p>
-          The local service does not answer here. On a phone that is expected. On a PC, see the README's "The local
-          service": it runs {APP.name}'s jobs and the work Chrome cannot do, and Chrome asks once whether this site may
+          The local service does not answer here. On a phone that is expected. On a PC, see the README&apos;s &quot;The local
+          service&quot;: it runs {APP.name}&apos;s jobs and the work Chrome cannot do, and Chrome asks once whether this site may
           reach it.
         </p>
       </section>
@@ -45,7 +45,7 @@ export default function ThisPc() {
         {health.machine.name}: {health.app?.holdsLease ? 'runs this app\'s timed jobs (it holds the lease).' : `the timed jobs run on ${health.app?.holder?.name ?? 'no machine yet'}.`}
       </p>
       {services.length === 0 ? (
-        <p>None of {APP.name}'s services is added on this PC.</p>
+        <p>None of {APP.name}&apos;s services is added on this PC.</p>
       ) : (
         <ul>
           {services.map((s) => <li key={s.name}>{s.name} ({s.kind}): {s.state}</li>)}
@@ -99,7 +99,7 @@ function SyncPanel({ health }: { health: ServiceHealth }) {
         <h2>The data sync</h2>
         <p>
           The sync runs on {health.app?.holder?.name ?? 'the PC that holds the lease (none holds it yet)'}: its last
-          fetch, its errors and Fetch now are on that PC's This PC page.
+          fetch, its errors and Fetch now are on that PC&apos;s This PC page.
         </p>
       </>
     );
@@ -116,7 +116,7 @@ function SyncPanel({ health }: { health: ServiceHealth }) {
         <RunLine label="Last daily run" run={status.lastCalendar} />
         <li>
           Schedule: the calendars at {status.schedule.dailyAt} every day, the results every {status.schedule.resultsEveryMinutes} minutes
-          while a session's results are due.
+          while a session&apos;s results are due.
         </li>
         <li>Series: {status.series.map(seriesName).join(', ')}.</li>
         <li>{status.keySet ? 'The writer\'s key file is set.' : 'RAWE_CEEK_FIREBASE_KEY_FILE is not set on this PC: nothing is written (README, step 4).'}</li>

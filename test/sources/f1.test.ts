@@ -53,7 +53,17 @@ function fake(answers: Record<string, Answer> = {}) {
   return { deps: { get, now: () => NOW }, calls };
 }
 
-const json = (name: string): any => JSON.parse(fixture(name));
+const json = (name: string): unknown => JSON.parse(fixture(name));
+
+/** The parts of a Jolpica answer the tests change; the rest of the recorded answer stays as it was. */
+type JolpicaFixture = {
+  MRData: {
+    total: string;
+    RaceTable: { Races: { raceName: string; Circuit: { Location: { locality: string } }; Results?: unknown[] }[] };
+    StandingsTable: { StandingsLists: unknown[] };
+  };
+};
+const jolpica = (name: string) => json(name) as JolpicaFixture;
 const ok = (value: unknown) => ({ status: 200, text: JSON.stringify(value) });
 
 async function calendar(answers: Record<string, Answer> = {}) {
@@ -159,7 +169,7 @@ describe('f1 calendar', () => {
   });
 
   it('answers null for a season Jolpica has not published, without asking OpenF1', async () => {
-    const empty = json('jolpica-2026.json');
+    const empty = jolpica('jolpica-2026.json');
     empty.MRData.total = '0';
     empty.MRData.RaceTable.Races = [];
     const f = fake({ [SCHEDULE]: ok(empty) });
@@ -169,7 +179,7 @@ describe('f1 calendar', () => {
   });
 
   it('throws a ShapeError naming a circuit the table does not know', () => {
-    const schedule = json('jolpica-2026.json');
+    const schedule = jolpica('jolpica-2026.json');
     Object.assign(schedule.MRData.RaceTable.Races[0].Circuit, { circuitId: 'atlantis_ring' });
     schedule.MRData.RaceTable.Races[0].Circuit.Location.locality = 'Atlantis';
     schedule.MRData.RaceTable.Races[0].raceName = 'Atlantis Grand Prix';
@@ -264,7 +274,7 @@ describe('f1 standings', () => {
   });
 
   it('answers null for a table Jolpica does not have', async () => {
-    const empty = json('jolpica-2026-driverstandings.json');
+    const empty = jolpica('jolpica-2026-driverstandings.json');
     empty.MRData.StandingsTable.StandingsLists = [];
     expect(parseStandings(empty, 'drivers')).toBeNull();
     expect(await source.standings(2031, fake().deps)).toEqual({ drivers: null, teams: null });
@@ -276,7 +286,7 @@ describe('f1 shapes and windows', () => {
     expect(() => parseSchedule({ MRData: { RaceTable: {} } }, NOW)).toThrow(ShapeError);
     expect(() => parseSchedule({ error: 'gone' }, NOW)).toThrow(/MRData/);
     expect(() => parseResults({ MRData: {} }, 'race', { url: 'u', fetchedAt: 'f' })).toThrow(/MRData\.RaceTable/);
-    const noRows = json('jolpica-2026-21-results.json');
+    const noRows = jolpica('jolpica-2026-21-results.json');
     delete noRows.MRData.RaceTable.Races[0].Results;
     expect(() => parseResults(noRows, 'race', { url: 'u', fetchedAt: 'f' })).toThrow(ShapeError);
     expect(() => parseStandings({ MRData: { StandingsTable: { StandingsLists: [{ round: '21' }] } } }, 'teams')).toThrow(ShapeError);
