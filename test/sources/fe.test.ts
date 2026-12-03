@@ -304,7 +304,7 @@ describe('Formula E results', () => {
     const miami = (await calendar2027())[2];
     const doc = await source.results(2027, miami, asSession(miami, 'r3-q', 'qualifying'), deps);
     expect(calls).toEqual([SEASON_URL, ROUND_3]);
-    expect(doc?.source.url).toBe(ROUND_3);
+    expect(doc?.source?.url).toBe(ROUND_3);
     expect(doc?.rows).toHaveLength(5);
     expect(doc?.rows[0]).toEqual({ position: 1, driverCode: 'MUE', driverName: 'Nico Müller', team: 'PORSCHE FORMULA E TEAM', timeOrGap: '55.455' });
     expect(doc?.rows[1]).toMatchObject({ position: 2, driverName: 'Felipe Drugovich', timeOrGap: '55.584' });
@@ -315,7 +315,7 @@ describe('Formula E results', () => {
     const miami = (await calendar2027())[2];
     const doc = await source.results(2027, miami, asSession(miami, 'r3-p1', 'practice'), deps);
     expect(calls).toEqual([SEASON_URL, ROUND_3, ROUND_3_FP1]);
-    expect(doc?.source.url).toBe(ROUND_3_FP1);
+    expect(doc?.source?.url).toBe(ROUND_3_FP1);
     expect(doc?.rows[0]).toMatchObject({ position: 1, driverCode: 'TIC', driverName: 'Dan Ticktum', team: 'CUPRA KIRO', timeOrGap: '55.503' });
     expect(doc?.rows[1]).toMatchObject({ driverName: 'Taylor Barnard', timeOrGap: '55.596' });
   });
