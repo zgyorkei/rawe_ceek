@@ -249,6 +249,16 @@ describe('syncCalendar', () => {
     expect(currentSeason(new Map([[2026, y2026], [2027, y2027]]), december)).toBe(2027);
     expect(currentSeason(new Map([[2026, y2026]]), december)).toBe(2026);
   });
+
+  it('is the first year of a series that has no calendar before it (Formula E, from 2027), also in the year before', () => {
+    const y2027 = [round(1, 'rodriguez', '2027-01-15', '2027-01-16', [])];
+    expect(currentSeason(new Map([[2027, y2027]]), new Date('2026-12-15T00:00:00Z'))).toBe(2027);
+    expect(currentSeason(new Map([[2027, y2027]]), new Date('2026-03-10T00:00:00Z'))).toBe(2027);
+    // a year with no calendar and no next year yet stays the year itself
+    expect(currentSeason(new Map(), NOW)).toBe(2026);
+    // once the year is there, it stays while a round is to come
+    expect(currentSeason(new Map([[2027, y2027]]), new Date('2027-01-10T00:00:00Z'))).toBe(2027);
+  });
 });
 
 describe('resultsDue', () => {

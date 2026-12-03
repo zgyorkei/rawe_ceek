@@ -70,7 +70,7 @@ The desktop service's leased job `rawe-ceek-daily` (`service/rawe-ceek-daily.mjs
 | Formula 2, Formula 3 | the official sites' round and standings pages, their embedded data (`fia.mjs`) |
 | F1 Academy | the official site's embedded data (`f1academy.mjs`) |
 | FIA WEC | the official calendar files and classification pages (`wec.mjs`) |
-| Formula E | not yet (RW.DATA.FE) |
+| Formula E | the official site's server-rendered pages (never its `/api/`): the calendar page's JSON-LD, each race page's schedule table, the results and standings pages; the 2027 season (season 13) only (`fe.mjs`) |
 
 - **When:** the calendars, a backfill of every past result not yet final, and the standings at 04:00 each day (the clock of the machine holding the lease); the results every 5 minutes while a session's results are due (from its start until its window after the end, then once an hour for a day); the standings again after each race or sprint result. A season document is written only when its content changed.
 - **Polite reading:** one request at a time, a pause between requests to the same site, the user agent `RaweCeek/0.1` with this repository's address. The recorded answers in `test/fixtures/` are what the tests read; the unit tests use no network.
