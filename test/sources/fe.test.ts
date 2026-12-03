@@ -360,8 +360,12 @@ describe('Formula E results', () => {
   });
 
   it('throws a ShapeError for a result row that is too short', () => {
-    const short = fixture('results-race-london.html').replace(/(<tr data-testid="results-row-result"[^>]*>[\s\S]*?)<td><span>25<\/span><\/td>[\s\S]*?<\/tr>/, '$1</tr>');
+    const full = fixture('results-race-london.html');
+    const tail = '<td>6</td><td>42:19.363</td><td>25</td><td>25</td></tr>';
+    expect(full).toContain(tail);
+    const short = full.replace(tail, '<td>6</td></tr>');
     expect(() => parseResultRows(short)).toThrow(ShapeError);
+    expect(() => parseResultRows(short)).toThrow(/cells/);
   });
 });
 
