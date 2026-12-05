@@ -121,14 +121,15 @@ export function markShared(rounds, series, others) {
 
 /**
  * The season a series is in at `now`: this year while a round of it is still to come, else the next year once its
- * calendar is there.
+ * calendar is there. A year with no round at all counts as over: Formula E's calendar starts with the 2027 season
+ * (RW.DATA.FE), so its current season is 2027 even in 2026, when there is no 2026 calendar to be in.
  * @param {Map<number, Round[]>} bySeason @param {Date} now
  */
 export function currentSeason(bySeason, now) {
   const y = now.getUTCFullYear();
   const today = now.toISOString().slice(0, 10);
   const thisYear = bySeason.get(y) ?? [];
-  const over = thisYear.length > 0 && thisYear.every((r) => r.endDate < today);
+  const over = thisYear.every((r) => r.endDate < today);
   return over && (bySeason.get(y + 1)?.length ?? 0) > 0 ? y + 1 : y;
 }
 

@@ -13,6 +13,7 @@ import { FIREBASE_KEY_FILE_VARIABLE, writerFromEnv } from './sync/firestore.mjs'
 import { politeGet } from './sync/http.mjs';
 import { source as f1 } from './sync/sources/f1.mjs';
 import { source as f1academy } from './sync/sources/f1academy.mjs';
+import { source as fe } from './sync/sources/fe.mjs';
 import { f2Source, f3Source } from './sync/sources/fia.mjs';
 import { source as wec } from './sync/sources/wec.mjs';
 import { dailySync, syncResults, writeMeta } from './sync/sync.mjs';
@@ -30,8 +31,8 @@ export { FIREBASE_KEY_FILE_VARIABLE };
 /** The key file's path, or null when the variable is not set. The file itself is read only where the service signs in. */
 export const firebaseKeyFile = (env = process.env) => env[FIREBASE_KEY_FILE_VARIABLE]?.trim() || null;
 
-/** The sources the sync reads, one per series (RW.RESEARCH 1.1). Formula E is in the model but has no fetcher yet (RW.DATA.FE). */
-export const SOURCES = /** @type {Source[]} */ ([f1, f2Source, f3Source, f1academy, wec]);
+/** The sources the sync reads, one per series (RW.RESEARCH 1.1; Formula E's is RW.RESEARCH.FE's, RW.DATA.FE's fe.mjs). */
+export const SOURCES = /** @type {Source[]} */ ([f1, f2Source, f3Source, f1academy, wec, fe]);
 
 /** When the daily run starts (local time of the machine that holds the lease). */
 export const DAILY_AT = '04:00';

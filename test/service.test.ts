@@ -220,7 +220,7 @@ describe('the status', () => {
     expect(runner().r.status()).toMatchObject({ schedule: { dailyAt: DAILY_AT, resultsEveryMinutes: RESULTS_EVERY_MS / 60_000 }, series: ['f1'] });
     expect(DAILY_AT).toBe('04:00');
     expect(RESULTS_EVERY_MS).toBe(5 * 60_000);
-    expect(SOURCES.map((s) => s.series)).toEqual(['f1', 'f2', 'f3', 'f1academy', 'wec']);
+    expect(SOURCES.map((s) => s.series)).toEqual(['f1', 'f2', 'f3', 'f1academy', 'wec', 'fe']);
   });
 });
 

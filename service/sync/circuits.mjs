@@ -36,7 +36,21 @@ export const CIRCUITS = [
   { key: 'istanbul', city: 'Istanbul', country: 'Turkey', countryCode: 'TR', timeZone: 'Europe/Istanbul', aliases: ['istanbul', 'turkey', 'turkiye'] },
   { key: 'fuji', city: 'Oyama', country: 'Japan', countryCode: 'JP', timeZone: 'Asia/Tokyo', aliases: ['fuji'] },
   { key: 'le_mans', city: 'Le Mans', country: 'France', countryCode: 'FR', timeZone: 'Europe/Paris', aliases: ['le mans', 'la sarthe', 'sarthe'] },
+  // Formula E's street and temporary circuits (RW.DATA.FE). sources/fe.mjs looks these up by key through its own map of
+  // the event city, so none of them carries a city alias an F1 source could hit: "sao paulo" is Interlagos, "madrid" is
+  // Madring and "miami" is the F1 track at Miami Gardens (Formula E races at the Miami International Autodrome, so
+  // markShared never pairs the two), and "berlin" and "tokyo" are left out for the same reason.
+  { key: 'anhembi', city: 'Sao Paulo', country: 'Brazil', countryCode: 'BR', timeZone: 'America/Sao_Paulo', aliases: ['anhembi', 'sambadrome'] },
+  { key: 'sanya', city: 'Sanya', country: 'China', countryCode: 'CN', timeZone: 'Asia/Shanghai', aliases: ['sanya'] },
+  { key: 'tempelhof', city: 'Berlin', country: 'Germany', countryCode: 'DE', timeZone: 'Europe/Berlin', aliases: ['tempelhof'] },
+  { key: 'jarama', city: 'Madrid', country: 'Spain', countryCode: 'ES', timeZone: 'Europe/Madrid', aliases: ['jarama'] },
+  { key: 'odaiba', city: 'Tokyo', country: 'Japan', countryCode: 'JP', timeZone: 'Asia/Tokyo', aliases: ['odaiba'] },
+  { key: 'brands_hatch', city: 'London', country: 'United Kingdom', countryCode: 'GB', timeZone: 'Europe/London', aliases: ['brands hatch'] },
+  { key: 'miami_ia', city: 'Miami', country: 'United States', countryCode: 'US', timeZone: 'America/New_York', aliases: [] },
 ];
+
+/** A circuit of the table by its key, or null. @param {string} key */
+export const circuitByKey = (key) => CIRCUITS.find((c) => c.key === key) ?? null;
 
 /** Lower case, no accents, words of letters and digits only. @param {string} text */
 export const normalise = (text) =>
