@@ -36,5 +36,9 @@
     "typescript": "~5.8.2",
     "vite": "^6.2.0",
     "vitest": "^3.2.7"
+  },
+  "overrides": {
+    "@grpc/grpc-js": "~1.13.6",
+    "tinypool": "~2.1.2"
   }
 }

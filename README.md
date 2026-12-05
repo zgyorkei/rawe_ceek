@@ -104,6 +104,15 @@ npm install
 
 It builds and packs the sibling checkouts `..\desktop-kit` and `..\pwa-kit` (`--desktop-kit <dir>`, `--pwa-kit <dir>` or `DESKTOP_KIT_DIR`, `PWA_KIT_DIR` for others). Commit `vendor/`, `package.json` and `package-lock.json` together. Today's tarballs are desktop-kit 0.1.0 from its `item/APPS.TEMPLATE` and pwa-kit 0.4.0 from its `item/PWA-KIT.MERGE-CHAIN` (the template uses `pwa-kit/browser` and `pwa-kit/launch`, which pwa-kit's master does not have yet).
 
+### The overrides
+
+`package.json`'s `overrides` lift two packages past their parents' pins, for high and critical advisories (RW.MERGE-CHAIN1):
+
+- `@grpc/grpc-js` `~1.13.6`: Firestore (`@firebase/firestore`, under `firebase` 12 and 13 alike) pins `~1.9.0`, whose last release, 1.9.16, has GHSA-m9gg-hp2v-232j and GHSA-f596-whhp-79r4. The app reads Firestore in the browser, which does not load grpc-js; only Firestore's Node build does. Drop the override once a `firebase` release pins a fixed grpc-js.
+- `tinypool` `~2.1.2`: vitest 3 asks for `^1.1.1`, and every 1.x has GHSA-5gmw-xhrv-c9v3 and GHSA-85c8-ppgw-ccpr. Drop it when vitest moves to a major whose own pin is fixed.
+
+`websocket-driver` (under `firebase`'s Realtime Database client, through `faye-websocket`) needs no override: `faye-websocket` takes any `>=0.5.1`, so `npm update websocket-driver` brought it to 0.8.3. What `npm audit` still shows is moderate and dev only: `@vitest/mocker` (GHSA-82fw-gwwq-j7x9, GHSA-qxg6-89mg-rqv8), fixed only in vitest 5, a major step left for later.
+
 ## The first setup, once (your steps)
 
 Nothing below is done by the code: you create the projects and set the variables. RW.LIVE waits for these.
