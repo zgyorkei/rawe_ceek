@@ -67,6 +67,8 @@ export interface Round {
   countryCode: string;
   /** IANA zone of the circuit. */
   timeZone: string;
+  /** The circuit's key in the service's own table (service/sync/circuits.mjs): how rounds of two series are matched. */
+  circuitKey?: string;
   lat: number | null;
   long: number | null;
   /** The weekend's circuit-local dates (YYYY-MM-DD). */
@@ -112,6 +114,10 @@ export interface ResultDoc {
   state: 'provisional' | 'final';
   fetchedAt: string;
   rows: ResultRow[];
+  /** One line from a fixed template over the rows (service/sync/texts.mjs), never AI written (decision D3). */
+  summary?: string;
+  /** The source as the app credits it, and where it was read. */
+  source?: { name: string; url: string };
 }
 
 export interface StandingsDoc {
@@ -128,6 +134,10 @@ export interface SyncMeta {
   versions: Partial<Record<SeriesId, string>>;
   /** Free notes about the sources of the last sync. */
   sourceNotes?: string;
+  /** ISO 8601 UTC: when the daily run last read the calendars. */
+  lastCalendarAt?: string;
+  /** What failed in the last run that wrote this document (a source's redesign, a site down), at most 20. */
+  errors?: { series: SeriesId; at: string; what: string; message: string }[];
 }
 
 /** settings/notifications (RW.RESEARCH 5.4). Written by the page, applied by the sender. */
