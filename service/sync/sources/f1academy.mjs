@@ -372,10 +372,10 @@ function standingsOf(pageProps, kind) {
 
 /**
  * How long after a session's end its results are polled: 30 minutes for every session (the site classifies practice
- * too).
- * @param {Session} _session
+ * too). Typed as the Source's field, so callers still pass the session (JavaScript ignores it here).
+ * @type {import('../source.mjs').Source['resultsWindowMinutes']}
  */
-export const resultsWindowMinutes = (_session) => 30;
+export const resultsWindowMinutes = () => 30;
 
 /** @type {import('../source.mjs').Source} */
 export const source = {

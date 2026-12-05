@@ -99,7 +99,7 @@ function SyncPanel({ health }: { health: ServiceHealth }) {
         <h2>The data sync</h2>
         <p>
           The sync runs on {health.app?.holder?.name ?? 'the PC that holds the lease (none holds it yet)'}: its last
-          fetch, its errors and Fetch now are on that PC's This PC page.
+          fetch, its errors and Fetch now are on that PC&apos;s This PC page.
         </p>
       </>
     );
@@ -116,7 +116,7 @@ function SyncPanel({ health }: { health: ServiceHealth }) {
         <RunLine label="Last daily run" run={status.lastCalendar} />
         <li>
           Schedule: the calendars at {status.schedule.dailyAt} every day, the results every {status.schedule.resultsEveryMinutes} minutes
-          while a session's results are due.
+          while a session&apos;s results are due.
         </li>
         <li>Series: {status.series.map(seriesName).join(', ')}.</li>
         <li>{status.keySet ? 'The writer\'s key file is set.' : 'RAWE_CEEK_FIREBASE_KEY_FILE is not set on this PC: nothing is written (README, step 4).'}</li>
