@@ -187,11 +187,11 @@ function sessionDate(cell, raceDay, at) {
   throw new ShapeError(SRC, `${at}: ${cell} is not a ${m[1]} within a week of ${raceDay}`);
 }
 
-/** A session's printed clock, "16:15 – 17:00" (an en dash), or a start alone: [start, end or null], or null for "TBC". @param {string} cell @param {string} at */
+/** A session's printed clock, "16:15" and "17:00" joined by an en dash (a hyphen or an em dash also match), or a start alone: [start, end or null], or null for "TBC". @param {string} cell @param {string} at */
 function sessionClock(cell, at) {
   const t = cell.trim();
-  if (/^(tbc|tba|tbd|to be confirmed|to be announced|-|–|—)$/i.test(t)) return null;
-  const m = /^(\d{1,2}):(\d{2})(?:\s*[-–—]\s*(\d{1,2}):(\d{2}))?$/.exec(t);
+  if (/^(tbc|tba|tbd|to be confirmed|to be announced|-|\u2013|\u2014)$/i.test(t)) return null;
+  const m = /^(\d{1,2}):(\d{2})(?:\s*[-\u2013\u2014]\s*(\d{1,2}):(\d{2}))?$/.exec(t);
   if (!m) throw new ShapeError(SRC, `${at}: ${cell} is not a session time`);
   const pad = (/** @type {string} */ n) => n.padStart(2, '0');
   return [`${pad(m[1])}:${m[2]}`, m[3] ? `${pad(m[3])}:${m[4]}` : null];
@@ -417,7 +417,7 @@ function rowsByTestId(html, testId) {
   return [...html.matchAll(re)].map((m) => cellsOf(m[1]));
 }
 
-/** A position cell's rank: its leading digits, or null for "—" (not classified). @param {string[]} cell */
+/** A position cell's rank: its leading digits, or null for a lone em dash (not classified). @param {string[]} cell */
 const rankOf = (cell) => num(/^(\d+)/.exec(cell[0] ?? '')?.[1]);
 
 /** @param {string[]} cell */
