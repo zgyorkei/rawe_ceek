@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "about": "Rawe Ceek's part in desktop-kit's setup program (DK.INSTALL): its services, site, variable names and lease. Names only: never a key, never a secret value.",
+  "app": "rawe-ceek",
+  "name": "Rawe Ceek",
+  "repo": "https://github.com/zgyorkei/rawe_ceek.git",
+  "install": [["npm", "ci"]],
+  "services": [
+    { "module": "service/rawe-ceek-daily.mjs", "leased": true },
+    { "module": "service/rawe-ceek-local.mjs" }
+  ],
+  "origins": ["https://rawe-ceek.vercel.app"],
+  "variables": [
+    { "name": "RAWE_CEEK_FIREBASE_KEY_FILE", "kind": "keyfile", "note": "the data sync's key file: the lease key's copy in the profile" },
+    { "name": "RAWE_CEEK_FIRESTORE_DATABASE", "kind": "plain", "optional": true, "note": "only when the data is not in the (default) database" },
+    { "name": "RAWE_CEEK_LOCAL_KEY", "kind": "secret", "note": "rawe-ceek-local answers 503 until it is set" },
+    { "name": "RAWE_CEEK_GEMINI_API_KEY", "kind": "secret", "optional": true }
+  ],
+  "lease": { "app": "rawe-ceek" }
+}
