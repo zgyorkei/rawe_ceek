@@ -76,12 +76,10 @@ const PAL = {
   wec: { body: '#D40000', bodyHi: '#FF4436', bodyLo: '#850000', cover: '#D40000', wing: '#16181C', wingHi: '#3B414B', dark: '#16181C', halo: '#16181C', num: '#16181C', numPlate: '#F2F2F2', acc: '#FFD500', light: '#F2F6FF', glass: '#0E1A2E', disc: '#1C1F25', band: null, white: '#F2F2F2', helmet: HELMET_LECLERC }
 };
 
-/* ---------- open-wheel cars: one authored shape (the 2026 F1 car), warped to each car's proportions ---------- */
+/* ---------- F1 Academy and Formula E: one authored shape, warped to each car's proportions ----------
+   (RW.ART.FINAL.FIX1: Formula 1, 2 and 3 no longer use it; each has its own shape in single-seaters.json, see single()) */
 /* base anchors: rear tip 0, rear axle 0.85, front axle 4.25, front wing tip 5.43 (wheelbase 3.40 m) */
 const CFG = {
-  f1:  { id: 'f1',  XA: 0.85, XB: 4.25, L: 5.43, hs: 1.00, rr: 0.360, fr: 0.3525, rim: 0.635, cover: true,  num: '16', fin: 'serrated', wing: 'f1', airbox: 'f1' },
-  f2:  { id: 'f2',  XA: 0.82, XB: 3.95, L: 5.24, hs: 1.03, rr: 0.360, fr: 0.350, rim: 0.635, cover: false, num: '7',  fin: 'plain', wing: 'big', airbox: 'big', spokes: 10 },
-  f3:  { id: 'f3',  XA: 0.80, XB: 3.78, L: 4.97, hs: 0.97, rr: 0.335, fr: 0.320, rim: 0.56,  cover: false, num: '11', fin: 'small', wing: 'big', airbox: 'big', spokes: 6 },
   f1a: { id: 'f1a', XA: 0.70, XB: 3.45, L: 4.30, hs: 0.95, rr: 0.295, fr: 0.280, rim: 0.50,  cover: false, num: '32', fin: 'none', wing: 'f4', airbox: 'f4', spokes: 5 },
   fe:  { id: 'fe',  XA: 0.98, XB: 4.08, L: 5.12, hs: 0.90, rr: 0.350, fr: 0.345, rim: 0.66,  cover: true,  num: '23', fin: 'none', wing: 'fe', airbox: 'none' }
 };
@@ -288,6 +286,122 @@ function open(cfg) {
   return out;
 }
 
+/* ---------- Formula 1, 2 and 3: each car's own shape (RW.ART.FINAL.FIX1) ----------
+   The user's review, 11 Dec: "the weekend car header cars for F1, F2 and F3 all look the same, only the colours
+   differ". The shapes are in single-seaters.json, which art/blender/final.py reads too, so the side profile and the
+   three-quarter view are the same car: the Ferrari SF-26, the Dallara F2 2024 and the Dallara F3 2025. */
+const SS = require('./single-seaters.json');
+
+/* the side view of a lofted body part: its top line forward, its bottom line back */
+function stationPath(st) {
+  const n = st.length, pts = [];
+  pts.push([st[0][0], st[0][1], 'c'], [st[0][0], st[0][2], 'c']);
+  for (let i = 1; i < n - 1; i++) pts.push([st[i][0], st[i][2]]);
+  pts.push([st[n - 1][0], st[n - 1][2], 'c'], [st[n - 1][0], st[n - 1][1], 'c']);
+  for (let i = n - 2; i > 0; i--) pts.push([st[i][0], st[i][1]]);
+  return smooth(pts, true);
+}
+/* a livery rule (the same maths as the Blender material rules): the area above, below or in a band over a line */
+function ruleD(r, x0, x1) {
+  const [[ax, az], [bx, bz]] = r.p, z = (x) => az + ((bz - az) * (x - ax)) / (bx - ax);
+  const xa = Math.max(x0, r.xmin === undefined ? x0 : r.xmin), xb = Math.min(x1, r.xmax === undefined ? x1 : r.xmax);
+  if (r.kind === 'above') return poly([[xa, z(xa)], [xb, z(xb)], [xb, 3], [xa, 3]], true);
+  if (r.kind === 'below') return poly([[xa, z(xa)], [xb, z(xb)], [xb, -1], [xa, -1]], true);
+  return poly([[xa, z(xa)], [xb, z(xb)], [xb, z(xb) + r.w], [xa, z(xa) + r.w]], true);
+}
+
+function single(id) {
+  const D = SS[id];
+  setFrame(D.hmax);
+  W = { x: (x) => x, h: (h) => h };
+  const L = [];
+  const add = (o) => L.push(resolve(o));
+  const part = (cid, p) => {
+    const d = stationPath(p.st), x0 = p.st[0][0] - 0.05, x1 = p.st[p.st.length - 1][0] + 0.05;
+    add({ clipDef: { id: cid, d } });
+    add({ c: 'body', k: 'fl', d });
+    for (const r of p.rules || []) add({ c: r.col, k: 'fill', clip: cid, d: ruleD(r, x0, x1), t: r.kind === 'band' ? ['fine'] : [] });
+  };
+  const { XA, XB, rr, fr } = D;
+  const [hx, hz, hr] = D.helmet;
+
+  /* rear wing: the pylon, the endplate with the wing elements seen on it, the beam wing below, the number */
+  add({ c: 'dark', k: 'line', w: 0.035, d: smooth(D.rw.pylon), t: ['fine'] });
+  if (D.rw.beam) add({ c: 'wing', k: 'fl', d: smooth(D.rw.beam, true), t: ['fine'] });
+  add({ c: D.rw.epCol, k: 'fl', d: smooth(D.rw.ep, true) });
+  for (const e of D.rw.el) add({ c: 'wingHi', k: 'fill', d: smooth(e, true), t: ['fine'] });
+  add({ num: { n: D.num, x: D.rw.numX, h: D.rw.numH, hm: D.rw.numHm, c: D.rw.epCol === 'body' ? 'num' : 'numPlate' }, t: D.rw.numHm > 0.12 ? [] : ['fine'] });
+
+  /* crash structure, rain light, diffuser, floor */
+  add({ c: 'dark', k: 'fl', d: smooth([[0.30, 0.30, 'c'], [0.30, 0.41, 'c'], [0.74, 0.45, 'c'], [0.80, 0.30, 'c']], true) });
+  add({ c: 'light', k: 'fill', d: poly([[0.315, 0.335], [0.37, 0.335], [0.37, 0.385], [0.315, 0.385]], true), t: ['fine'] });
+  add({ c: 'dark', k: 'fl', d: smooth([[0.40, 0.31, 'c'], [0.55, 0.17], [0.80, 0.065], [1.10, 0.04, 'c'], [1.10, 0.10, 'c'], [0.72, 0.21], [0.52, 0.32, 'c']], true) });
+  add({ c: 'dark', k: 'fl', d: smooth(D.floor, true) });
+
+  /* rear suspension, behind the sidepod and the wheel */
+  add({ c: 'dark', k: 'line', w: 0.02, d: poly([[XA + 0.63, rr + 0.11], [XA, rr + 0.11]]), t: ['fine'] });
+  add({ c: 'dark', k: 'line', w: 0.02, d: poly([[XA + 0.67, rr - 0.14], [XA, rr - 0.13]]), t: ['fine'] });
+  add({ c: 'dark', k: 'line', w: 0.016, d: poly([[XA + 0.57, rr + 0.06], [XA + 0.03, rr - 0.11]]), t: ['fine'] });
+
+  /* engine cover with the airbox, its livery, the fin, the intake and the roll-hoop camera */
+  part('cov', D.cover);
+  if (D.fin) {
+    const fd = D.fin.smooth ? smooth(D.fin.pts, true) : poly(D.fin.pts, true);
+    add({ clipDef: { id: 'fin', d: fd } });
+    add({ c: D.fin.col, k: 'fl', d: fd });
+    if (D.fin.stripe) add({ c: D.fin.stripe, k: 'line', w: 0.022, clip: 'fin', d: smooth([[0.62, 0.815], [1.40, 0.905], [2.00, 0.965], [2.46, 1.025]]), t: ['fine'] });
+  }
+  add({ c: 'dark', k: 'fl', d: smooth(D.intake.side, true), t: ['fine'] });
+  add({ c: 'dark', k: 'fill', d: poly([[D.tcam[0], D.tcam[1]], [D.tcam[2], D.tcam[1]], [D.tcam[2], D.tcam[3]], [D.tcam[0], D.tcam[3]]], true), t: ['fine'] });
+  const cv = D.cover.st, ci = (i) => [cv[i][0], cv[i][2] - 0.03];
+  add({ c: 'bodyHi', k: 'line', w: 0.026, d: smooth([ci(2), ci(4), ci(5)]), t: ['hl'] });
+
+  /* headrest, helmet */
+  add({ c: 'dark', k: 'fl', d: smooth([[hx - 0.29, hz - 0.10, 'c'], [hx - 0.27, hz - 0.005, 'c'], [hx - 0.12, hz, 'c'], [hx - 0.09, hz - 0.10, 'c']], true) });
+  add({ helmet: { x: hx, h: hz, r: hr } });
+
+  /* chassis and nose, its livery, the light streak and the nose number */
+  part('nose', D.chassis);
+  const ch = D.chassis.st, n = ch.length;
+  add({ c: 'bodyHi', k: 'line', w: 0.024, d: smooth([[ch[n - 7][0], ch[n - 7][2] - 0.035], [ch[n - 4][0], ch[n - 4][2] - 0.03], [ch[n - 2][0], ch[n - 2][2] - 0.025]]), t: ['hl'] });
+  add({ num: { n: D.num, x: D.noseNum[0], h: D.noseNum[1], hm: D.noseNum[2], c: 'num', skew: -8 }, t: ['fine'] });
+
+  /* halo and mirror */
+  add({ c: D.haloCol, k: 'line', w: 0.036, d: smooth(D.halo.map((p, i) => (i === 0 || i === D.halo.length - 1 ? [p[0], p[1], 'c'] : p))) });
+  add({ c: 'wingHi', k: 'line', w: 0.012, d: smooth([D.halo[1], D.halo[2], D.halo[3]].map((p) => [p[0] + 0.05, p[1] + 0.012])), t: ['fine'] });
+  const [mx, mz] = D.mirror;
+  if (D.mirrorStalk) add({ c: 'dark', k: 'line', w: 0.016, d: poly([[mx - 0.06, mz - 0.10], [mx - 0.02, mz - 0.02]]), t: ['fine'] });
+  else add({ c: 'dark', k: 'line', w: 0.014, d: poly([[mx - 0.06, mz - 0.06], [mx - 0.03, mz - 0.02]]), t: ['fine'] });
+  add({ c: D.mirrorCol, k: 'fl', d: smooth([[mx - 0.12, mz, 'c'], [mx - 0.06, mz + 0.02], [mx + 0.04, mz + 0.015, 'c'], [mx + 0.05, mz - 0.02, 'c'], [mx - 0.09, mz - 0.023, 'c']], true), t: ['fine'] });
+
+  /* sidepod with its livery, inlet, the undercut shade and a light streak */
+  part('pod', D.pod);
+  add({ c: 'dark', k: 'fl', d: smooth(D.pod.inlet, true), t: ['fine'] });
+  const ps = D.pod.st, pn = ps.length, front = ps[pn - 1], mid = ps[pn - 3];
+  add({ c: 'shade', k: 'fill', d: smooth([[front[0] - 0.01, front[1] + 0.02, 'c'], [mid[0] + 0.15, mid[1] + 0.06], [mid[0] - 0.05, mid[1] + 0.02, 'c'], [front[0] + 0.08, mid[1] + 0.03, 'c'], [front[0] + 0.12, front[1] + 0.02, 'c']], true), t: ['fine'] });
+  add({ c: 'bodyHi', k: 'line', w: 0.026, d: smooth([[ps[1][0] + 0.15, ps[1][2] + 0.01], [ps[2][0] + 0.2, ps[2][2] + 0.0], [ps[3][0] + 0.15, ps[3][2] - 0.02]]), t: ['hl'] });
+
+  /* front suspension: wishbones, track rod, push-rod */
+  const chz = ch[3][2];
+  add({ c: 'dark', k: 'line', w: 0.02, d: poly([[XB - 0.40, Math.min(chz - 0.06, fr + 0.17)], [XB, fr + 0.10]]) });
+  add({ c: 'dark', k: 'line', w: 0.02, d: poly([[XB - 0.46, 0.22], [XB, fr - 0.09]]) });
+  add({ c: 'dark', k: 'line', w: 0.016, d: poly([[XB - 0.42, fr + 0.02], [XB, fr + 0.01]]), t: ['fine'] });
+  add({ c: 'dark', k: 'line', w: 0.016, d: poly([[XB - 0.30, Math.min(chz - 0.04, fr + 0.22)], [XB - 0.03, fr - 0.08]]), t: ['fine'] });
+
+  /* wheels */
+  add({ wheel: { x: XA, r: rr, rim: D.rim, cover: false, spokes: D.spokes, tone: D.rimTone } });
+  add({ wheel: { x: XB, r: fr, rim: D.rim, cover: false, spokes: D.spokes, tone: D.rimTone } });
+
+  /* front wing: the pylons, the endplate with the elements seen on it, the lip */
+  add({ c: 'dark', k: 'line', w: 0.03, d: poly(D.fw.pylons), t: ['fine'] });
+  add({ c: D.fw.epCol, k: 'fl', d: smooth(D.fw.ep, true) });
+  for (const e of D.fw.el) add({ c: 'wingHi', k: 'fill', d: smooth(e, true), t: ['fine'] });
+  if (D.fw.lip) add({ c: D.fw.lip, k: 'line', w: 0.014, d: smooth([[D.fw.ep[0][0] + 0.06, 0.058], [(D.fw.ep[0][0] + D.L) / 2, 0.056], [D.L - 0.04, 0.057]]), t: ['fine'] });
+
+  const out = { id, L: D.L, layers: L, axles: [XA, XB], hmax: D.hmax, G, MX, W: Math.ceil(MX + D.L * S + 12), H: Math.ceil(G + 0.06 * S) };
+  return out;
+}
+
 /* ---------- the Ferrari 499P (WEC Hypercar), closed cockpit, wheels in arches, tall rear fin ---------- */
 function wec(num, crown) {
   setFrame(hmaxOf('wec'));
@@ -362,9 +476,9 @@ function wec(num, crown) {
 }
 
 function all() {
-  return { f1: open(CFG.f1), f2: open(CFG.f2), f3: open(CFG.f3), f1a: open(CFG.f1a), fe: open(CFG.fe), wec50: wec('50', false), wec51: wec('51', true) };
+  return { f1: single('f1'), f2: single('f2'), f3: single('f3'), f1a: open(CFG.f1a), fe: open(CFG.fe), wec50: wec('50', false), wec51: wec('51', true) };
 }
 const PALKEY = { wec50: 'wec', wec51: 'wec' };
-const NAMES = { f1: 'Formula 1, Ferrari colours, #16', f2: 'Formula 2, blue', f3: 'Formula 3, orange', f1a: 'F1 Academy, LEGO Racing #32 colours', fe: 'Formula E, white with electric blue', wec50: 'WEC, Ferrari 499P #50', wec51: 'WEC, Ferrari 499P #51 (the menu tile)' };
+const NAMES = { f1: 'Formula 1, the Ferrari SF-26, #16', f2: 'Formula 2, the Dallara F2 2024, blue', f3: 'Formula 3, the Dallara F3 2025, orange', f1a: 'F1 Academy, LEGO Racing #32 colours', fe: 'Formula E, white with electric blue', wec50: 'WEC, Ferrari 499P #50', wec51: 'WEC, Ferrari 499P #51 (the menu tile)' };
 
-module.exports = { S, PAL, PALKEY, CFG, NAMES, all, DIG, digits };
+module.exports = { S, PAL, PALKEY, CFG, SS, NAMES, all, DIG, digits };

@@ -18,7 +18,7 @@ const GRAD = ['body', 'cover', 'wing', 'dark', 'acc', 'halo', 'white', 'pink', '
 function svg(id, car, opt) {
   opt = opt || {};
   const small = !!opt.small;
-  const P = Object.assign({ shade: '#000000', glassHi: '#BFD4F2', wingHi: '#3B414B' }, pal(id));
+  const P = Object.assign({ shade: '#000000', glassHi: '#BFD4F2', wingHi: '#3B414B', under: '#121418' }, pal(id));
   const pre = 'rw' + id + (small ? 's' : '') + '-';
   const sw = small ? 2.6 : 1.5;                     // outline width in px of the 120 px-per-metre drawing
   const ink = ' stroke="' + INK + '" stroke-opacity=".55" stroke-width="' + sw + '" stroke-linejoin="round"';
@@ -42,6 +42,10 @@ function svg(id, car, opt) {
   defs.push('<filter id="' + pre + 'shadow" x="-10%" y="-300%" width="120%" height="700%"><feGaussianBlur stdDeviation="' + (small ? 4 : 5) + '"/></filter>');
   defs.push('<radialGradient id="' + pre + 'tyre" cx=".38" cy=".3" r=".8"><stop offset="0" stop-color="#4C525D"/><stop offset=".45" stop-color="#1C1F26"/><stop offset="1" stop-color="#07080B"/></radialGradient>');
   defs.push('<linearGradient id="' + pre + 'rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F1F4F8"/><stop offset=".5" stop-color="#9AA3AF"/><stop offset="1" stop-color="#4A515D"/></linearGradient>');
+  /* darker rims for the Formula 1 (gunmetal) and the Formula 3 (black), only where a car uses them */
+  const tones = new Set(car.layers.filter((l) => l.wheel && l.wheel.tone).map((l) => l.wheel.tone));
+  if (tones.has('dark')) defs.push('<linearGradient id="' + pre + 'rimdark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A9B0BA"/><stop offset=".5" stop-color="#4A515C"/><stop offset="1" stop-color="#1E2228"/></linearGradient>');
+  if (tones.has('black')) defs.push('<linearGradient id="' + pre + 'rimblack" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6A717C"/><stop offset=".5" stop-color="#25292F"/><stop offset="1" stop-color="#0E1013"/></linearGradient>');
   defs.push('<radialGradient id="' + pre + 'disc" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="' + shade(P.disc, 0.35) + '"/><stop offset=".55" stop-color="' + P.disc + '"/><stop offset="1" stop-color="' + shade(P.disc, -0.4) + '"/></radialGradient>');
   defs.push('<linearGradient id="' + pre + 'visor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5F7FAE"/><stop offset=".45" stop-color="#18243A"/><stop offset="1" stop-color="#0A0F18"/></linearGradient>');
 
@@ -94,7 +98,8 @@ function wheel(w, P, pre, small, sw) {
       }
     }
   } else {
-    o.push(c(rr, ' fill="#14161B" stroke="url(#' + pre + 'rim)" stroke-width="' + r1(Math.max(1.2, R * 0.05)) + '"'));
+    const rg = pre + (w.tone === 'dark' ? 'rimdark' : w.tone === 'black' ? 'rimblack' : 'rim');
+    o.push(c(rr, ' fill="#14161B" stroke="url(#' + rg + ')" stroke-width="' + r1(Math.max(1.2, R * 0.05)) + '"'));
     const n = w.spokes || 5;
     if (!small || n <= 6) {
       let d = '';
@@ -104,9 +109,9 @@ function wheel(w, P, pre, small, sw) {
         const pC = [cx + Math.cos(a + hw * 0.55) * rr * 0.93, cy + Math.sin(a + hw * 0.55) * rr * 0.93], pD = [cx + Math.cos(a - hw * 0.55) * rr * 0.93, cy + Math.sin(a - hw * 0.55) * rr * 0.93];
         d += 'M' + [pA, pB, pC, pD].map((p) => r1(p[0]) + ',' + r1(p[1])).join('L') + 'Z';
       }
-      o.push('<path d="' + d + '" fill="url(#' + pre + 'rim)"/>');
+      o.push('<path d="' + d + '" fill="url(#' + rg + ')"/>');
     }
-    o.push(c(rr * 0.24, ' fill="url(#' + pre + 'rim)"'));
+    o.push(c(rr * 0.24, ' fill="url(#' + rg + ')"'));
   }
   o.push(c(R * 0.07, ' fill="#2B3038"'));
   o.push('<path d="M' + r1(cx - R * 0.8) + ',' + r1(cy - R * 0.32) + 'A' + r1(R * 0.88) + ',' + r1(R * 0.88) + ' 0 0,1 ' + r1(cx - R * 0.12) + ',' + r1(cy - R * 0.86) + '" fill="none" stroke="#fff" stroke-opacity=".32" stroke-width="' + r1(Math.max(1.4, R * 0.08)) + '" stroke-linecap="round" filter="url(#' + pre + 'blur)"/>');

@@ -496,10 +496,8 @@ def warp_all(skip=()):
 # ------------------------------------------------------------------ the open-wheel cars
 
 CARS = {
-    # anchors as in cars-geom.cjs: base rear tip 0, rear axle 0.85, front axle 4.25, wing tip 5.43
-    'f1':  dict(XA=0.85, XB=4.25, L=5.43, hs=1.00, rr=0.360, fr=0.3525, rim=0.635, cover=True, num='16', fin='serrated', wing='f1', yw=1.0),
-    'f2':  dict(XA=0.82, XB=3.95, L=5.24, hs=1.03, rr=0.360, fr=0.350, rim=0.635, cover=False, num='7', fin='plain', wing='big', yw=1.0, spokes=10),
-    'f3':  dict(XA=0.80, XB=3.78, L=4.97, hs=0.97, rr=0.335, fr=0.320, rim=0.56, cover=False, num='11', fin='small', wing='big', yw=0.95, spokes=6),
+    # F1 Academy and Formula E: anchors as in cars-geom.cjs (base rear tip 0, rear axle 0.85, front axle 4.25, wing tip 5.43).
+    # Formula 1, 2 and 3 have their own shapes in art/final/build/single-seaters.json (single_seater below).
     'f1a': dict(XA=0.70, XB=3.45, L=4.30, hs=0.95, rr=0.295, fr=0.280, rim=0.50, cover=False, num='32', fin='none', wing='f4', yw=0.88, spokes=5),
     'fe':  dict(XA=0.98, XB=4.08, L=5.12, hs=0.90, rr=0.350, fr=0.345, rim=0.66, cover=True, num='23', fin='none', wing='fe', yw=1.0),
 }
@@ -729,6 +727,180 @@ def open_wheeler(cid):
     WARP['x'], WARP['h'] = (lambda x: x), 1.0   # helmet rules are already final
     bake(ellipsoid('helmet', (hx, 0, hz), (hr * 1.05, hr * 0.92, hr), hm))
     return cfg['L'], 1.9 * yw
+
+
+# ------------------------------------------------------------------ Formula 1, 2 and 3: each car's own shape
+
+SS = {}
+RIM_TONE = {'dark': '#3C424B', 'silver': '#B9C1CC', 'black': '#1E2126'}
+
+
+def load_ss():
+    """the shapes the side profiles use too (art/final/build/single-seaters.json), so the menu and the header match"""
+    if not SS:
+        import json
+        here = os.path.dirname(os.path.abspath(__file__)) if '__file__' in globals() else os.path.join(os.getcwd(), 'art', 'blender')
+        with open(os.path.join(here, '..', 'final', 'build', 'single-seaters.json'), 'r', encoding='utf-8') as fh:
+            SS.update(json.load(fh))
+    return SS
+
+
+def bend(ob, fn):
+    """move each vertex up by fn(y): the crescent rear wing of the F2, the front wing elements rising to the nose"""
+    for v in ob.data.vertices:
+        v.co.z += fn(v.co.y)
+    ob.data.update()
+    return ob
+
+
+def single_seater(cid):
+    """RW.ART.FINAL.FIX1 (the user, 11 Dec: "the weekend car header cars for F1, F2 and F3 all look the same, only the
+    colours differ"): the Ferrari SF-26, the Dallara F2 2024 and the Dallara F3 2025, each from its own shape"""
+    D, P = load_ss()[cid], PAL[cid]
+    WARP['x'], WARP['h'] = (lambda x: x), 1.0
+    extra = {'under': '#121418', 'halo': '#1D2026', 'numPlate': P['plate']}
+    col = lambda role: extra.get(role) or P[role]
+
+    def rules(lst):
+        out = []
+        for r in lst:
+            d = dict(kind=r['kind'], p=tuple(tuple(q) for q in r['p']), w=r.get('w', 0.0), col=col(r['col']))
+            for k in ('xmin', 'xmax'):
+                if k in r:
+                    d[k] = r[k]
+            out.append(d)
+        return out
+
+    def loft(part, name, mat, mirror=False, cap=None, N=100):
+        st = part['st']
+        lo = Loft(st[0][0], st[-1][0], keyed([tuple(s) for s in st], n=part['n'], taper=part.get('taper', 0.0)), N=N)
+        lo.build(name, mat, mirror=mirror, cap_mat=cap)
+        return lo
+
+    def outline(pts):
+        return [tuple(p) for p in pts]
+    XA, XB, rr, fr = D['XA'], D['XB'], D['rr'], D['fr']
+    dark = material('dark', P['dark'], 'carbon')
+    wingm = material('wing-' + cid, P['wing'], 'carbon')
+    paint_or_carbon = lambda role: 'carbon' if role in ('wing', 'dark', 'under') else 'paint'
+
+    # ---- chassis and nose, the cockpit opening
+    chassis = loft(D['chassis'], 'chassis', material('chassis-' + cid, P['body'], 'paint', rules=rules(D['chassis']['rules'])), N=110)
+    cx, cz, sx, sy = D['cockpit']
+    ellipsoid('cockpit', (cx, 0, cz), (sx, sy, 0.035), dark)
+    chz = D['chassis']['st'][3][2]
+
+    # ---- engine cover with the airbox, the intake, the roll-hoop camera, the fin
+    loft(D['cover'], 'cover', material('cover-' + cid, P['body'], 'paint', rules=rules(D['cover']['rules'])), N=90)
+    ix, iz, isx, isy, isz = D['intake']['ball']
+    ellipsoid('intake', (ix, 0, iz), (isx, isy, isz), material('intake', '#07080B', 'carbon', rough=0.8))
+    t0, tz0, t1, tz1 = D['tcam']
+    bm = bmesh.new()
+    bmesh.ops.create_cube(bm, size=1.0)
+    tc = mesh_obj('tcam', bm, dark, smooth=False)
+    tc.location, tc.scale = ((t0 + t1) / 2, 0, (tz0 + tz1) / 2), (t1 - t0, 0.15, tz1 - tz0)
+    if D.get('fin'):
+        fin = D['fin']
+        frules = [dict(kind='band', p=((0.62, 0.815), (2.46, 1.025)), w=0.022, col=col(fin['stripe']))] if fin.get('stripe') else None
+        plate('fin', outline(fin['pts']), -0.007, 0.007, material('fin-' + cid, col(fin['col']), 'paint', rules=frules), closed_pts=bool(fin['smooth']))
+
+    # ---- sidepods (both sides) with their livery and the dark inlet
+    pod = loft(D['pod'], 'pod', material('pod-' + cid, P['body'], 'paint', rules=rules(D['pod']['rules'])), mirror=True, cap=material('inlet', '#07080B', 'carbon', rough=0.8), N=80)
+
+    # ---- floor (the plank and its outer edges), diffuser, crash structure, rain light
+    tr = D['trackR'] + 0.02
+    bm = bmesh.new()
+    pts = [(XA + 0.22, -tr), (XB - 0.40, -tr), (XB - 0.05, -0.42), (XB - 0.05, 0.42), (XB - 0.40, tr), (XA + 0.22, tr)]
+    f = bm.faces.new([bm.verts.new((x, y, 0.035)) for x, y in pts])
+    ex = bmesh.ops.extrude_face_region(bm, geom=[f])
+    bmesh.ops.translate(bm, verts=[e for e in ex['geom'] if isinstance(e, bmesh.types.BMVert)], vec=(0, 0, 0.03))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
+    mesh_obj('floor', bm, dark, smooth=False)
+    for s in (-1, 1):
+        plate('flooredge', outline(D['floor']), s * tr, s * (tr - 0.02), dark)
+    Loft(0.42, 1.05, keyed([(0.42, 0.20, 0.32, 0.42), (0.80, 0.07, 0.25, 0.46), (1.05, 0.04, 0.12, 0.48)], n=6), N=20).build('diffuser', dark)
+    Loft(0.30, 0.80, keyed([(0.30, 0.30, 0.41, 0.06), (0.80, 0.30, 0.45, 0.12)], n=3), N=12).build('crash', dark)
+    bm = bmesh.new()
+    bmesh.ops.create_cube(bm, size=1.0)
+    light = mesh_obj('rainlight', bm, material('rain', '#FF2B2B', 'light'), smooth=False)
+    light.location, light.scale = (0.296, 0, 0.36), (0.01, 0.05, 0.05)
+
+    # ---- rear wing: endplates, the elements (the F2's crescent), the beam wing, the pylon, the endplate numbers
+    rw = D['rw']
+    yep = rw['yep']
+    epm = material('endplate-' + cid, col(rw['epCol']), paint_or_carbon(rw['epCol']))
+    for s in (-1, 1):
+        plate('endplate', outline(rw['ep']), s * yep, s * (yep - 0.02), epm)
+    for i, e in enumerate(rw['el']):
+        ob = plate('rw%d' % i, outline(e), -yep + 0.01, yep - 0.01, wingm)
+        if rw['bend']:
+            bend(ob, lambda y, b=rw['bend']: b * (abs(y) / yep) ** 2 - b)
+    if rw.get('beam'):
+        plate('beam', outline(rw['beam']), -0.36, 0.36, wingm)
+    tube('swan', [(x, 0, z) for x, z in rw['pylon']] + [(rw['pylon'][-1][0] - 0.06, 0, rw['el'][0][1][1] - 0.01)], 0.022, dark)
+    numc = P['num'] if rw['epCol'] == 'body' else P['plate']
+    for s in (-1, 1):
+        text_decal('epnum', D['num'], rw['numX'], rw['numH'], rw['numHm'] * 1.27, lambda x, z: yep, s, material('epnum-' + cid, numc, 'flat'), off=0.002)
+
+    # ---- front wing: endplates, the elements (rising to the nose on the F2), the pylons
+    fwd = D['fw']
+    fw = fwd['w']
+    fepm = material('fep-' + cid, col(fwd['epCol']), paint_or_carbon(fwd['epCol']))
+    for s in (-1, 1):
+        plate('fep', outline(fwd['ep']), s * fw, s * (fw - 0.02), fepm)
+    for i, e in enumerate(fwd['el']):
+        ob = plate('fw%d' % i, outline(e), -fw + 0.01, fw - 0.01, wingm)
+        if fwd['bend']:
+            bend(ob, lambda y, b=fwd['bend']: b * max(0.0, 1 - abs(y) / (fw * 0.85)) ** 1.5)
+    (px_, pz0), (_, pz1) = fwd['pylons']
+    for s in (-1, 1):
+        rod('pylon', (px_, s * 0.07, pz0), (px_, s * 0.07, pz1), 0.014, dark)
+
+    # ---- suspension, both sides: front wishbones, track rod and push-rod; rear wishbones
+    sus = material('sus', '#15171B', 'carbon', rough=0.7)
+    oF = D['trackF'] - D['tyreF'] / 2 + 0.03
+    oR = D['trackR'] - D['tyreR'] / 2 + 0.03
+    for s in (-1, 1):
+        for a, b in (((XB - 0.40, 0.14, min(chz - 0.06, fr + 0.17)), (XB, oF, fr + 0.10)), ((XB - 0.10, 0.14, min(chz - 0.08, fr + 0.15)), (XB, oF, fr + 0.10)),
+                     ((XB - 0.46, 0.12, 0.22), (XB, oF, fr - 0.09)), ((XB - 0.12, 0.12, 0.21), (XB, oF, fr - 0.09)),
+                     ((XB - 0.42, 0.12, fr + 0.02), (XB + 0.06, oF, fr + 0.01)),
+                     ((XB - 0.30, 0.16, min(chz - 0.04, fr + 0.22)), (XB - 0.03, oF - 0.04, fr - 0.08)),
+                     ((XA + 0.63, 0.14, rr + 0.11), (XA, oR, rr + 0.11)), ((XA + 0.25, 0.14, rr + 0.11), (XA, oR, rr + 0.11)),
+                     ((XA + 0.67, 0.14, rr - 0.14), (XA, oR, rr - 0.13)), ((XA + 0.28, 0.14, rr - 0.14), (XA, oR, rr - 0.13))):
+            rod('arm', (a[0], s * a[1], a[2]), (b[0], s * b[1], b[2]), 0.011, sus)
+
+    # ---- halo and mirrors
+    H = D['halo']
+    halo_m = material('halo-' + cid, col(D['haloCol']), 'paint')
+    for s in (-1, 1):
+        tube('halo', [(H[0][0], s * 0.23, H[0][1]), (H[1][0], s * 0.225, H[1][1]), (H[2][0], s * 0.19, H[2][1]), (H[3][0], s * 0.11, H[3][1]), (H[4][0], 0, H[4][1])], 0.022, halo_m)
+    tube('halo-pillar', [(H[4][0], 0, H[4][1]), ((H[4][0] + H[5][0]) / 2, 0, (H[4][1] + H[5][1]) / 2 + 0.015), (H[5][0], 0, H[5][1])], 0.022, halo_m)
+    mx, mz, my = D['mirror']
+    for s in (-1, 1):
+        if D.get('mirrorStalk'):
+            rod('mirror-stalk', (mx - 0.07, s * 0.30, mz - 0.11), (mx - 0.01, s * (my - 0.03), mz - 0.01), 0.009, dark)
+        else:
+            rod('mirror-stalk', (mx - 0.04, s * (my - 0.10), mz - 0.07), (mx - 0.01, s * (my - 0.02), mz - 0.01), 0.008, dark)
+        ellipsoid('mirror', (mx, s * my, mz), (0.065, 0.038, 0.027), material('mirror-' + cid, col(D['mirrorCol']), 'paint'))
+
+    # ---- numbers on the nose (both sides)
+    nx, nz, nh = D['noseNum']
+    numm = material('num-' + cid, P['num'], 'flat')
+    for s in (-1, 1):
+        text_decal('nosenum', D['num'], nx, nz, nh * 1.4, lambda x, z: chassis.surf(x, z), s, numm, off=0.004, skew=0.12)
+
+    # ---- wheels and the helmet
+    for s in (-1, 1):
+        for xa, r, w, tw in ((XA, rr, D['tyreR'], D['trackR']), (XB, fr, D['tyreF'], D['trackF'])):
+            wheel('wheel', xa, s * tw, r, r, w, D['rim'], s, cover=False, spokes=D['spokes'], band=P.get('band'), disc_hex=P['disc'], spoke_hex=RIM_TONE[D['rimTone']])
+    hx, hz, hr = D['helmet']
+    top, low, line = P['helmet']
+    hm = material('helmet-' + cid, low, 'paint', rules=[
+        dict(kind='above', p=((hx - 2 * hr, hz - 0.05 * hr), (hx + 2 * hr, hz + 0.3 * hr)), col=top),
+        dict(kind='band', p=((hx - 2 * hr, hz - 0.18 * hr), (hx + 2 * hr, hz + 0.17 * hr)), w=0.12 * hr, col=line),
+        dict(kind='band', p=((hx - 2 * hr, hz - 0.5 * hr), (hx + 2 * hr, hz - 0.3 * hr)), w=0.5 * hr, col='#14161A', xmin=hx + 0.25 * hr)])
+    bake(ellipsoid('helmet', (hx, 0, hz), (hr * 1.05, hr * 0.92, hr), hm))
+    return D['L'], 2 * D['trackR'] + D['tyreR']
 
 
 # ------------------------------------------------------------------ the Ferrari 499P
@@ -1157,6 +1329,8 @@ def main():
             else:
                 if subj.startswith('wec'):
                     L, Wd = hypercar(subj[3:])
+                elif subj in ('f1', 'f2', 'f3'):
+                    L, Wd = single_seater(subj)
                 else:
                     L, Wd = open_wheeler(subj)
                 sun('key', (0.45, -0.7, 1.0), 3.4, 10)
