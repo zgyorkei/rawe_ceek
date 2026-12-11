@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RW.VIEWS: the calendar views</title>
+<style>
+  :root { color-scheme: dark; --bg: #0b0d10; --pn: #14181d; --ln: #262d36; --fg: #e6eaee; --mut: #9aa5b2; --cy: #38d6ea; --gr: #30e07a; --am: #ffb62e; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.55 "Segoe UI", system-ui, sans-serif; }
+  main { max-width: 1180px; margin: 0 auto; padding: 28px 22px 60px; }
+  h1 { font: 700 26px/1.2 ui-monospace, "Cascadia Mono", Consolas, monospace; letter-spacing: .04em; margin: 0 0 6px; }
+  h2 { font: 700 15px ui-monospace, "Cascadia Mono", Consolas, monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--cy); margin: 34px 0 10px; }
+  p.lead { color: var(--mut); margin: 0 0 18px; }
+  code { font: 13px ui-monospace, "Cascadia Mono", Consolas, monospace; color: #cfe9ee; background: #0f1418; padding: 1px 5px; border-radius: 3px; }
+  table { width: 100%; border-collapse: collapse; background: var(--pn); border: 1px solid var(--ln); }
+  th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--ln); }
+  th { width: 230px; color: var(--mut); font-weight: 600; }
+  .ok { color: var(--gr); font-weight: 700; }
+  .gap li { margin: 4px 0; }
+  .shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 14px; }
+  .shots.phone { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); }
+  figure { margin: 0; background: var(--pn); border: 1px solid var(--ln); border-radius: 6px; overflow: hidden; }
+  figure img { display: block; width: 100%; height: auto; }
+  figcaption { padding: 6px 9px; font: 12px ui-monospace, "Cascadia Mono", Consolas, monospace; color: var(--mut); }
+  a { color: var(--cy); }
+  .box { background: var(--pn); border: 1px solid var(--ln); border-left: 3px solid var(--am); padding: 10px 14px; border-radius: 4px; }
+</style>
+</head>
+<body>
+<main>
+<h1>RW.VIEWS: the calendar views</h1>
+<p class="lead">Rawe Ceek, branch <code>item/RW.VIEWS</code> on 99b7516 (item/RW.ART.FINAL). The user's pick on RW.DESIGN: A "Pit wall" with Night glass mixed in, dark first. One page for the Chrome app window, the desktop app's window and the phone; it switches layout at 860 px of its own width.</p>
+
+<h2>What is there</h2>
+<table>
+<tr><th>1. Series menu with the cars</th><td>Left rail with each series' side-view car, folding to the small car and the series code; a drawer on a phone. WEC Hypercar / LMGT3 switch (Hypercar by default). A reserved slot per row for RW.CAL-SYNC's button. <code>src/components/cal/SeriesMenu.tsx</code></td></tr>
+<tr><th>2. Calendar, list, results</th><td>Auto, Month, Weekend, List. Auto shows the weekend card on a race weekend, the month otherwise. The weekend card shows each series' car in three-quarter view; two or three cards side by side on a PC, stacked on a phone. The list opens at the weekend now or next. Every Results button opens the classification with its source and read time. <code>src/pages/Calendar.tsx</code>, <code>src/components/cal/</code></td></tr>
+<tr><th>3. Day detail, live weather</th><td>Side sheet on a PC, 90 percent bottom sheet on a phone: program with both clocks, Open-Meteo hourly weather with wind and gusts (session hours shaded, cached 15 or 60 minutes, last payload kept on failure, 16-day horizon, archive labelled modelled), the weekend's days, sources, credits. No rain radar in v1. <code>src/components/cal/DaySheet.tsx</code>, <code>src/lib/weather.ts</code></td></tr>
+<tr><th>4. Outlines and corner pictures</th><td>30 outlines (F1DB, CC BY 4.0, Jules Roy; Le Mans from Commons, public domain); 12 corner pictures, only approved corners, PD / CC0 / CC BY / CC BY-SA, faded to 32 percent and tinted under a scrim; flags from flag-icons (MIT). Credits in the day sheet and on About. <code>scripts/circuit-art.mjs</code>, <code>src/art/circuits.json</code></td></tr>
+<tr><th>5. Firestore, offline cache</th><td>Season documents of last, this and next year per series through desktop-kit/sync's Firestore with its offline cache; results read on demand. <code>src/lib/useRaceData.ts</code></td></tr>
+<tr><th>6. Device time zone</th><td>Your time big, the track's time small, '+1d' where the dates differ; sessions on the circuit's own date. <code>src/lib/time.ts</code></td></tr>
+<tr><th>7. PC window and phone</th><td>Wide and narrow layouts by the calendar's width; the app's navigation is a slim top bar from 1200 px. <code>src/calendar.css</code>, <code>src/lib/nav.ts</code></td></tr>
+</table>
+
+<h2>Q's follow-up on RW.DESIGN</h2>
+<div class="box">
+<p><b>1. PC month: flag top left, city and country on one row.</b> <code>src/components/cal/Month.tsx:40</code>, <code>src/components/cal/Month.tsx:41</code>, <code>src/components/cal/Bits.tsx:37</code>, <code>src/calendar.css:130</code> to <code>src/calendar.css:135</code>. Screen: pc-2-month.</p>
+<p><b>2. Corner picture within 25 to 40 percent, with its scrim.</b> <code>src/calendar.css:12</code> and <code>:13</code> (<code>--pic-fade: .32</code>), <code>src/calendar.css:108</code> (opacity), <code>src/calendar.css:112</code> (scrim), <code>src/components/cal/Bits.tsx:56</code> to <code>:63</code>. Screens: pc-1, pc-3.</p>
+</div>
+
+<h2>Gates</h2>
+<p>Type check, the whole unit suite (with <code>test/views.test.ts</code>, 23 cases) and the production build, through <code>aao run --heavy</code>. Results: see the chat report and the note on RW.VIEWS.</p>
+
+<h2>Screens: PC, 1400 x 900</h2>
+<div class="shots">
+<figure><img src="screens/RW.VIEWS/pc-1-weekend-auto.png" alt=""><figcaption>pc-1 Auto on a race weekend: the weekend card</figcaption></figure>
+<figure><img src="screens/RW.VIEWS/pc-2-month.png" alt=""><figcaption>pc-2 Month</figcaption></figure>
+<figure><img src="screens/RW.VIEWS/pc-3-day-sheet-weather.png" alt=""><figcaption>pc-3 Day sheet with the live weather</figcaption></figure>
+<figure><img src="screens/RW.VIEWS/pc-4-results.png" alt=""><figcaption>pc-4 Results</figcaption></figure>
+<figure><img src="screens/RW.VIEWS/pc-5-month-winners-shown.png" alt=""><figcaption>pc-5 Hide winners off</figcaption></figure>
+<figure><img src="screens/RW.VIEWS/pc-6-rail-folded.png" alt=""><figcaption>pc-6 Series rail folded</figcaption></figure>
+<figure><img src="screens/RW.VIEWS/pc-7-list.png" alt=""><figcaption>pc-7 List</figcaption></figure>
+<figure><img src="screens/RW.VIEWS/pc-8-weekend-two-series.png" alt=""><figcaption>pc-8 Two series at one venue</figcaption></figure>
+<figure><img src="screens/RW.VIEWS/pc-9-weekend-wec-lmgt3.png" alt=""><figcaption>pc-9 WEC with the LMGT3 switch</figcaption></figure>
+<figure><img src="screens/RW.VIEWS/pc-10-about-credits.png" alt=""><figcaption>pc-10 About with the credits</figcaption></figure>
+</div>
+
+<h2>Screens: phone, 390 x 844</h2>
+<div class="shots phone">
+<figure><img src="screens/RW.VIEWS/phone-1-weekend-auto.png" alt=""><figcaption>phone-1 Weekend</figcaption></figure>
+<figure><img src="screens/RW.VIEWS/phone-2-month.png" alt=""><figcaption>phone-2 Month and day card</figcaption></figure>
+<figure><img src="screens/RW.VIEWS/phone-3-day-sheet.png" alt=""><figcaption>phone-3 Bottom sheet</figcaption></figure>
+<figure><img src="screens/RW.VIEWS/phone-4-menu-drawer.png" alt=""><figcaption>phone-4 Series drawer</figcaption></figure>
+<figure><img src="screens/RW.VIEWS/phone-5-list.png" alt=""><figcaption>phone-5 List</figcaption></figure>
+<figure><img src="screens/RW.VIEWS/phone-6-month-day-card.png" alt=""><figcaption>phone-6 Day card</figcaption></figure>
+<figure><img src="screens/RW.VIEWS/phone-7-results.png" alt=""><figcaption>phone-7 Results</figcaption></figure>
+</div>
+
+<h2>Gaps, for follow-up items</h2>
+<ol class="gap">
+<li>Corner pictures for 18 circuits: this item's Commons searches found no free picture of the approved corner without race cars, sponsor boards or another corner. They show the outline only.</li>
+<li>Hungaroring: which turn "the Michael Schumacher corner" is needs the user's answer.</li>
+<li>Formula E's seven venues of their own have no outline and no corner yet; their art follows the Formula E corner review.</li>
+<li>The month cell shows your time only (the track's time is its tooltip, and is in the list, the card and the sheets).</li>
+<li>The demo data has no weekend with two venues: two cards side by side are covered by the CSS and a test, not a screen.</li>
+<li>Offline, the corner pictures (not precached, about 2 MB) do not show.</li>
+<li>Light theme later (dark first).</li>
+</ol>
+</main>
+</body>
+</html>

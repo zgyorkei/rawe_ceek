@@ -1,0 +1,69 @@
+import art from '../art/circuits.json';
+import type { Round } from './raceData';
+
+// The circuits' art (scripts/circuit-art.mjs writes src/art/circuits.json): the outline drawn behind a day, the
+// approved corner's picture faded behind it (25 to 40 percent, with a scrim; RW.RESEARCH 4.8), the coordinates for
+// the weather, and each file's credit. A round finds its circuit by the sync's circuitKey.
+
+export interface Outline {
+  viewBox: string;
+  d: string;
+  transform: string | null;
+  layout: string;
+  source: string;
+  page: string;
+}
+
+export interface Picture {
+  src: string;
+  title: string;
+  page: string;
+  author: string;
+  licence: string;
+  licenceUrl: string | null;
+  width: number;
+  height: number;
+  change: string;
+}
+
+export interface CircuitArt {
+  name: string;
+  city: string;
+  country: string;
+  countryCode: string;
+  timeZone: string;
+  lat: number | null;
+  long: number | null;
+  coordsSource: string | null;
+  outline: Outline | null;
+  /** The corner the user approved on RW.CORNERS.REVIEW, or null (Formula E's venues: their review comes later). */
+  corner: string | null;
+  picture: Picture | null;
+}
+
+export const CIRCUIT_ART = (art as unknown as { circuits: Record<string, CircuitArt> }).circuits;
+
+/** A round's circuit art, or null for a circuit the table does not have. */
+export const artOf = (round: Pick<Round, 'circuitKey'>): CircuitArt | null => (round.circuitKey ? CIRCUIT_ART[round.circuitKey] ?? null : null);
+
+/** Where the weather is asked for: the round's own point (Formula 1's source gives it), else the circuit table's. */
+export function placeOf(round: Pick<Round, 'circuitKey' | 'lat' | 'long'>): { lat: number; long: number } | null {
+  if (round.lat !== null && round.long !== null && Number.isFinite(round.lat) && Number.isFinite(round.long)) return { lat: round.lat, long: round.long };
+  const a = artOf(round);
+  return a && a.lat !== null && a.long !== null ? { lat: a.lat, long: a.long } : null;
+}
+
+/** The flag's file: flag-icons' 4x3 set, never emoji (RW.RESEARCH 4.5). */
+export const flagSrc = (countryCode: string) => `/flags/${countryCode.toLowerCase()}.svg`;
+
+/** One credit line for a picture: the file, its author, the licence and the change (CC BY's three duties). */
+export const pictureCredit = (p: Picture) => `"${p.title}" by ${p.author}, ${p.licence}, via Wikimedia Commons; ${p.change}.`;
+
+/** The credits the About page lists (RW.RESEARCH 4.10). */
+export function allCredits(): { outlines: string[]; pictures: { key: string; corner: string | null; picture: Picture }[] } {
+  const outlines = [...new Set(Object.values(CIRCUIT_ART).flatMap((c) => (c.outline ? [c.outline.source] : [])))];
+  const pictures = Object.entries(CIRCUIT_ART)
+    .filter(([, c]) => c.picture)
+    .map(([key, c]) => ({ key, corner: c.corner, picture: c.picture as Picture }));
+  return { outlines, pictures };
+}

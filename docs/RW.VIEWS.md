@@ -1,0 +1,67 @@
+# RW.VIEWS: the calendar views
+
+What item RW.VIEWS built on `item/RW.VIEWS` (base 99b7516, item/RW.ART.FINAL), in the look the user picked on RW.DESIGN:
+direction A "Pit wall" with Night glass mixed in, dark first. The same page shows in the Chrome app window, the desktop
+app's window and the phone; it switches between its wide and narrow layout at 860 px of its own width.
+
+## What is there
+
+| Brief point | Where |
+|---|---|
+| 1. Collapsible series menu with the cars | `src/components/cal/SeriesMenu.tsx`: a left rail of 236 px with each series' side-view car, name and shown/hidden state, folding to 66 px (small car and series code); a drawer from the left on a phone. The WEC row has the Hypercar and LMGT3 switch (Hypercar by default). Each row keeps an empty slot (`.si-slot`, `data-for="RW.CAL-SYNC"`) for RW.CAL-SYNC's one-click calendar sync button. |
+| 2. Calendar, list and results views | `src/pages/Calendar.tsx` with Auto, Month, Weekend and List. Auto shows the weekend card on a race weekend (from the day before the first session to the last day) and the month otherwise. Month: `src/components/cal/Month.tsx` (full day cells on a PC; a compact month and the selected day's card on a phone). Weekend: `src/components/cal/WeekendView.tsx` (one card per venue, the series' three-quarter car in each block header, two or three cards side by side on a PC, stacked on a phone). List: `src/components/cal/ListView.tsx` (a banner per weekend with the outline, flag, city, country, race name and series chips, then one tile per session; it opens at the weekend now or next). Results: `src/components/cal/ResultsSheet.tsx` behind every Results button (final or provisional, the source and when it was read; Leclerc, #16 and the Ferrari #50 and #51 highlighted; the WEC lists the chosen class first). |
+| 3. Day detail with live weather | `src/components/cal/DaySheet.tsx`: a side sheet on a PC, a bottom sheet of 90 percent on a phone. The program per series with both clocks and the state, the weather of every venue racing that day, the weekend's other days, the sources with their read times, the outline and picture credits. Weather: `src/lib/weather.ts` and `src/components/cal/Weather.tsx` (Open-Meteo from the page, no key; hourly temperature, rain chance, sky, wind, gusts and direction, from one hour before the first session to one hour after the last, session hours shaded; 15 minutes cache on the day, 60 otherwise, kept on the device; the last payload stays with its time when a call fails, and a failed call waits a minute; past 16 days it says when the forecast comes; older days from the archive, labelled modelled; "Weather data by Open-Meteo.com"). No rain radar in v1. |
+| 4. Track silhouettes and corner pictures | `scripts/circuit-art.mjs` writes `src/art/circuits.json`, `public/corners/*.jpg` (12 pictures, 800 px) and `public/flags/*.svg` (flag-icons, MIT, with its LICENSE.txt). 30 outlines: F1DB (CC BY 4.0, Jules Roy) for 29 circuits in their 2026 and 2027 layouts, Le Mans from Wikimedia Commons (public domain). Pictures only for corners the user approved on RW.CORNERS.REVIEW, each under PD, CC0, CC BY or CC BY-SA, faded to 32 percent, tinted in the series colour, under a scrim. Credits in the day sheet and on About (`src/pages/About.tsx`). |
+| 5. Firestore with offline cache | `src/lib/useRaceData.ts`: the season documents of last, this and next year per series through `watchSeason` (desktop-kit/sync's Firestore with its offline cache), meta/sync for the last sync, results read on demand. States: Firebase not set up, signed out (Sign in with Google), loading, error, no data yet. |
+| 6. Device time zone | `src/lib/time.ts`: the viewer's time big, the track's time small, '+1d' when the dates differ; every session sits on the circuit's own date. |
+| 7. PC window and phone | `src/calendar.css`, `data-mode` wide or narrow from the calendar's width (860 px); the app navigation becomes a slim top bar from 1200 px (`src/lib/nav.ts`, `src/styles.css`) so the series rail is the one column on the left. |
+
+Also: Hide winners (on by default; with it off, the P1 chip shows on finished sessions), the preferences kept per device
+(`src/lib/prefs.ts`), Home renamed About with the credits, and the corner pictures left out of the service worker's
+precache (`vite.config.ts`, `skip: [/^corners\//]`).
+
+## Q's follow-up on RW.DESIGN
+
+1. PC month view, a race day shows the flag top left with the city and the country on the same row:
+   `src/components/cal/Month.tsx:40` (the flag) and `src/components/cal/Month.tsx:41` (the place), `src/components/cal/Bits.tsx:37`
+   (city and country in one row), `src/calendar.css:130` to `src/calendar.css:135` (one row, no wrap between flag, city and
+   country; a long country such as United Arab Emirates wraps inside its own box beside the city). Screens: pc-2-month.png.
+2. The faded corner picture stays within 25 to 40 percent, with its scrim: `src/calendar.css:12` and `src/calendar.css:13`
+   (`--pic-fade: .32`), `src/calendar.css:108` (the picture's opacity), `src/calendar.css:112` (the scrim),
+   `src/components/cal/Bits.tsx:56` to `src/components/cal/Bits.tsx:63` (picture, tint, outline, scrim). Screens:
+   pc-1-weekend-auto.png, pc-3-day-sheet-weather.png.
+
+## Looking at it without Firebase
+
+A development build opened with `?demo` reads `test/fixtures/demo/race-data.json`: the real sync
+(`service/sync/sync.mjs`) run over the source tests' fixtures by `scripts/demo-seasons.mjs`, pinned at 27 Nov 2026
+16:30 UTC (the Qatar weekend). `&at=<ISO time>` looks at another moment of it. A production build never ships it (the
+import sits behind `import.meta.env.DEV`; checked in dist).
+
+## Gates
+
+Type check (`tsc --noEmit`, which also covers the new scripts), the whole unit suite (vitest, `test/views.test.ts` added
+with 23 cases) and the production build, all through `aao run --heavy`. The repository has no linter of its own; the
+type check with strict mode is its lint.
+
+## Screens (Edge, launched by Playwright itself; PC 1400 x 900, phone 390 x 844)
+
+`docs/screens/RW.VIEWS/`: pc-1-weekend-auto, pc-2-month, pc-3-day-sheet-weather, pc-4-results,
+pc-5-month-winners-shown, pc-6-rail-folded, pc-7-list, pc-8-weekend-two-series, pc-9-weekend-wec-lmgt3,
+pc-10-about-credits, phone-1-weekend-auto, phone-2-month, phone-3-day-sheet, phone-4-menu-drawer, phone-5-list,
+phone-6-month-day-card, phone-7-results.
+
+## Gaps, for follow-up items
+
+1. Corner pictures for 18 circuits: this item's searches of Commons found no free picture that shows their approved
+   corner without race cars, sponsor boards or another corner (Shanghai, Bahrain, Jeddah, Montreal, Barcelona, Red Bull Ring, Hungaroring, Zandvoort,
+   Monza, Imola, Madrid, Baku, Sepang, Las Vegas, Yas Marina, Portimao, Istanbul, Le Mans). They show the outline only.
+2. Hungaroring: the approved corner is "the Michael Schumacher corner" and which turn it is still needs the user's answer.
+3. Formula E's seven venues of their own (Sao Paulo Anhembi, Sanya, Berlin Tempelhof, Jarama, Tokyo, Brands Hatch,
+   Miami) have no outline and no corner yet: their art comes after the Formula E corner review.
+4. The month cell has room for the viewer's time only; the track's time is its tooltip and is in the list, the weekend
+   card and the sheets.
+5. The demo data has no weekend with two venues, so the two cards side by side are covered by the CSS and a test, not by
+   a screen.
+6. Offline, the corner pictures (not precached, about 2 MB) do not show; the outline, the flags and the cars do.
+7. Light theme: later (RW.DESIGN Q12, dark first).
