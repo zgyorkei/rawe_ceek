@@ -443,10 +443,9 @@ function wec(num, crown) {
   add({ c: 'glassHi', k: 'line', w: 0.024, d: smooth([[2.55, 0.99], [2.86, 1.03], [3.12, 1.01]]), t: ['hl'] });
   add({ c: 'dark', k: 'line', w: 0.012, d: smooth([[2.40, 0.86], [2.40, 0.55], [2.55, 0.30], [3.38, 0.30], [3.44, 0.62], [3.50, 0.86]]), t: ['fine'] });
   add({ c: 'body', k: 'fl', d: smooth([[3.52, 0.95, 'c'], [3.68, 0.985, 'c'], [3.72, 0.935, 'c'], [3.56, 0.915, 'c']], true), t: ['fine'] });
-  /* the double yellow stripe round the cabin and the yellow arrow pointing to the rear wing */
+  /* the double yellow stripe round the cabin (RW.ART.FINAL.FIX1: the yellow arrow to the rear wing is gone, the user: "not needed") */
   add({ c: 'acc', k: 'line', w: 0.018, clip: 'body', d: smooth([[1.70, 0.86], [2.6, 0.865], [3.60, 0.85]]), t: ['fine'] });
   add({ c: 'acc', k: 'line', w: 0.018, clip: 'body', d: smooth([[1.70, 0.82], [2.6, 0.825], [3.62, 0.81]]) });
-  add({ c: 'acc', k: 'fill', d: poly([[2.90, 0.71], [1.45, 0.76], [1.47, 0.80], [0.95, 0.735], [1.43, 0.665], [1.45, 0.705], [2.90, 0.665]], true) });
   /* the nose light bar and the front splitter */
   add({ c: 'light', k: 'line', w: 0.022, d: smooth([[4.48, 0.80], [4.72, 0.70], [4.90, 0.54]]), t: ['fine'] });
   add({ c: 'dark', k: 'fl', d: smooth([[4.70, 0.075, 'c'], [5.14, 0.085, 'c'], [5.14, 0.12, 'c'], [4.70, 0.115, 'c']], true) });

@@ -971,11 +971,11 @@ def hypercar(num):
         bmesh.ops.create_cube(bm, size=1.0)
         o = mesh_obj(nm + '-light', bm, material(nm + '-light', '#FF2B2B' if nm == 'tail' else '#F2F6FF', 'light'), smooth=False)
         o.location, o.scale = loc, sc
-    # decals on both sides: the yellow arrow to the rear wing, the side intake, the outlet behind the front wheel, the roundel and number
+    # decals on both sides: the side intake, the outlet behind the front wheel, the roundel and number
+    # (RW.ART.FINAL.FIX1: no yellow arrow to the rear wing, the user: "not needed")
     surf_side = lambda x, z: max(side.surf_in(x, z), rf.surf_in(x, z), ff.surf_in(x, z), tub.surf_in(x, z))
     yel = material('wec-yellow', P['acc'], 'paint')
     for s in (-1, 1):
-        decal('arrow', [(2.68, 0.62), (1.90, 0.645), (1.92, 0.69), (1.52, 0.60), (1.92, 0.51), (1.90, 0.555), (2.68, 0.58)], surf_side, s, yel, off=0.004, cuts=3)
         decal('intake', [(1.86, 0.70, 'c'), (2.20, 0.74, 'c'), (2.26, 0.52), (2.18, 0.34, 'c'), (1.98, 0.36, 'c'), (1.92, 0.52)], surf_side, s, dark, off=0.003, cuts=3, closed_pts=True)
         decal('outlet', [(3.42, 0.62, 'c'), (3.60, 0.66, 'c'), (3.70, 0.40), (3.66, 0.17, 'c'), (3.48, 0.17, 'c'), (3.52, 0.40)], surf_side, s, dark, off=0.003, cuts=3, closed_pts=True)
         circ = [(2.92 + 0.16 * math.cos(2 * math.pi * k / 40), 0.50 + 0.16 * math.sin(2 * math.pi * k / 40)) for k in range(40)]
