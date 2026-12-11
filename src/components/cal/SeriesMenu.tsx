@@ -2,11 +2,13 @@ import type { Prefs } from '../../lib/calendar';
 import { prefsStore } from '../../lib/prefs';
 import { SERIES_LIST } from '../../lib/series';
 import { SideCar, seriesStyle } from './Bits';
+import { CalAdd, CalSyncPanel } from './CalSync';
 
 // The series menu (the user's words, 26 Nov 2026: "hamburger menu, collapsible, allows switching between series";
 // the pick on RW.DESIGN Q3: a persistent left rail with the cars and names, folded to the small car and the series code,
 // a drawer from the left on a phone). Each row shows or hides its series; the WEC row has the Hypercar and LMGT3 switch.
-// Each row keeps a slot for RW.CAL-SYNC's one-click calendar sync button.
+// Each row has RW.CAL-SYNC's one-click button that adds the series to the user's own calendar; under the rows, all the
+// series shown in one calendar and the calendar app the buttons open.
 
 export function SeriesMenu({ prefs, id }: { prefs: Prefs; id: string }) {
   return (
@@ -28,7 +30,7 @@ export function SeriesMenu({ prefs, id }: { prefs: Prefs; id: string }) {
                 <span className="nm">{s.name}</span>
                 <span className="tg">{on ? 'shown' : 'hidden'}</span>
               </button>
-              <span className="si-slot" data-for="RW.CAL-SYNC" />
+              <CalAdd series={s.id} prefs={prefs} />
               {s.id === 'wec' && (
                 <div className="cls" role="group" aria-label="WEC class">
                   {(['hypercar', 'lmgt3'] as const).map((c) => (
@@ -42,6 +44,7 @@ export function SeriesMenu({ prefs, id }: { prefs: Prefs; id: string }) {
           );
         })}
       </ul>
+      <CalSyncPanel prefs={prefs} />
       <p className="menu-f">Unofficial. Not associated with the Formula 1 companies, the FIA, Ferrari, the LEGO Group, or any team, driver or series.</p>
     </nav>
   );

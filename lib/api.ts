@@ -1,5 +1,6 @@
 import type { Express, Request, Response } from 'express';
 import express from 'express';
+import { registerCalendarRoute } from './cal/route.js';
 import { registerNotifyRoute } from './notify/route.js';
 
 // The app's server routes, the same on Vercel (api/index.ts) and on this PC (server.ts). A key the routes need is
@@ -34,6 +35,9 @@ export function registerApiRoutes(app: Express, env: NodeJS.ProcessEnv = process
 
   // POST /api/notify/run: the notification sender, called by the schedule (lib/notify/route.ts, RW.NOTIFY)
   registerNotifyRoute(app, env);
+
+  // GET /api/cal/<series>.ics and /api/cal/all.ics: the subscribed calendar feeds (lib/cal/route.ts, RW.CAL-SYNC)
+  registerCalendarRoute(app, env);
 
   app.use('/api', (_req: Request, res: Response) => {
     res.status(404).json({ error: 'no such route' });

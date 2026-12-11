@@ -11,16 +11,8 @@
 //   FIREBASE_PROJECT_ID, FIREBASE_DATABASE_ID   optional: by default the key's project and the page's database
 import { timingSafeEqual } from 'node:crypto';
 import type { Express, Request, Response } from 'express';
-import {
-  FirestoreRest,
-  firestoreSubscriptions,
-  googleTokenSource,
-  pushAll,
-  serviceAccountFromEnv,
-  vapidFromEnv,
-  type SubscriptionStore,
-  type Vapid,
-} from 'pwa-kit/push/server';
+import { FirestoreRest, firestoreSubscriptions, pushAll, vapidFromEnv, type SubscriptionStore, type Vapid } from 'pwa-kit/push/server';
+import { firestoreFromEnvironment } from '../firestoreEnv.js';
 import type { ResultDoc, SeasonDoc } from '../../src/lib/raceData.js';
 import { runNotify, type NotifySend, type NotifyStore } from './run.js';
 
@@ -70,13 +62,10 @@ export function depsFromEnvironment(env: NodeJS.ProcessEnv = process.env): Notif
   const missing: string[] = [];
   const vapid = vapidFromEnv(env);
   if ('missing' in vapid) missing.push(...vapid.missing);
-  const account = serviceAccountFromEnv(env);
-  if (!account) missing.push('FIREBASE_SERVICE_ACCOUNT');
-  const projectId = (env.FIREBASE_PROJECT_ID ?? '').trim() || account?.project_id || (env.VITE_FIREBASE_PROJECT_ID ?? '').trim();
-  if (account && !projectId) missing.push('FIREBASE_PROJECT_ID');
-  if (missing.length || 'missing' in vapid || !account || !projectId) return { missing };
-  const databaseId = (env.FIREBASE_DATABASE_ID || env.VITE_FIREBASE_DATABASE_ID || '(default)').trim();
-  const db = new FirestoreRest(projectId, databaseId, googleTokenSource(account));
+  const fire = firestoreFromEnvironment(env);
+  if ('missing' in fire) missing.push(...fire.missing);
+  if ('missing' in vapid || 'missing' in fire) return { missing };
+  const { db } = fire;
   return { store: firestoreNotifyStore(db), send: pushSender(firestoreSubscriptions({ db }), vapid) };
 }
 

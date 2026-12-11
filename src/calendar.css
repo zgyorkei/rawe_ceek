@@ -84,7 +84,23 @@
 .rw .si.off .tg { color: var(--mut); }
 .rw .si.off .cw { opacity: .4; filter: grayscale(.9); }
 .rw .si.off .nm { color: var(--mut); }
-.rw .si-slot { display: block; }
+/* RW.CAL-SYNC: the one-click calendar button at the right of each row, and the panel under the rows */
+.rw .si { position: relative; }
+.rw .si > button { padding-right: 50px; }
+.rw .cal-add { position: absolute; top: 11px; right: 8px; z-index: 1; width: 34px; height: 34px; display: grid; place-items: center; padding: 0;
+  background: rgba(7, 9, 12, .5); border: 1px solid var(--ln2); border-radius: 3px; color: color-mix(in srgb, var(--c, var(--cy)) 55%, #fff); }
+.rw .cal-add:hover { border-color: var(--cy); background: rgba(56, 214, 234, .14); }
+.rw .cal-add:disabled, .rw .cal-all:disabled { opacity: .45; cursor: not-allowed; }
+.rw :is(.cal-add, .cal-all) svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.rw .cal-sync { display: flex; flex-direction: column; gap: 8px; padding: 0 0 12px; border-bottom: 1px solid var(--ln); }
+.rw .cal-sync .menu-h { border-bottom: 0; padding-bottom: 0; }
+.rw .cal-app { display: flex; flex-direction: column; gap: 3px; padding: 0 14px; }
+.rw .cal-app span { font: 600 10px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--mut); }
+.rw .cal-app select { height: 34px; padding: 0 6px; background: var(--bg); border: 1px solid var(--ln2); border-radius: 2px; font-size: 12.5px; }
+.rw .cal-all { margin: 0 14px; min-height: 38px; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 0 12px; background: rgba(56, 214, 234, .1);
+  border: 1px solid var(--cy); border-radius: 3px; font: 700 11.5px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--cy); text-decoration: none; }
+.rw .cal-all:hover { background: rgba(56, 214, 234, .2); }
+.rw .cal-note { padding: 0 14px; font-size: 10.5px; line-height: 1.45; color: var(--mut); }
 .rw .cls { display: flex; gap: 4px; padding: 0 12px 8px 87px; }
 .rw .cls button { min-height: 32px; padding: 0 9px; background: transparent; border: 1px solid var(--ln2); border-radius: 3px; font: 600 10.5px var(--mono); letter-spacing: .05em; text-transform: uppercase; color: var(--mut); }
 .rw .cls button.on { border-color: var(--cy); color: var(--cy); background: rgba(56, 214, 234, .14); }
@@ -93,7 +109,7 @@
 /* folded rail on a wide window: 64 px, the small car and the series code */
 .rw[data-mode="wide"][data-menu="closed"] .menu { width: 66px; }
 .rw[data-mode="wide"][data-menu="closed"] :is(.menu-h, .si .nm, .si .tg) { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.rw[data-mode="wide"][data-menu="closed"] :is(.cls, .menu-f) { display: none; }
+.rw[data-mode="wide"][data-menu="closed"] :is(.cls, .menu-f, .cal-add, .cal-sync) { display: none; }
 .rw[data-mode="wide"][data-menu="closed"] .si > button { grid-template-columns: 1fr; grid-template-areas: "car" "cd"; justify-items: center; gap: 3px; padding: 8px 2px 7px; min-height: 58px; }
 .rw[data-mode="wide"][data-menu="closed"] .si .cw img.car { width: 44px; }
 .rw[data-mode="wide"][data-menu="closed"] .si .cd { grid-area: cd; display: block; font: 700 11px var(--mono); letter-spacing: .06em; color: var(--cc); }
