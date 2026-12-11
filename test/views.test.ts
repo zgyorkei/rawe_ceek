@@ -352,7 +352,7 @@ describe('circuit art', () => {
       expect(a.picture.src, k).toBe(`/corners/${k}.jpg`);
       expect(fs.existsSync(path.join(root, 'public', a.picture.src)), k).toBe(true);
     }
-    expect(allCredits().pictures).toHaveLength(12);
+    expect(allCredits().pictures).toHaveLength(16);
   });
 
   it('names the Hungaroring corner as the user answered it, and no corner waits on an answer any more', () => {

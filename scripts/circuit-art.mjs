@@ -35,9 +35,9 @@ export const TABLE = {
   bahrain: { f1db: 'bahrain', layout: 'bahrain-1', corner: 'The Turn 10 and 11 downhill switchback' },
   jeddah: { f1db: 'jeddah', layout: 'jeddah-1', corner: 'The seafront high-speed esses' },
   miami: { f1db: 'miami', layout: 'miami-1', corner: 'The Hard Rock Stadium section', picture: 'File:Circuito Internacional de Miami.jnp.jpg' },
-  villeneuve: { f1db: 'montreal', layout: 'montreal-6', corner: 'The Wall of Champions' },
+  villeneuve: { f1db: 'montreal', layout: 'montreal-6', corner: 'The Wall of Champions', picture: 'File:Circuit Gilles Villeneuve Famous Wall.jpg' },
   monaco: { f1db: 'monaco', layout: 'monaco-6', corner: 'The Loews (Fairmont) hairpin', picture: "File:Tornante all'hotel Fairmont, Monaco.jpg" },
-  catalunya: { f1db: 'catalunya', layout: 'catalunya-6', corner: 'Turn 3 and the last chicane' },
+  catalunya: { f1db: 'catalunya', layout: 'catalunya-6', corner: 'Turn 3 and the last chicane', picture: 'File:Curvas 1-6 de Circuit de Barcelona-Catalunya Montmeló (2023).jpg' },
   red_bull_ring: { f1db: 'spielberg', layout: 'spielberg-3', corner: 'Turn 3 (Remus) with the hills' },
   silverstone: { f1db: 'silverstone', layout: 'silverstone-8', corner: 'Copse', picture: 'File:Copse Corner, Silverstone - geograph.org.uk - 4586571.jpg' },
   spa: { f1db: 'spa-francorchamps', layout: 'spa-francorchamps-4', corner: 'Eau Rouge and Raidillon', picture: 'File:EauRougeInTheSnow.jpg' },
@@ -47,7 +47,7 @@ export const TABLE = {
   // gate 3 views of September 2022 are taken by Turn 11, from their camera point and the OpenStreetMap track; the others
   // have no place given), so the outline stands alone (RW.VIEWS.HUNGARORING, 11 Dec 2026).
   hungaroring: { f1db: 'hungaroring', layout: 'hungaroring-3', corner: 'The Michael Schumacher corner, Turn 14 onto the start/finish straight' },
-  zandvoort: { f1db: 'zandvoort', layout: 'zandvoort-5', corner: 'Tarzan' },
+  zandvoort: { f1db: 'zandvoort', layout: 'zandvoort-5', corner: 'Tarzan', picture: 'File:Circuit Zandvoort - Tarzanbocht en Paddock Club.JPG' },
   monza: { f1db: 'monza', layout: 'monza-7', corner: 'Parabolica, now Curva Alboreto' },
   imola: { f1db: 'imola', layout: 'imola-3', corner: 'Acque Minerali or Tamburello' },
   madring: { f1db: 'madring', layout: 'madring-1', corner: 'La Monumental, the banked corner' },
@@ -61,7 +61,7 @@ export const TABLE = {
   losail: { f1db: 'lusail', layout: 'lusail-1', corner: 'Turn 1 and the floodlit straight', picture: 'File:Grand Stand.JPG' },
   yas_marina: { f1db: 'yas-marina', layout: 'yas-marina-2', corner: 'The hotel section over the track' },
   portimao: { f1db: 'portimao', layout: 'portimao-1', corner: 'Turn 1 and the hills' },
-  istanbul: { f1db: 'istanbul', layout: 'istanbul-1', corner: 'Turn 8, the long triple-apex left' },
+  istanbul: { f1db: 'istanbul', layout: 'istanbul-1', corner: 'Turn 8, the long triple-apex left', picture: 'File:Istanbul Park aerial.jpg' },
   fuji: { f1db: 'fuji', layout: 'fuji-2', corner: 'The start straight with Mount Fuji behind', picture: 'File:Fuji Speedway with Mount Fuji.jpg' },
   // F1DB has only the Bugatti circuit at Le Mans; its coordinates are within a few km of the Sarthe circuit, enough for
   // a weather grid of 1 to 25 km (RW.RESEARCH 3.7). The outline is the 2002 layout, public domain (4.3).

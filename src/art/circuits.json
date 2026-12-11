@@ -169,7 +169,17 @@
     "page": "https://github.com/f1db/f1db"
    },
    "corner": "The Wall of Champions",
-   "picture": null
+   "picture": {
+    "src": "/corners/villeneuve.jpg",
+    "title": "Circuit Gilles Villeneuve Famous Wall.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Circuit_Gilles_Villeneuve_Famous_Wall.jpg",
+    "author": "christianmadden",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "width": 800,
+    "height": 600,
+    "change": "resized, faded and tinted in one colour"
+   }
   },
   "monaco": {
    "name": "Circuit de Monaco",
@@ -219,7 +229,17 @@
     "page": "https://github.com/f1db/f1db"
    },
    "corner": "Turn 3 and the last chicane",
-   "picture": null
+   "picture": {
+    "src": "/corners/catalunya.jpg",
+    "title": "Curvas 1-6 de Circuit de Barcelona-Catalunya Montmeló (2023).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Curvas_1-6_de_Circuit_de_Barcelona-Catalunya_Montmel%C3%B3_(2023).jpg",
+    "author": "Wilnel José Verdú Guerrero",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "width": 800,
+    "height": 600,
+    "change": "resized, faded and tinted in one colour"
+   }
   },
   "red_bull_ring": {
    "name": "Red Bull Ring",
@@ -339,7 +359,17 @@
     "page": "https://github.com/f1db/f1db"
    },
    "corner": "Tarzan",
-   "picture": null
+   "picture": {
+    "src": "/corners/zandvoort.jpg",
+    "title": "Circuit Zandvoort - Tarzanbocht en Paddock Club.JPG",
+    "page": "https://commons.wikimedia.org/wiki/File:Circuit_Zandvoort_-_Tarzanbocht_en_Paddock_Club.JPG",
+    "author": "Ymnes",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "width": 800,
+    "height": 600,
+    "change": "resized, faded and tinted in one colour"
+   }
   },
   "monza": {
    "name": "Autodromo Nazionale Monza",
@@ -669,7 +699,17 @@
     "page": "https://github.com/f1db/f1db"
    },
    "corner": "Turn 8, the long triple-apex left",
-   "picture": null
+   "picture": {
+    "src": "/corners/istanbul.jpg",
+    "title": "Istanbul Park aerial.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Istanbul_Park_aerial.jpg",
+    "author": "Adbar",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "width": 800,
+    "height": 445,
+    "change": "resized, faded and tinted in one colour"
+   }
   },
   "fuji": {
    "name": "Fuji Speedway",
