@@ -267,8 +267,9 @@ describe('f1 standings', () => {
   it('reads the drivers and the teams', async () => {
     const { drivers, teams } = await source.standings(2026, fake().deps);
     expect(drivers).toMatchObject({ kind: 'drivers', afterRound: 21 });
-    expect(drivers!.rows).toHaveLength(5);
-    expect(drivers!.rows[0]).toEqual({ position: 1, name: 'Andrea Kimi Antonelli', team: 'Mercedes', points: 402 });
+    expect(drivers!.rows).toHaveLength(7);
+    expect(drivers!.rows[0]).toEqual({ position: 1, name: 'Andrea Kimi Antonelli', team: 'Mercedes', points: 402, wins: 9 });
+    expect(drivers!.rows[5]).toEqual({ position: 6, name: 'Charles Leclerc', team: 'Ferrari', points: 250, wins: 1 });
     expect(teams).toMatchObject({ kind: 'teams', afterRound: 21 });
     expect(teams!.rows[0]).toEqual({ position: 1, name: 'Mercedes', points: 666 });
   });

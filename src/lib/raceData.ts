@@ -111,7 +111,8 @@ export interface StandingsDoc {
   kind: StandingsKind;
   /** The round after which the table holds. */
   afterRound: number;
-  rows: { position: number; name: string; team?: string; points: number }[];
+  /** `wins` (drivers only): the Grands Prix won, the first step of the countback (RW.CHAMPION). */
+  rows: { position: number; name: string; team?: string; points: number; wins?: number }[];
 }
 
 export interface SyncMeta {
@@ -163,6 +164,11 @@ export function watchSyncMeta(db: Db, listener: (meta: SyncMeta | null) => void,
 export async function readResult(db: Db, series: SeriesId, year: number, sessionId: string): Promise<ResultDoc | null> {
   const snap = await getDoc(doc(db, resultPath(series, year, sessionId)));
   return snap.exists() ? (snap.data() as ResultDoc) : null;
+}
+
+/** Listens to a standings table: the champion window follows it, so a new result shows without a reload (RW.CHAMPION). */
+export function watchStandings(db: Db, series: SeriesId, year: number, kind: StandingsKind, listener: (table: StandingsDoc | null) => void, onError: (err: Error) => void): () => void {
+  return onSnapshot(doc(db, standingsPath(series, year, kind)), (snap) => listener(snap.exists() ? (snap.data() as StandingsDoc) : null), onError);
 }
 
 /** One read of a standings table, or `null` when there is none yet. */

@@ -6,6 +6,7 @@ import { prefsStore, usePrefs } from '../lib/prefs';
 import type { Session } from '../lib/raceData';
 import { addMonths, fmtMonth, monthOf, todayIn, viewerZone } from '../lib/time';
 import { useRaceData } from '../lib/useRaceData';
+import { ChampionButton } from '../components/Champion';
 import { CalContext, type Cal } from '../components/cal/Bits';
 import { DaySheet } from '../components/cal/DaySheet';
 import { ListView } from '../components/cal/ListView';
@@ -166,6 +167,7 @@ export default function Calendar() {
           <main className="view" aria-label="Calendar">{body}</main>
           {!wide && drawer && <button type="button" className="scrim-m" aria-label="Close the series menu" onClick={() => setDrawer(false)} />}
         </div>
+        {data.state === 'ready' && <ChampionButton data={data} />}
         {pop?.kind === 'day' && (
           <DaySheet day={pop.day} items={popItems} weekend={popWeekend} meta={data.meta} onClose={() => setPop(null)} onDay={(d) => setPop({ kind: 'day', day: d, weekendKey: pop.weekendKey })} />
         )}

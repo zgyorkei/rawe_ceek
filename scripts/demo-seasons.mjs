@@ -11,7 +11,7 @@ import { BASE as F1A, source as f1academy } from '../service/sync/sources/f1acad
 import { f2Source, f3Source } from '../service/sync/sources/fia.mjs';
 import { BASE as FE, calendarUrl as feCalendar, source as fe } from '../service/sync/sources/fe.mjs';
 import { icsUrl, racePageUrl, resultsUrl as wecResults, seasonUrl as wecSeason, source as wec, standingsUrl as wecStandings } from '../service/sync/sources/wec.mjs';
-import { syncCalendar, syncResults } from '../service/sync/sync.mjs';
+import { syncCalendar, syncResults, syncStandings } from '../service/sync/sync.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const FIX = path.join(ROOT, 'test/fixtures');
@@ -25,6 +25,8 @@ const FILES = {
   'https://api.jolpi.ca/ergast/f1/2026/17/sprint.json?limit=100': 'f1/jolpica-2026-17-sprint.json',
   'https://api.jolpi.ca/ergast/f1/2026/21/qualifying.json?limit=100': 'f1/jolpica-2026-21-qualifying.json',
   'https://api.jolpi.ca/ergast/f1/2026/22/results.json?limit=100': 'f1/jolpica-2026-22-results-empty.json',
+  'https://api.jolpi.ca/ergast/f1/2026/driverstandings.json?limit=100': 'f1/jolpica-2026-driverstandings.json',
+  'https://api.jolpi.ca/ergast/f1/2026/constructorstandings.json?limit=100': 'f1/jolpica-2026-constructorstandings.json',
   [`${F1A}/Racing-Series/Calendar`]: 'f1academy/calendar.html',
   [`${F1A}/Racing-Series/Results?raceid=28`]: 'f1academy/results-28.html',
   'https://www.fiaformula2.com/en/racing/2026': 'f2/racing-2026.html',
@@ -63,6 +65,8 @@ async function main() {
   const deps = { store, sources: [f1, f2Source, f3Source, f1academy, wec, fe], get, now: () => new Date(DEMO_NOW) };
   const calendar = await syncCalendar(deps, [2026, 2027]);
   const results = await syncResults(deps, { seasons: [2026, 2027], backfill: true });
+  // the F1 standings after round 21, for the champion window (RW.CHAMPION)
+  await syncStandings(deps, f1, 2026, results);
   /** @type {Record<string, unknown>} */
   const docs = {};
   for (const [p, d] of [...store.docs.entries()].sort(([a], [b]) => a.localeCompare(b))) docs[p] = d;

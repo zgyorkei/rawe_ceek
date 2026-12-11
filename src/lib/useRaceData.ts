@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import type { User } from 'firebase/auth';
 import { firebase, firebaseConfig, signIn as signInWith, watchUser } from './firebase';
-import { SERIES_IDS, readResult, watchSeason, watchSyncMeta, type ResultDoc, type SeasonDoc, type SeriesId, type SyncMeta } from './raceData';
+import { SERIES_IDS, readResult, watchSeason, watchStandings, watchSyncMeta, type ResultDoc, type SeasonDoc, type SeriesId, type StandingsDoc, type SyncMeta } from './raceData';
 
 // The race data the views read: Firestore through desktop-kit/sync (its offline cache answers when the device is
 // offline), the season documents of last year, this year and next year for every series. In a development build
@@ -18,6 +18,8 @@ export interface RaceData {
   /** The clock the views use: the real one, or the demo's recorded moment. */
   now: () => number;
   readResult: (series: SeriesId, season: number, sessionId: string) => Promise<ResultDoc | null>;
+  /** Listens to the drivers' standings of a season (the champion window); answers the stop. */
+  watchStandings: (series: SeriesId, season: number, listener: (table: StandingsDoc | null) => void) => () => void;
   signIn: (() => void) | null;
   demo: boolean;
   user: User | null;
@@ -111,6 +113,21 @@ export function useRaceData(): RaceData {
     [demo, demoFile, fb],
   );
 
+  const standings = useCallback(
+    (series: SeriesId, season: number, listener: (table: StandingsDoc | null) => void): (() => void) => {
+      if (demo) {
+        listener((demoFile?.docs[`series/${series}/seasons/${season}/standings/drivers`] as StandingsDoc | undefined) ?? null);
+        return () => undefined;
+      }
+      if (!fb || !user) {
+        listener(null);
+        return () => undefined;
+      }
+      return watchStandings(fb.db, series, season, 'drivers', listener, (err) => setProblem(err.message));
+    },
+    [demo, demoFile, fb, user],
+  );
+
   if (demo) {
     return {
       state: problem ? 'error' : demoFile ? 'ready' : 'loading',
@@ -119,14 +136,15 @@ export function useRaceData(): RaceData {
       meta: (demoFile?.docs['meta/sync'] as SyncMeta | undefined) ?? null,
       now: demoNow,
       readResult: read,
+      watchStandings: standings,
       signIn: null,
       demo: true,
       user: null,
     };
   }
-  if (!fb) return { state: 'no-firebase', problem: firebaseConfig().problem, seasons: [], meta: null, now: realNow, readResult: read, signIn: null, demo: false, user: null };
+  if (!fb) return { state: 'no-firebase', problem: firebaseConfig().problem, seasons: [], meta: null, now: realNow, readResult: read, watchStandings: standings, signIn: null, demo: false, user: null };
   const signIn = () => void signInWith(fb).catch((err: Error) => setProblem(err.message));
-  if (!authKnown) return { state: 'loading', problem, seasons, meta, now: realNow, readResult: read, signIn, demo: false, user };
-  if (!user) return { state: 'signed-out', problem, seasons: [], meta: null, now: realNow, readResult: read, signIn, demo: false, user };
-  return { state: problem && !seasons.length ? 'error' : 'ready', problem, seasons, meta, now: realNow, readResult: read, signIn, demo: false, user };
+  if (!authKnown) return { state: 'loading', problem, seasons, meta, now: realNow, readResult: read, watchStandings: standings, signIn, demo: false, user };
+  if (!user) return { state: 'signed-out', problem, seasons: [], meta: null, now: realNow, readResult: read, watchStandings: standings, signIn, demo: false, user };
+  return { state: problem && !seasons.length ? 'error' : 'ready', problem, seasons, meta, now: realNow, readResult: read, watchStandings: standings, signIn, demo: false, user };
 }

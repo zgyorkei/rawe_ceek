@@ -333,7 +333,9 @@ export function parseStandings(json, kind) {
     // the team the driver drove for last
     const teams = list(e.Constructors ?? [], `${p}.Constructors`);
     const last = teams.length > 0 ? optText(rec(teams[teams.length - 1], `${p}.Constructors[${teams.length - 1}]`).name) : null;
-    return { position, name, ...(last ? { team: last } : {}), points };
+    // the wins, for the countback of the champion window (RW.CHAMPION)
+    const wins = num(e.wins);
+    return { position, name, ...(last ? { team: last } : {}), points, ...(wins !== null ? { wins } : {}) };
   });
   return { kind, afterRound, rows };
 }
