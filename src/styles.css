@@ -54,3 +54,11 @@ main:has(> .rw) > .line { margin: 0.5rem; }
 .about { line-height: 1.5; }
 .credits { padding-left: 1.2rem; }
 .credits li { margin: 0.3rem 0; }
+
+/* RW.NOTIFY: the notifications on the Series page */
+.notify { margin-top: 1.5rem; }
+.notify-note { font-size: 0.9em; opacity: 0.8; }
+.notify-grid { border-collapse: collapse; margin: 0.6rem 0; }
+.notify-grid th, .notify-grid td { padding: 0.3rem 0.5rem; border-bottom: 1px solid var(--line); text-align: center; }
+.notify-grid th[scope='row'] { text-align: left; }
+.notify-kinds { border: 1px solid var(--line); border-radius: 0.25rem; display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; }

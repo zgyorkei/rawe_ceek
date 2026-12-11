@@ -4,6 +4,9 @@
       "maxDuration": 30
     }
   },
+  "schedules": {
+    "notify": { "schedule": "*/15 * * * *", "path": "/api/notify/run", "requestMethod": "POST" }
+  },
   "headers": [
     {
       "source": "/manifest.webmanifest",

@@ -1,6 +1,8 @@
 import { doc, getDoc, onSnapshot, setDoc } from 'firebase/firestore';
 import { saved } from 'pwa-kit/offline';
 import type { Db } from 'desktop-kit/sync';
+import type { SeriesId, SessionKind } from './ids';
+import type { NotificationSettings } from './notifySettings';
 
 // The race data model (RW.RESEARCH 6.2 and 2.2), the page's side of it. The desktop service writes series/** and
 // meta/** as a service account; the page only reads them (firestore.rules: `write: if false` for every client) and
@@ -16,23 +18,8 @@ import type { Db } from 'desktop-kit/sync';
 //   pushSubscriptions/{deviceId}                        the page writes
 //   dueNotifications/{id}                               server only: no client access, so nothing here reads it
 
-/** The six series, in the order the menu lists them. The ids are Firestore document ids. */
-export const SERIES_IDS = ['f1', 'f2', 'f3', 'f1academy', 'wec', 'fe'] as const;
-export type SeriesId = (typeof SERIES_IDS)[number];
+export { SERIES_IDS, SERIES_NAMES, SESSION_KINDS, isSeriesId, type SeriesId, type SessionKind } from './ids';
 
-export const SERIES_NAMES: Readonly<Record<SeriesId, string>> = {
-  f1: 'Formula 1',
-  f2: 'Formula 2',
-  f3: 'Formula 3',
-  f1academy: 'F1 Academy',
-  wec: 'FIA WEC',
-  fe: 'Formula E',
-};
-
-export const isSeriesId = (value: string): value is SeriesId => (SERIES_IDS as readonly string[]).includes(value);
-
-export const SESSION_KINDS = ['practice', 'qualifying', 'sprint-qualifying', 'sprint', 'race', 'hyperpole'] as const;
-export type SessionKind = (typeof SESSION_KINDS)[number];
 export type SessionClass = 'hypercar' | 'lmgt3' | 'lmp2' | 'none';
 export type TimeConfidence = 'confirmed' | 'placeholder' | 'tbc';
 export type SessionStatus = 'upcoming' | 'live' | 'completed' | 'cancelled';
@@ -140,16 +127,8 @@ export interface SyncMeta {
   errors?: { series: SeriesId; at: string; what: string; message: string }[];
 }
 
-/** settings/notifications (RW.RESEARCH 5.4). Written by the page, applied by the sender. */
-export interface NotificationSettings {
-  timeZone: string;
-  quietHours: { enabled: boolean; start: string; end: string };
-  week: { weekday: number; time: string };
-  leadLongMinutes: number;
-  leadShortMinutes: number;
-  sessionTypes: SessionKind[];
-  series: Partial<Record<SeriesId, { week: boolean; long: boolean; short: boolean; result: boolean }>>;
-}
+/** settings/notifications (RW.RESEARCH 5.4): src/lib/notifySettings.ts. Written by the page, applied by the sender. */
+export type { NotificationSettings } from './notifySettings';
 
 // The paths.
 

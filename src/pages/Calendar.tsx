@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useLocation } from 'react-router';
 import { autoView, dayIndex, entriesOf, monthSpan, nextWeekend, weekendsNow, weekendsOf, type Entry, type View, type ViewChoice } from '../lib/calendar';
+import { dayFromSearch } from '../lib/notifySettings';
 import { prefsStore, usePrefs } from '../lib/prefs';
 import type { Session } from '../lib/raceData';
 import { addMonths, fmtMonth, monthOf, todayIn, viewerZone } from '../lib/time';
@@ -84,6 +86,18 @@ export default function Calendar() {
     const days = [...index.keys()].filter((d) => monthOf(d) === shownMonth).sort();
     setSelected(days.find((d) => d >= today) ?? days[0] ?? null);
   }, [shownMonth, index, today, selected]);
+
+  // A notification's tap (RW.NOTIFY) opens /?day=YYYY-MM-DD: that day's sheet, once per link, when the day has sessions
+  const { search } = useLocation();
+  const linked = useRef<string | null>(null);
+  useEffect(() => {
+    const day = dayFromSearch(search);
+    if (!day || linked.current === search || !index.has(day)) return;
+    linked.current = search;
+    setMonth(monthOf(day));
+    setSelected(day);
+    setPop({ kind: 'day', day });
+  }, [search, index]);
 
   const view: View = prefs.view === 'auto' ? autoView(weekends, today) : prefs.view;
 

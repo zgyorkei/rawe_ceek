@@ -18,6 +18,19 @@ export default function About() {
         below) and it opens in its own window with the desktop layout.
       </p>
       <InstallButton />
+      <h2>Notifications</h2>
+      <p>
+        The week ahead on Monday at 09:00, a reminder 1 day and 1 hour before each session, and a finished session&rsquo;s results. Turn them on under
+        Series, on each device that should get them; which series and kinds go is chosen there too, for every device at once.
+      </p>
+      <ul className="install-steps">
+        <li>Android and a PC: open the app in Chrome, go to Series and tap Turn on on this device; Chrome asks once.</li>
+        <li>
+          iPhone and iPad (iOS 16.4 or later): notifications reach only the app on the Home Screen, never a Safari tab. Open the site in Safari, tap
+          Share, then Add to Home Screen, then Add. Open Rawe Ceek from the Home Screen, sign in, go to Series and tap Turn on on this device, then
+          Allow.
+        </li>
+      </ul>
       <p>
         Unofficial private fan app, not affiliated with or endorsed by Formula 1, the FIA, Ferrari, the LEGO Group, any
         circuit, team, driver or series. Their marks belong to their owners; the app shows no logo or wordmark.

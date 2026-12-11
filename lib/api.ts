@@ -1,5 +1,6 @@
 import type { Express, Request, Response } from 'express';
 import express from 'express';
+import { registerNotifyRoute } from './notify/route.js';
 
 // The app's server routes, the same on Vercel (api/index.ts) and on this PC (server.ts). A key the routes need is
 // read from the environment at run time, each time it is used: Vercel's project settings on the site, .env here. It
@@ -30,6 +31,9 @@ export function registerApiRoutes(app: Express, env: NodeJS.ProcessEnv = process
     // call the outside service here with `key`; never send the key back or log it
     res.json({ length: text.length });
   });
+
+  // POST /api/notify/run: the notification sender, called by the schedule (lib/notify/route.ts, RW.NOTIFY)
+  registerNotifyRoute(app, env);
 
   app.use('/api', (_req: Request, res: Response) => {
     res.status(404).json({ error: 'no such route' });

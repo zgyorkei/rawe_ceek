@@ -8,6 +8,7 @@ rules_version = '2';
 //   settings/**          the owner's page: the notification settings.
 //   pushSubscriptions/** the owner's page: one document per device.
 //   dueNotifications/**  the server only (the service writes, the Vercel sender reads): no client access.
+//   notifyState/**       the server only: the Vercel sender's record of what went (RW.NOTIFY). No client access.
 //   everything else      denied.
 //
 // BEFORE PUBLISHING: replace OWNER_UID_PLACEHOLDER below with your Firebase user id (Authentication > Users, after

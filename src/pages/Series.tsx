@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import type { User } from 'firebase/auth';
 import type { Db } from 'desktop-kit/sync';
+import NotificationsPanel from '../components/NotificationsPanel';
 import { firebase, firebaseConfig, signIn, signOutOf, watchUser } from '../lib/firebase';
 import { SERIES_IDS, SERIES_NAMES, watchSeason, watchSyncMeta, type SeasonDoc, type SeriesId, type SyncMeta } from '../lib/raceData';
 
@@ -53,6 +54,7 @@ export default function Series() {
       <ul className="series">
         {SERIES_IDS.map((id) => <SeriesRow key={id} db={fb.db} series={id} />)}
       </ul>
+      <NotificationsPanel db={fb.db} owner={user.uid} />
     </section>
   );
 }
