@@ -6,7 +6,7 @@
  "fe": 2.2,
  "wec50": 7.5,
  "wec51": 3.0,
- "head": 5.9,
+ "head": 109.8,
  "blender": "4.5.15 LTS",
  "note": "seconds per subject at 48 samples, EEVEE, Freestyle; the first subject of a run also compiles the shaders"
 }

@@ -1,18 +1,18 @@
 """RW.ART.FINAL: the Blender renders, run headless with the portable Blender 4.5 (from the repository root):
 
   blender.exe -b --factory-startup --python art/blender/final.py -- --out art/final/render
-      [--subjects f1,f2,f3,f1a,fe,wec50,wec51,head] [--car-res 1200x600] [--head-res 576x576] [--samples 48]
+      [--subjects f1,f2,f3,f1a,fe,wec50,wec51] [--car-res 1200x600] [--samples 48]
 
 What Blender is used for (the graphics rule: vector first, Blender only where vector cannot do it):
   * the three-quarter view of each series' car for the weekend card header (the user's RW.CARS.DESIGN Q5:
-    "Yes, also a three-quarter view"), a true 3D view with gloss that a flat drawing cannot carry;
-  * the 3D version of the driver head for the floating button (real plastic material and light).
-The side profiles, the icons and the flat head are SVG (art/final/build).
+    "Yes, also a three-quarter view"), a true 3D view with gloss that a flat drawing cannot carry.
+The side profiles, the icons and the flat head are SVG (art/final/build). The 3D driver head (a LEGO-style
+minifigure head in glossy plastic, RW.ART.FINAL.FIX2) is art/final/build/head-3d.py, which imports this module
+for the scene, light, outline and camera set-up.
 
 Look: the user's mix of styles A and D: livery colours, a thin dark outline (Freestyle), soft gloss, a soft
 ground shadow. The cars follow the side profiles of art/final/build/cars-geom.cjs: the same anchor points and
-warp per car. Colours, shapes and numbers only: no logo, no wordmark, no sponsor mark. The head is Charles Leclerc
-after the minifigure of LEGO set 77267, as the user asked (RW.ART.FINAL.FIX1), with no LEGO logo or wordmark.
+warp per car. Colours, shapes and numbers only: no logo, no wordmark, no sponsor mark.
 Output: one transparent PNG per subject at 3x; art/final/build/renders.cjs makes the 1x, 2x and 3x PNG and WebP.
 """
 import argparse
@@ -993,146 +993,8 @@ def hypercar(num):
     return L, 2.0
 
 
-# ------------------------------------------------------------------ the driver head (Charles Leclerc, after the 77267 minifigure)
-
-def to_noline(ob):
-    """move an object out of the outlined collection (soft tints such as the stubble get no ink line)"""
-    for c in list(ob.users_collection):
-        c.objects.unlink(ob)
-    noline_coll().objects.link(ob)
-    return ob
-
-
-def head():
-    """Charles Leclerc's head as on the minifigure of LEGO set 77267 (the user, 30 Nov: "copy the head from there"):
-    reddish-brown tousled hair with a flick out on each side and a fringe lock on the forehead, dark brows (the right
-    one rising outwards), black eyes with a glint, a small closed smile with cheek lines, stubble on the upper lip and
-    the chin; the race suit in Ferrari red with his helmet colours (white collar, baby-blue piping). The face matches
-    art/final/build/head.cjs: 2D x 64..176 maps to the cylinder's x -1..1, 2D y 68..188 to z 3.5..1.8."""
-    WARP['x'], WARP['h'] = (lambda x: x), 1.0
-    skin = material('skin', '#F2C9A2', 'plastic', rough=0.28)
-    hair = material('hair', '#7E3B24', 'plastic', rough=0.3)
-    red = material('suit', '#CE1126', 'plastic', rough=0.3)
-    white = material('collar', '#F5F5F5', 'plastic')
-    black = material('collar-edge', '#16181C', 'plastic')
-    blue = material('piping', '#89CFF0', 'plastic')
-    eye = material('eye', '#121316', 'plastic', rough=0.15)
-    mouth = material('mouth', '#4A211C', 'plastic')
-    brow = material('brow', '#3A1D11', 'plastic')
-    cheek = material('cheek', '#B9805A', 'plastic')
-    stub = material('stubble', '#E2B48F', 'plastic', rough=0.45)
-    R = 1.0
-
-    def X(px):
-        return (px - 120.0) / 56.0
-
-    def Z(py):
-        return 3.5 - (py - 68.0) * 1.7 / 120.0
-
-    def on_face(px, py, off=0.0):
-        x = X(px)
-        return (x, -math.sqrt(max(0.0, R * R - x * x)) - off, Z(py))
-    face_surf = lambda x, z: math.sqrt(max(0.0, R * R - x * x))
-    # head: a short cylinder with soft edges
-    bm = bmesh.new()
-    bmesh.ops.create_cone(bm, cap_ends=True, segments=72, radius1=R, radius2=R, depth=1.7)
-    h = mesh_obj('head', bm, skin, smooth=True)
-    h.location = (0, 0, 2.65)
-    bev = h.modifiers.new('bev', 'BEVEL')
-    bev.width, bev.segments, bev.limit_method = 0.2, 5, 'ANGLE'
-    h.modifiers.new('wn', 'WEIGHTED_NORMAL')
-    bm = bmesh.new()
-    bmesh.ops.create_cone(bm, cap_ends=True, segments=48, radius1=0.5, radius2=0.5, depth=0.4)
-    n = mesh_obj('neck', bm, skin, smooth=True)
-    n.location = (0, 0, 1.66)
-    # shoulders in the suit, the white collar with its black edge, baby-blue piping, zip and the 16
-    sh = Loft(-1.42, 1.42, lambda x: (0.70, 1.52 - 0.16 * (abs(x) / 1.42) ** 2.2, 0.0, 0.70 - 0.05 * (abs(x) / 1.42) ** 2, 4.0, 0.0), N=60, K=40)
-    sh.build('shoulders', red)
-    bm = bmesh.new()
-    bmesh.ops.create_cone(bm, cap_ends=True, segments=64, radius1=0.66, radius2=0.56, depth=0.16)
-    c = mesh_obj('collar', bm, white, smooth=True)
-    c.location = (0, 0, 1.50)
-    c.scale = (1.0, 1.08, 1.0)
-    tube('collar-edge', [(-0.58, -0.40, 1.47), (-0.30, -0.60, 1.475), (0.0, -0.645, 1.48), (0.30, -0.60, 1.475), (0.58, -0.40, 1.47)], 0.016, black)
-    tube('piping', [(-1.30, -0.66, 1.18), (-0.6, -0.71, 1.30), (0.0, -0.72, 1.32), (0.6, -0.71, 1.30), (1.30, -0.66, 1.18)], 0.025, blue)
-    tube('zip', [(0, -0.72, 1.40), (0, -0.74, 1.0), (0, -0.72, 0.72)], 0.018, material('zip', '#1E2026', 'plastic'))
-    cu = bpy.data.curves.new('n16', 'FONT')
-    cu.body = '16'
-    cu.size = 0.26
-    cu.extrude = 0.01
-    t = link(bpy.data.objects.new('n16', cu))
-    t.data.materials.append(white)
-    t.location = (0.35, -0.725, 0.98)
-    t.rotation_euler = (math.radians(84), 0, 0)
-
-    # stubble: the upper lip and the chin (soft tints, no outline)
-    lip = [(X(103), Z(158)), (X(108), Z(152.5)), (X(114), Z(151.5)), (X(120), Z(152.2)), (X(126), Z(151.5)), (X(132), Z(152.5)), (X(137), Z(158)),
-           (X(131), Z(157.2)), (X(120), Z(158)), (X(109), Z(157.2))]
-    to_noline(decal('stubble-lip', lip, face_surf, -1, stub, off=0.003, cuts=3))
-    chin = [(X(104), Z(171)), (X(112), Z(168.6)), (X(120), Z(168)), (X(128), Z(168.6)), (X(136), Z(171))] + \
-           [(X(120 + 16 * math.cos(math.pi * k / 10)), Z(171 + 15 * math.sin(math.pi * k / 10))) for k in range(1, 10)]
-    to_noline(decal('stubble-chin', chin, face_surf, -1, stub, off=0.003, cuts=3))
-    # eyes with a glint
-    for px in (98, 142):
-        x, y, z = on_face(px, 136, -0.004)
-        a = math.asin(X(px))
-        ellipsoid('eye', (x, y, z), (0.10, 0.04, 0.116), eye, rot=(0, 0, math.degrees(a)))
-        gx, gy, gz = on_face(px + 2.6, 132.2, 0.026)
-        ellipsoid('glint', (gx, gy, gz), (0.03, 0.02, 0.03), white)
-    # brows: the left one level, the right one rising outwards
-    tube('brow-l', [on_face(86, 121, 0.012), on_face(93, 118.4, 0.012), on_face(101, 118.4, 0.012), on_face(109, 121, 0.012)], 0.045, brow)
-    tube('brow-r', [on_face(131, 122, 0.012), on_face(139, 119.2, 0.012), on_face(147, 116.8, 0.012), on_face(155, 116, 0.012)], 0.045, brow)
-    # the small closed smile, the right corner a little higher, and the cheek lines
-    tube('smile', [on_face(108, 163, 0.006), on_face(114, 166.2, 0.006), on_face(126, 166.2, 0.006), on_face(133, 161, 0.006)], 0.026, mouth)
-    for s in (-1, 1):
-        tube('cheek', [on_face(120 + s * 22, 153, 0.004), on_face(120 + s * 23.6, 159, 0.004), on_face(120 + s * 22, 165, 0.004)], 0.014, cheek)
-    # hair: one moulded piece (metaballs, turned into a mesh): a cap over the top and the back, swept locks on top,
-    # a flick out on each side, sideburns and the fringe lock falling onto the forehead
-    mb = bpy.data.metaballs.new('hair')
-    mb.resolution = mb.render_resolution = 0.025
-    mb.threshold = 0.6
-
-    def blob(loc, size, rot=(0, 0, 0), r=1.0):
-        e = mb.elements.new(type='ELLIPSOID')
-        e.co = loc
-        e.radius = r
-        e.size_x, e.size_y, e.size_z = size
-        e.rotation = Euler([math.radians(v) for v in rot]).to_quaternion()
-        e.stiffness = 2.0
-    k = 1.0 / 0.575       # an element's surface sits at about 0.575 of its size at this threshold
-    blob((0, 0.08, 3.28), (1.10 * k, 1.10 * k, 0.48 * k))
-    blob((0, 0.42, 2.92), (1.06 * k, 0.78 * k, 0.88 * k))
-    for loc, sc, rot in (((-0.46, -0.30, 3.70), (0.62, 0.42, 0.30), (-16, 0, -30)),
-                         ((0.24, -0.46, 3.74), (0.66, 0.40, 0.30), (-26, 0, 24)),
-                         ((-0.10, 0.12, 3.92), (0.70, 0.52, 0.28), (-6, 8, -10)),
-                         ((0.66, 0.04, 3.74), (0.52, 0.50, 0.30), (0, -14, 34)),
-                         ((-0.72, 0.14, 3.68), (0.50, 0.52, 0.28), (0, 16, -24)),
-                         ((0.02, -0.66, 3.58), (0.56, 0.30, 0.28), (-36, 0, 12))):
-        blob(loc, tuple(v * k for v in sc), rot)
-    # grooves between the locks (negative elements), for the tousled waves
-    for loc, sc, rot in (((-0.08, -0.52, 3.92), (0.46, 0.05, 0.10), (-30, 0, 62)),
-                         ((0.44, -0.20, 4.02), (0.40, 0.05, 0.10), (-10, 0, -40)),
-                         ((-0.48, -0.02, 4.0), (0.40, 0.05, 0.10), (0, 0, 30))):
-        e = mb.elements.new(type='ELLIPSOID')
-        e.co, e.radius, e.use_negative = loc, 1.0, True
-        e.size_x, e.size_y, e.size_z = tuple(v * k for v in sc)
-        e.rotation = Euler([math.radians(v) for v in rot]).to_quaternion()
-    blob((-1.08, -0.26, 3.12), (0.50 * k, 0.30 * k, 0.12 * k), (0, -16, 10))
-    blob((1.08, -0.22, 3.26), (0.50 * k, 0.30 * k, 0.12 * k), (0, -26, -10))
-    for s in (-1, 1):
-        blob((s * 0.96, -0.14, 2.86), (0.12 * k, 0.30 * k, 0.34 * k), (0, 0, s * 14))
-    fx, fy, fz = on_face(130, 103, 0.01)
-    blob((fx, fy, fz), (0.20 * k, 0.09 * k, 0.32 * k), (-14, 26, 0))
-    mo = link(bpy.data.objects.new('hair-mb', mb))
-    bpy.context.view_layer.update()
-    deps = bpy.context.evaluated_depsgraph_get()
-    me = bpy.data.meshes.new_from_object(mo.evaluated_get(deps))
-    bpy.data.objects.remove(mo)
-    ho = link(bpy.data.objects.new('hair', me))
-    me.materials.append(hair)
-    for p in me.polygons:
-        p.use_smooth = True
-    return 3.0, 3.0
+# the driver head moved to art/final/build/head-3d.py (RW.ART.FINAL.FIX2: a LEGO-style minifigure head), which
+# imports this module for the scene, light, outline and camera set-up
 
 
 # ------------------------------------------------------------------ scene, light, camera, outline, render
@@ -1295,17 +1157,15 @@ def frame_camera(scene, view_dir, lens, margin, xr=None):
 
 
 CAR_VIEW = (0.80, -0.56, 0.30)
-HEAD_VIEW = (0.30, -1.0, 0.12)
 
 
 def main():
     argv = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
     ap = argparse.ArgumentParser()
     ap.add_argument('--out', required=True)
-    ap.add_argument('--subjects', default='f1,f2,f3,f1a,fe,wec50,wec51,head')
+    ap.add_argument('--subjects', default='f1,f2,f3,f1a,fe,wec50,wec51')
     ap.add_argument('--samples', type=int, default=48)
     ap.add_argument('--car-res', default='1200x600')
-    ap.add_argument('--head-res', default='576x576')
     ap.add_argument('--view', default='')
     ap.add_argument('--frame-x', default='')
     a = ap.parse_args(argv)
@@ -1317,35 +1177,27 @@ def main():
         t0 = time.time()
         try:
             clear_scene()
-            is_head = subj == 'head'
-            res = tuple(int(v) for v in (a.head_res if is_head else a.car_res).split('x'))
-            setup(scene, res, a.samples, 2.0 if is_head else 1.6)
-            if is_head:
-                head()
-                sun('key', (0.5, -0.8, 0.9), 3.0, 12)
-                sun('fill', (-0.8, -0.6, 0.3), 1.0, 30)
-                sun('rim', (-0.3, 1.0, 0.6), 2.4, 8)
-                frame_camera(scene, HEAD_VIEW, 85.0, 1.0)
+            res = tuple(int(v) for v in a.car_res.split('x'))
+            setup(scene, res, a.samples, 1.6)
+            if subj.startswith('wec'):
+                L, Wd = hypercar(subj[3:])
+            elif subj in ('f1', 'f2', 'f3'):
+                L, Wd = single_seater(subj)
             else:
-                if subj.startswith('wec'):
-                    L, Wd = hypercar(subj[3:])
-                elif subj in ('f1', 'f2', 'f3'):
-                    L, Wd = single_seater(subj)
-                else:
-                    L, Wd = open_wheeler(subj)
-                sun('key', (0.45, -0.7, 1.0), 3.4, 10)
-                sun('fill', (-0.7, -0.6, 0.4), 1.0, 30)
-                sun('rim', (-0.4, 1.0, 0.6), 2.4, 8)
-                shadow_plane(L / 2, L * 1.12, Wd * 1.35)
-                frame_camera(scene, tuple(float(v) for v in a.view.split(',')) if a.view else CAR_VIEW, 70.0, 1.0,
-                             tuple(float(v) for v in a.frame_x.split(',')) if a.frame_x else None)
+                L, Wd = open_wheeler(subj)
+            sun('key', (0.45, -0.7, 1.0), 3.4, 10)
+            sun('fill', (-0.7, -0.6, 0.4), 1.0, 30)
+            sun('rim', (-0.4, 1.0, 0.6), 2.4, 8)
+            shadow_plane(L / 2, L * 1.12, Wd * 1.35)
+            frame_camera(scene, tuple(float(v) for v in a.view.split(',')) if a.view else CAR_VIEW, 70.0, 1.0,
+                         tuple(float(v) for v in a.frame_x.split(',')) if a.frame_x else None)
             bpy.ops.render.render(write_still=False)
             img = bpy.data.images['Render Result']
             st = scene.render.image_settings
             st.file_format = 'PNG'
             st.color_mode = 'RGBA'
             st.compression = 15
-            path = os.path.abspath(os.path.join(a.out, ('head-3d' if is_head else subj + '-3q') + '.png'))
+            path = os.path.abspath(os.path.join(a.out, subj + '-3q.png'))
             img.save_render(path, scene=scene)
             times[subj] = time.time() - t0
             print('RENDERED %s %.1fs' % (path, times[subj]), flush=True)
