@@ -41,9 +41,12 @@ export const TABLE = {
   red_bull_ring: { f1db: 'spielberg', layout: 'spielberg-3', corner: 'Turn 3 (Remus) with the hills' },
   silverstone: { f1db: 'silverstone', layout: 'silverstone-8', corner: 'Copse', picture: 'File:Copse Corner, Silverstone - geograph.org.uk - 4586571.jpg' },
   spa: { f1db: 'spa-francorchamps', layout: 'spa-francorchamps-4', corner: 'Eau Rouge and Raidillon', picture: 'File:EauRougeInTheSnow.jpg' },
-  // The user's change on the review: "use the Michael Schumacher corner (named this year)". Which turn carries the name
-  // is not confirmed by a source yet, so no picture until it is (RW.VIEWS report).
-  hungaroring: { f1db: 'hungaroring', layout: 'hungaroring-3', corner: 'The Michael Schumacher corner (which turn: to be confirmed)' },
+  // The user's change on the review: "use the Michael Schumacher corner (named this year)", and which turn it is (the
+  // user, 11 Dec 2026): "the last corner leading into the start/finish line", Turn 14 of hungaroring-3, the 4.381 km
+  // layout of 14 turns. No Commons file was found that shows Turn 14 without race cars, sponsor boards or a face (the
+  // gate 3 views of September 2022 are taken by Turn 11, from their camera point and the OpenStreetMap track; the others
+  // have no place given), so the outline stands alone (RW.VIEWS.HUNGARORING, 11 Dec 2026).
+  hungaroring: { f1db: 'hungaroring', layout: 'hungaroring-3', corner: 'The Michael Schumacher corner, Turn 14 onto the start/finish straight' },
   zandvoort: { f1db: 'zandvoort', layout: 'zandvoort-5', corner: 'Tarzan' },
   monza: { f1db: 'monza', layout: 'monza-7', corner: 'Parabolica, now Curva Alboreto' },
   imola: { f1db: 'imola', layout: 'imola-3', corner: 'Acque Minerali or Tamburello' },

@@ -355,6 +355,16 @@ describe('circuit art', () => {
     expect(allCredits().pictures).toHaveLength(12);
   });
 
+  it('names the Hungaroring corner as the user answered it, and no corner waits on an answer any more', () => {
+    // The user, 11 Dec 2026: "the last corner leading into the start/finish line" (RW.VIEWS.HUNGARORING)
+    const hungaroring = CIRCUIT_ART.hungaroring;
+    expect(hungaroring.corner).toBe('The Michael Schumacher corner, Turn 14 onto the start/finish straight');
+    expect(hungaroring.outline?.layout).toBe('hungaroring-3');
+    // No Commons file shows Turn 14 clear of cars, boards and faces: the outline stands alone
+    expect(hungaroring.picture).toBeNull();
+    for (const [k, a] of Object.entries(CIRCUIT_ART)) expect(a.corner ?? '', k).not.toMatch(/to be confirmed/);
+  });
+
   it('finds a round its circuit and its point', () => {
     expect(artOf({ circuitKey: 'losail' })?.city).toBe('Lusail');
     expect(artOf({ circuitKey: undefined })).toBeNull();

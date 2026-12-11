@@ -56,7 +56,9 @@ phone-6-month-day-card, phone-7-results.
 1. Corner pictures for 18 circuits: this item's searches of Commons found no free picture that shows their approved
    corner without race cars, sponsor boards or another corner (Shanghai, Bahrain, Jeddah, Montreal, Barcelona, Red Bull Ring, Hungaroring, Zandvoort,
    Monza, Imola, Madrid, Baku, Sepang, Las Vegas, Yas Marina, Portimao, Istanbul, Le Mans). They show the outline only.
-2. Hungaroring: the approved corner is "the Michael Schumacher corner" and which turn it is still needs the user's answer.
+2. Hungaroring: settled by RW.VIEWS.HUNGARORING (11 Dec 2026). The user: "the last corner leading into the start/finish line",
+   so the corner is "The Michael Schumacher corner, Turn 14 onto the start/finish straight". No Commons file shows Turn 14
+   clear of cars, boards and faces, so it shows the outline only, as item 1.
 3. Formula E's seven venues of their own (Sao Paulo Anhembi, Sanya, Berlin Tempelhof, Jarama, Tokyo, Brands Hatch,
    Miami) have no outline and no corner yet: their art comes after the Formula E corner review.
 4. The month cell has room for the viewer's time only; the track's time is its tooltip and is in the list, the weekend
