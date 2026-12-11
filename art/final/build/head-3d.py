@@ -8,8 +8,9 @@ then node art/final/build/renders.cjs --only head for the 1x, 2x and 3x PNG and 
 
 The user, 11 Dec, on FIX1's head: "overcomplicated ... trying to be too realistic, go for a more lego look". So: the
 plain minifigure head (a short cylinder with rounded edges), the stud on top under the hair piece, the neck, the
-torso and arms; the hair one smooth moulded piece (a few big forms: the quiff swept up on his left, the fringe lock on
-his right); every part the same glossy ABS. The face and the suit print are not modelled: they are the vector print
+torso and arms; every part the same glossy ABS. FIX3 (the user, 11 Dec: "the hair should resemble more the one from
+the 77267 set minifigures"): the hair piece now has the shape of the Leclerc minifigure's hair in set 77267, tousled,
+with flicks out at both sides, side locks to the eyes, the parting and a fat fringe lock (the same shape as head.cjs). The face and the suit print are not modelled: they are the vector print
 of head.cjs (the chosen face) laid on as a decal by a front projection, so the 3D head carries exactly the flat
 drawing's face. Same scale as the drawing: 1 unit = 52 px of the 240 frame, x 68..172 is the head's diameter.
 Render look as the cars (art/blender/final.py, whose scene, light and outline set-up this reuses): EEVEE, the thin
@@ -123,55 +124,66 @@ def cylinder(name, r, z0, z1, mat, bevel=0.0, seg=96):
 
 
 def hair_piece(mat):
-    """one moulded piece as a shell around the head: a lip along the hairline, straight sides, a superellipse dome
-    over the top (covering the stud), then two broad shapings: the quiff raised and rolled forward on his left
-    (+x), and the fringe lock dipping onto the forehead on his right. Front is -y."""
-    NT, ZD, B, P = 720, 3.40, 0.72, 2.6
+    """one moulded piece after the Leclerc minifigure of set 77267 (RW.ART.FINAL.FIX3), the same shape as HAIR in
+    head.cjs: a shell around the head (a lip along the hairline, sides, a superellipse dome over the top covering the
+    stud) with side locks hanging to the eyes, two flicks flaring out on his right (-x) and one on his left (+x), a
+    rounder top, shallow grooves for the parting and the lock edges; the fat fringe lock is a piece of its own
+    (fringe_lock). Front is -y; theta 0 is the front, +90 degrees his left (+x)."""
+    NT, ZD, B, P = 720, 3.42, 0.74, 2.6
 
     def z_low(td):
-        a = abs(td)
-        z = keyed([(0, 3.00), (46, 2.985), (88, 2.56), (130, 2.40), (180, 2.22)], a)
-        tip, root = -22.6, 21.4                      # the fringe lock (2D x 100..139)
-        if tip <= td <= root:
-            z -= 0.25 * ((root - td) / (root - tip)) ** 1.4
-        elif tip - 3.0 <= td < tip:
-            z -= 0.25 * smoothstep(tip - 3.0, tip, td)
-        return z
+        return keyed([(0, 2.95), (40, 2.94), (60, 2.90), (79, 2.67), (92, 2.21), (140, 2.24), (180, 2.20)], abs(td))
 
     def a_of(t):
-        return 1.07 + 0.045 * abs(math.sin(t)) + 0.07 * max(0.0, -math.cos(t))
+        return 1.07 + 0.12 * math.sin(t) ** 2 + 0.07 * max(0.0, -math.cos(t))
 
-    rows = []        # per row: list of (r, z) per theta index
+    rows = []
     thetas = [2 * math.pi * i / NT - math.pi for i in range(NT)]
     zl = [z_low(math.degrees(t)) for t in thetas]
     A = [a_of(t) for t in thetas]
     rows.append([(0.985, zl[i]) for i in range(NT)])                       # inside the head (hidden)
     rows.append([(A[i] - 0.03, zl[i] - 0.004) for i in range(NT)])          # the flat underside of the lip
     rows.append([(A[i] - 0.006, zl[i] + 0.02) for i in range(NT)])          # its rounded edge
-    K1 = 12
+    K1 = 40
     for k in range(1, K1 + 1):
         s = k / K1
         rows.append([(A[i], zl[i] + 0.035 + (ZD - zl[i] - 0.035) * s) for i in range(NT)])
-    K2 = 30
+    K2 = 40
     for k in range(1, K2):
         ph = (math.pi / 2) * k / K2
         cr, sz = math.cos(ph) ** (2.0 / P), math.sin(ph) ** (2.0 / P)
         rows.append([(A[i] * cr, ZD + B * sz) for i in range(NT)])
 
+    def dang(a, b):
+        return (a - b + 180.0) % 360.0 - 180.0
+
+    # radial bumps (theta deg, z, amount, sigma theta deg, sigma z, sharpness of the fin)
+    FLICKS = ((-84, 3.43, 0.40, 20, 0.10),     # his right, the upper flick (2D tip 38,76)
+              (-97, 3.00, 0.27, 15, 0.08),     # his right, the lower flick (2D tip 44,99)
+              (86, 3.14, 0.25, 17, 0.10),      # his left, the flick (2D tip 194,91)
+              (72, 3.85, 0.07, 22, 0.16),      # his left, the lobe above it
+              (-60, 3.72, 0.07, 26, 0.18))     # the top lock over his right
+    # grooves (theta deg, z) to (theta deg, z): the parting and the edges of the big locks
+    GROOVES = (((38, 3.98), (29, 3.74)), ((38, 3.98), (84, 3.24)), ((-88, 3.22), (-42, 3.44)), ((-74, 3.66), (-36, 3.70)))
+
     def shape(x, y, z):
-        up = 0.16 * math.exp(-((x - 0.42) ** 2 / 0.30 + (y + 0.28) ** 2 / 0.42)) * smoothstep(3.45, 4.1, z)
-        fwd = 0.08 * math.exp(-((x - 0.22) ** 2 / 0.5)) * smoothstep(3.5, 3.85, z) * (1.0 - smoothstep(3.95, 4.35, z)) * smoothstep(0.0, -0.6, y)
-        low = 0.05 * math.exp(-((x + 0.5) ** 2 / 0.25 + y ** 2 / 0.5)) * smoothstep(3.7, 4.2, z)
-        # one soft groove where the quiff sweeps up from the fringe root (the form line of the drawing, 2D (139,99)
-        # to (164,54)), pressed in towards the axis on the front of the piece
-        gx0, gz0, gx1, gz1 = 0.37, 3.02, 0.86, 3.92
-        lx, lz = gx1 - gx0, gz1 - gz0
-        tt = max(0.0, min(1.0, ((x - gx0) * lx + (z - gz0) * lz) / (lx * lx + lz * lz)))
-        dd = math.hypot(x - (gx0 + tt * lx), z - (gz0 + tt * lz))
-        g = 0.035 * math.exp(-(dd / 0.07) ** 2) * math.sin(math.pi * tt) ** 0.5 * smoothstep(-0.2, -0.6, y)
-        rr = math.hypot(x, y) or 1.0
-        x, y = x * (1.0 - g / rr), y * (1.0 - g / rr)
-        return x, y - fwd, z + up - low
+        r = math.hypot(x, y)
+        if r < 1e-6:
+            return x, y, z + 0.04
+        td = math.degrees(math.atan2(x, -y))
+        d = 0.0
+        for t0, z0, amt, st, sz_ in FLICKS:
+            d += amt * math.exp(-(dang(td, t0) / st) ** 2 - ((z - z0) / sz_) ** 2)
+        for (t1, z1), (t2, z2) in GROOVES:
+            ax, az = math.radians(dang(t2, t1)) * 1.1, z2 - z1
+            px, pz = math.radians(dang(td, t1)) * 1.1, z - z1
+            tt = max(0.0, min(1.0, (px * ax + pz * az) / (ax * ax + az * az)))
+            dd = math.hypot(px - tt * ax, pz - tt * az)
+            d -= 0.03 * math.exp(-(dd / 0.05) ** 2) * math.sin(math.pi * tt) ** 0.5
+        k = (r + d) / r
+        # the top rounder and a little higher on his right of the parting, as the drawing
+        up = 0.06 * math.exp(-((x + 0.25) ** 2 / 0.35 + (y + 0.1) ** 2 / 0.5)) * smoothstep(3.6, 4.1, z)
+        return x * k, y * k, z + up
 
     bm = bmesh.new()
     vs = []
@@ -190,7 +202,31 @@ def hair_piece(mat):
     for i in range(NT):
         bm.faces.new((top[i], top[(i + 1) % NT], pole))
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
-    return F.mesh_obj('hair', bm, mat, smooth=True)
+    ob = F.mesh_obj('hair', bm, mat, smooth=True)
+    fringe_lock(mat)
+    return ob
+
+
+def fringe_lock(mat):
+    """the fat fringe lock: from the parting down onto the forehead, its tip at his right brow (2D centre line
+    (140,58) (136,74) (128,90) (116,102) (103,109)); a swept round section, thick at the root, thin at the tip"""
+    pts = [(140, 58, 1.08, 0.95), (136, 74, 1.13, 1.0), (128, 90, 1.13, 0.9), (116, 102, 1.10, 0.68), (103, 109, 1.07, 0.32)]
+    cu = bpy.data.curves.new('fringe', 'CURVE')
+    cu.dimensions = '3D'
+    cu.bevel_depth = 0.135
+    cu.bevel_resolution = 6
+    cu.use_fill_caps = True
+    sp = cu.splines.new('BEZIER')
+    sp.use_smooth = True
+    sp.bezier_points.add(len(pts) - 1)
+    for bp, (px, py, rr, w) in zip(sp.bezier_points, pts):
+        x = (px - 120.0) / PX
+        bp.co = (x, -math.sqrt(max(0.0, rr * rr - x * x)), zof(py))
+        bp.radius = w
+        bp.handle_left_type = bp.handle_right_type = 'AUTO'
+    ob = bpy.data.objects.new('fringe', cu)
+    ob.data.materials.append(mat)
+    return F.link(ob)
 
 
 def torso(mat):

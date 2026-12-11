@@ -2,14 +2,17 @@
    LEGO-style minifigure. The user, 11 Dec, on FIX1's head: "it is overcomplicated at this point, trying to be too
    realistic, go for a more lego look". So no realistic detail: the plain minifigure head (a short cylinder with
    rounded edges and the neck below) in one flat skin fill with one soft plastic highlight, a face as a toy print
-   (solid black eyes with a small white dot, simple brow strokes, a simple smile line), the hair as one moulded
-   plastic piece (a few big forms, one glossy highlight), the minifigure torso and arms in the race suit. Leclerc is
-   carried by a few strong cues only: the reddish-brown hair piece swept up into a quiff with a fringe lock, and his
-   helmet colours from the logo on the suit (Monaco red #CE1126, a white collar, baby-blue #89CFF0 piping, the 16).
-   Flat colours and the logo's line language (the thin #050B16 outline at 55 %). No LEGO logo, no wordmark, no
-   sponsor mark.
+   (solid black eyes with a small white dot, simple brow strokes, a simple smile line), the hair as a moulded
+   plastic piece, the minifigure torso and arms in the race suit. Leclerc is carried by a few strong cues only: the
+   reddish-brown hair piece, and his helmet colours from the logo on the suit (Monaco red #CE1126, a white collar,
+   baby-blue #89CFF0 piping, the 16). Flat colours and the logo's line language (the thin #050B16 outline at 55 %).
+   No LEGO logo, no wordmark, no sponsor mark.
+   RW.ART.FINAL.FIX3, the hair only (the user, 11 Dec: "art/final/head/variants/head-b-grin.svg - I like this, but
+   the hair should resemble more the one from the 77267 set minifigures"): the grin print is the head now, and the
+   hair piece has the shape of the Leclerc minifigure's hair in LEGO set 77267 (see HAIR).
    Three face prints (VARIANTS); CHOSEN is the one head.svg and the 3D head use, the others are kept in
-   art/final/head/variants so another can be picked by changing CHOSEN and running this again.
+   art/final/head/variants so another can be picked by changing CHOSEN and running this again. FIX2's grin head is
+   kept there as head-b-grin-fix2.svg (a plain copy, not made here) for the comparison on the contact sheet.
    Run (from the repository root): node art/final/build/head.cjs [--svg-only] */
 'use strict';
 const fs = require('fs');
@@ -21,7 +24,7 @@ const OUT = path.join(ROOT, 'art', 'final', 'head');
 const INK = '#050B16';
 
 const C = {
-  skin: '#F2C9A2', hair: '#73351C', print: '#151414', brow: '#241611',
+  skin: '#F2C9A2', hair: '#7A3A1E', hairD: '#56250F', print: '#151414', brow: '#241611',
   red: '#CE1126', white: '#F5F5F5', blue: '#89CFF0', visor: '#14161A'
 };
 
@@ -30,7 +33,8 @@ const VARIANTS = {
   b: { name: 'grin', title: 'B. Grin print', text: 'the same eyes, the right brow raised, an open grin with a row of teeth' },
   c: { name: 'helmet', title: 'C. Helmet on', text: 'his helmet in the logo colours over the head, the visor up, only the eyes and brows show' }
 };
-const CHOSEN = 'a';
+/* the user, 11 Dec (FIX3): "art/final/head/variants/head-b-grin.svg - I like this" */
+const CHOSEN = 'b';
 
 /* the minifigure head, front view: a short cylinder with rounded edges; the bottom edge bows a little (seen from
    slightly above). 1 unit of the 3D head (art/final/build/head-3d.py) = 52 px here: x 68..172 is the diameter. */
@@ -41,12 +45,27 @@ const NECK = 'M98,168 L142,168 L142,190 L98,190 Z';
 const TORSO = 'M64,188 C64,185.6 66,184 69,184 L171,184 C174,184 176,185.6 176,188 L186,240 L54,240 Z';
 const ARM_L = 'M72,196 C60,189 45,192 39,205 C35,215 33,228 31,240 L64,240 Z';
 const ARM_R = 'M168,196 C180,189 195,192 201,205 C205,215 207,228 209,240 L176,240 Z';
-/* the moulded hair piece: short at the sides, swept up into a quiff on his left (the viewer's right), a fringe lock
-   falling onto the forehead on his right */
-const HAIR = 'M64,124 C61,112 60,98 61,86 C61,62 74,44 96,36 C110,30 124,28 136,29 C148,22 166,21 178,31 ' +
-  'C187,39 187,52 182,60 C181,70 180,80 179,90 C178,102 178,114 176,124 C172,124 170,120 169,114 ' +
-  'C168,106 164,100 156,98 C150,97 144,97.5 139,99 C130,103 118,109 100,112 C104,107 104,102 99,99.5 ' +
-  'C91,97 82,99 77,102 C73,106 71.5,112 71,118 C70.5,121 68,124 64,124 Z';
+/* the moulded hair piece, after the Leclerc minifigure of LEGO set 77267 (RW.ART.FINAL.FIX3; the user, 11 Dec: "the
+   hair should resemble more the one from the 77267 set minifigures"): tousled and wider than the head, two locks
+   flicking out on his right (the viewer's left) and one on his left, side locks hanging down to the eyes, a dip at
+   the parting right of the centre, and one fat fringe lock curving down from the parting onto the forehead, its tip
+   at his right brow. The shape, drawn flat in the logo's language, not the set's moulding traced. */
+const HAIR = 'M66,140 C61,134 58,124 57,112 C56,108 55,105 53,103 C50,103 47,102 44,99 C47,96 50,93 52,90 ' +
+  'C47,88 41,83 38,76 C44,74 50,70 55,64 C58,50 72,40 92,37 C104,35 116,35 126,37 C136,38 144,42 148,46 ' +
+  'C149.5,47 151,48.5 152,50 C158,44 170,45 178,54 C184,62 188,70 190,78 C191,82 192,86 194,91 ' +
+  'C189,90 186,88 183,87 C182,96 180,106 179,116 C182,122 183,128 180,133 C179,136 178,139 176,140 ' +
+  'C173,134 171,124 171,116 C170,110 168,106 165,104 C160,101 154,101 150,103 C148,106 146,108 144,110 ' +
+  'C143,106 140,103 136,102 C130,101 124,101 118,102 C108,100 96,99 88,100 C80,101 75,104 72,110 ' +
+  'C70,118 69,128 68,136 C67.5,138 67,139.5 66,140 Z';
+/* the fringe lock, a piece of its own over the rest */
+const FRINGE = 'M146,60 C147,76 140,90 128,100 C121,106 112,109 102,111 C104,104 108,94 112,84 ' +
+  'C116,72 124,62 134,56 C138,55 143,56 146,60 Z';
+/* the recesses, one flat darker tone: above his right brow under the fringe, where the side lock meets the temple */
+const HAIR_SHADE = ['M113,84 C109,94 105,104 103,110 C98,104 92,101 86,101 C80,102 76,105 73,109 C76,98 84,88 96,84 C102,82 108,82 113,84 Z',
+  'M183,87 C181,96 179,106 178.5,114 C176,108 174,104 170,102 C174,96 178,90 183,87 Z',
+  'M52,90 C56,92 60,97 61,103 C58,101 55.5,99 53.5,98 Z'];
+/* the few big form lines of the moulding: the two flicks, the parting */
+const HAIR_LINES = ['M52,90 C62,82 74,78 86,79', 'M55,64 C68,59 82,59 95,63', 'M152,50 C150,55 148,57.5 146,60', 'M152,50 C163,58 173,70 183,87'];
 /* the helmet (variant C), front view, and its visor opening */
 const HELMET = 'M52,138 C50,78 80,38 120,37 C160,38 190,78 188,138 C188,166 180,181 162,183 L78,183 C60,181 52,166 52,138 Z';
 const OPENING = 'M80,112 C80,107 84,104 90,104 L150,104 C156,104 160,107 160,112 L160,140 C160,145 156,148 150,148 L90,148 C84,148 80,145 80,140 Z';
@@ -116,10 +135,17 @@ function svg(small, v) {
     if (!small) o.push(line('M68,70 C78,52 96,42 116,40', '#fff', 6, '.34'));
   } else {
     o.push(face(v, small));
-    /* the hair piece: one smooth shape, one form line where the quiff sweeps up, one glossy highlight */
+    /* the hair piece: the silhouette, its recesses in one darker flat tone, a few form lines, the fringe lock over
+       it, glossy highlights on the top lock and the fringe */
     o.push('<path d="' + HAIR + '" fill="' + C.hair + '"' + ink + '/>');
-    if (!small) o.push(line('M139,99 C141,84 148,68 164,54', INK, 2.4, '.4'));
-    o.push(line(small ? 'M76,70 C84,54 98,45 114,42' : 'M75,72 C82,56 96,46 113,42', '#fff', small ? 8 : 6, '.38'));
+    o.push(HAIR_SHADE.map((d) => '<path d="' + d + '" fill="' + C.hairD + '"/>').join(''));
+    if (!small) o.push(HAIR_LINES.map((d) => line(d, INK, 2.2, '.42')).join(''));
+    o.push('<path d="' + FRINGE + '" fill="' + C.hair + '"' + ink + '/>');
+    o.push(line(small ? 'M64,60 C71,49 83,43 98,41' : 'M63,58 C70,48 82,42 98,40', '#fff', small ? 8 : 5.5, '.38'));
+    if (!small) {
+      o.push(line('M140,66 C139,78 133,89 123,98', '#fff', 4.5, '.3'));
+      o.push(line('M160,49 C167,49 173,53 176,58', '#fff', 4, '.3'));
+    }
   }
   return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">' + o.join('') + '</svg>';
 }
