@@ -6,6 +6,12 @@
 // The schedule: the calendars, a backfill of past results and the standings at 04:00 every day; the results every
 // five minutes while a session's results are due (sync.mjs resultsDue). One run at a time: a results run that finds
 // another run under way is skipped, the daily run and a "fetch now" wait for it.
+//
+// RW.TRAY.FETCH-NOW (the Chrome parity gap RW.CHROME-PARITY found: "There is no Fetch now in a tray"): on the PC that
+// runs the sync, the app's tray menu has Fetch now (the This PC page's run, its button kept), greyed while a run is under
+// way, with the last fetch on a greyed line below it, a balloon when the run ends or fails, and the run under way in
+// the icon's tooltip. desktop-kit's tray gives a service its part of the menu (ctx.tray, desktop-kit's README "A
+// service's own entries on the tray menu"); a kit without it (0.1.0, vendored here) leaves the menu as it is.
 
 import { defineService, publicMessage } from 'desktop-kit/service';
 import { GEMINI_KEY_VARIABLE, geminiRepair } from './sync/ai.mjs';
@@ -25,6 +31,16 @@ import { dailySync, syncResults, writeMeta } from './sync/sync.mjs';
 /** @typedef {import('./sync/sync.mjs').SyncReport} SyncReport */
 /** @typedef {import('./sync/sync.mjs').SyncError} SyncError */
 /** A run's error: a source's (its series named) or the run's own (series null: no key file, Firestore unreachable). @typedef {Omit<SyncError, 'series'> & { series: SyncError['series'] | null }} RunError */
+/** One entry of a service's part of the tray menu. @typedef {{ id: string, text: string, disabled?: boolean } | { sep: true }} TrayEntry */
+/**
+ * A service's part of its app's tray menu, as desktop-kit's service host gives it (ctx.tray; absent in desktop-kit
+ * 0.1.0, and every call does nothing while the tray is off or does not name the app).
+ * @typedef {object} TrayMenu
+ * @property {(entries: TrayEntry[]) => void} setEntries replaces the service's entries
+ * @property {(cb: (id: string) => void) => void} onClick the one handler of a click on one of them, given its id
+ * @property {(title: string, text: string) => void} notify a balloon from the app's icon
+ * @property {(text?: string) => void} setStatus a short state added to the icon's tooltip; undefined clears it
+ */
 
 export { FIREBASE_KEY_FILE_VARIABLE };
 
@@ -60,8 +76,9 @@ export const RESULTS_EVERY_MS = 5 * 60_000;
  * The sync as the service runs it, apart from the kit, so the tests can drive it: the run lock, the results' try
  * times kept between runs, and the status the routes answer.
  * @param {{ store: () => DocStore | null, get: Get, now?: () => Date, repair?: () => Repair | null, sources?: Source[],
- *   log?: { info(m: string): void, warn(m: string): void }, env?: NodeJS.ProcessEnv }} o
+ *   log?: { info(m: string): void, warn(m: string): void }, env?: NodeJS.ProcessEnv, onChange?: () => void }} o
  *   `store`: the writer, or null when no key file is set (it is asked again at each run until it gives one).
+ *   `onChange`: called when a run starts and when it ends (the tray's entries follow it).
  */
 export function syncRunner(o) {
   const now = o.now ?? (() => new Date());
@@ -77,6 +94,49 @@ export function syncRunner(o) {
   let lastCalendar = null;
   /** @type {Promise<unknown>} */
   let chain = Promise.resolve();
+  const changed = () => {
+    try {
+      o.onChange?.();
+    } catch (e) {
+      o.log?.warn(`the run's watcher failed: ${publicMessage(e)}`);
+    }
+  };
+
+  /**
+   * A run's work: the sync, then its record (the running state is the caller's).
+   * @param {'calendar' | 'results'} kind @param {'schedule' | 'fetch-now'} trigger @param {string} startedAt
+   * @param {AbortSignal} signal @returns {Promise<RunRecord | null>}
+   */
+  const work = async (kind, trigger, startedAt, signal) => {
+    /** @type {SyncReport[]} */
+    let reports = [];
+    /** @type {RunError[]} */
+    const failures = [];
+    try {
+      const store = o.store();
+      if (!store) {
+        failures.push({ series: null, at: startedAt, what: 'setup', message: `${FIREBASE_KEY_FILE_VARIABLE} is not set on this PC: nothing is written` });
+      } else {
+        const repair = o.repair?.() ?? undefined;
+        const deps = { store, sources, get: o.get, now, signal, log: o.log, ...(repair ? { repair } : {}) };
+        reports = kind === 'calendar' ? await dailySync(deps, { lastTry }) : [await syncResults(deps, { lastTry })];
+        await writeMeta(deps, reports);
+      }
+    } catch (e) {
+      if (signal.aborted) throw e;
+      failures.push({ series: null, at: startedAt, what: kind === 'calendar' ? 'daily run' : 'results run', message: publicMessage(e) });
+      o.log?.warn(`the ${kind} run failed: ${publicMessage(e)}`);
+    }
+    const errors = [...reports.flatMap((r) => r.errors), ...failures].map((e) => ({ ...e, message: publicMessage(e.message) }));
+    const written = reports.reduce((n, r) => n + r.written.length, 0);
+    if (kind === 'results' && written === 0 && errors.length === 0) return null;
+    /** @type {RunRecord} */
+    const record = { kind, trigger, startedAt, endedAt: now().toISOString(), ok: failures.length === 0, written, errors };
+    last = record;
+    if (kind === 'calendar') lastCalendar = record;
+    o.log?.info(`the ${kind} run wrote ${written} document(s)${errors.length ? `, ${errors.length} error(s)` : ''}`);
+    return record;
+  };
 
   /**
    * One run under the lock.
@@ -88,36 +148,13 @@ export function syncRunner(o) {
       signal.throwIfAborted();
       const startedAt = now().toISOString();
       running = { kind, trigger, startedAt };
-      /** @type {SyncReport[]} */
-      let reports = [];
-      /** @type {RunError[]} */
-      const failures = [];
+      changed();
       try {
-        const store = o.store();
-        if (!store) {
-          failures.push({ series: null, at: startedAt, what: 'setup', message: `${FIREBASE_KEY_FILE_VARIABLE} is not set on this PC: nothing is written` });
-        } else {
-          const repair = o.repair?.() ?? undefined;
-          const deps = { store, sources, get: o.get, now, signal, log: o.log, ...(repair ? { repair } : {}) };
-          reports = kind === 'calendar' ? await dailySync(deps, { lastTry }) : [await syncResults(deps, { lastTry })];
-          await writeMeta(deps, reports);
-        }
-      } catch (e) {
-        if (signal.aborted) throw e;
-        failures.push({ series: null, at: startedAt, what: kind === 'calendar' ? 'daily run' : 'results run', message: publicMessage(e) });
-        o.log?.warn(`the ${kind} run failed: ${publicMessage(e)}`);
+        return await work(kind, trigger, startedAt, signal);
       } finally {
         running = null;
+        changed();
       }
-      const errors = [...reports.flatMap((r) => r.errors), ...failures].map((e) => ({ ...e, message: publicMessage(e.message) }));
-      const written = reports.reduce((n, r) => n + r.written.length, 0);
-      if (kind === 'results' && written === 0 && errors.length === 0) return null;
-      /** @type {RunRecord} */
-      const record = { kind, trigger, startedAt, endedAt: now().toISOString(), ok: failures.length === 0, written, errors };
-      last = record;
-      if (kind === 'calendar') lastCalendar = record;
-      o.log?.info(`the ${kind} run wrote ${written} document(s)${errors.length ? `, ${errors.length} error(s)` : ''}`);
-      return record;
     };
     const p = chain.then(job, job);
     chain = p.catch(() => undefined);
@@ -177,6 +214,80 @@ export function syncRoutes(runner, signal) {
   };
 }
 
+/** The tray entries' ids (on the menu: svc:rawe-ceek-daily:<id>). */
+export const TRAY_FETCH_NOW = 'fetch-now';
+export const TRAY_LAST = 'last-fetch';
+/** The balloons' title. */
+export const TRAY_TITLE = 'Rawe Ceek';
+/** What a press while a run is under way says (the This PC page's own words). */
+export const TRAY_UNDER_WAY = 'A run is under way already.';
+
+const two = (/** @type {number} */ n) => String(n).padStart(2, '0');
+/** A moment as this PC's local day and time, "YYYY-MM-DD HH:MM". @param {string} iso */
+export const localTime = (iso) => {
+  const d = new Date(iso);
+  return `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())} ${two(d.getHours())}:${two(d.getMinutes())}`;
+};
+
+/** The greyed line under Fetch now: the last fetch, as This PC's "Last fetch" line says it. @param {RunRecord | null} last */
+export function lastFetchLine(last) {
+  if (!last) return 'Last fetch: none yet';
+  const outcome = last.ok ? `${last.written} written` : 'failed';
+  return `Last fetch ${localTime(last.endedAt)}: ${outcome}${last.errors.length ? `, ${last.errors.length} error(s)` : ''}`;
+}
+
+/** The service's part of the tray menu for a status: Fetch now (greyed while a run is under way) and the last fetch. @param {SyncStatus} status @returns {TrayEntry[]} */
+export function trayEntries(status) {
+  const { running } = status;
+  return [
+    running ? { id: TRAY_FETCH_NOW, text: `Fetching (${running.kind})...`, disabled: true } : { id: TRAY_FETCH_NOW, text: 'Fetch now' },
+    { id: TRAY_LAST, text: lastFetchLine(status.last), disabled: true },
+  ];
+}
+
+/** The balloon a finished Fetch now shows. @param {RunRecord | null} record */
+export function fetchNowMessage(record) {
+  if (!record) return 'Fetch now: nothing to fetch.';
+  if (!record.ok) {
+    const why = record.errors.map((e) => e.message).join('; ');
+    return `Fetch now failed: ${why.length > 180 ? `${why.slice(0, 179)}...` : why}`;
+  }
+  const errors = record.errors.length ? `, ${record.errors.length} error(s): This PC lists them` : '';
+  return `Fetch now: ${record.written} document(s) written${errors}.`;
+}
+
+/**
+ * Fetch now on the app's tray menu: the entries kept in step with the runner (call `refresh` when a run starts or
+ * ends), a press starts the This PC page's run, and its end, or why it did not start, is a balloon.
+ * @param {TrayMenu | undefined} tray none in a kit without the tray (then nothing happens)
+ * @param {ReturnType<typeof syncRunner>} runner @param {AbortSignal} signal
+ * @param {{ warn(m: string): void }} [log]
+ * @returns {{ refresh(): void }}
+ */
+export function trayFetchNow(tray, runner, signal, log) {
+  if (!tray) return { refresh() {} };
+  const refresh = () => {
+    if (signal.aborted) return;
+    const status = runner.status();
+    tray.setEntries(trayEntries(status));
+    tray.setStatus(status.running ? `fetching (${status.running.kind})` : undefined);
+  };
+  tray.onClick((id) => {
+    if (id !== TRAY_FETCH_NOW) return;
+    const started = runner.fetchNow(signal);
+    if (!started) {
+      tray.notify(TRAY_TITLE, TRAY_UNDER_WAY);
+      return;
+    }
+    started.then(
+      (record) => { if (!signal.aborted) tray.notify(TRAY_TITLE, fetchNowMessage(record)); },
+      (e) => { if (!signal.aborted) log?.warn(`Fetch now from the tray failed: ${publicMessage(e)}`); },
+    );
+  });
+  refresh();
+  return { refresh };
+}
+
 export default defineService({
   name: 'rawe-ceek-daily',
   app: 'rawe-ceek',
@@ -186,13 +297,18 @@ export default defineService({
     if (!firebaseKeyFile()) ctx.log.warn(`${FIREBASE_KEY_FILE_VARIABLE} is not set: the sync cannot write to Firestore`);
     /** @type {DocStore | null} */
     let store = null;
+    // the tray's Fetch now (desktop-kit's ctx.tray; absent in desktop-kit 0.1.0, the vendored kit's types)
+    const tray = /** @type {{ tray?: TrayMenu }} */ (/** @type {unknown} */ (ctx)).tray;
+    let menu = { refresh() {} };
     const runner = syncRunner({
       // made at the first run that needs it, and again after a failure (a key file fixed or set later)
       store: () => (store ??= writerFromEnv(process.env, { signal: ctx.signal })),
       get: politeGet({ signal: ctx.signal }),
       repair: () => geminiRepair({ signal: ctx.signal }),
       log: ctx.log,
+      onChange: () => menu.refresh(),
     });
+    menu = trayFetchNow(tray, runner, ctx.signal, ctx.log);
     ctx.daily(DAILY_AT, async (signal) => {
       const record = await runner.daily(signal);
       // a daily run that could not start its work fails, so the lease lets the next machine try it once more

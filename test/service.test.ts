@@ -1,5 +1,21 @@
 import { describe, expect, it } from 'vitest';
-import { DAILY_AT, FIREBASE_KEY_FILE_VARIABLE, RESULTS_EVERY_MS, SOURCES, syncRoutes, syncRunner } from '../service/rawe-ceek-daily.mjs';
+import service, {
+  DAILY_AT,
+  FIREBASE_KEY_FILE_VARIABLE,
+  RESULTS_EVERY_MS,
+  SOURCES,
+  TRAY_FETCH_NOW,
+  TRAY_LAST,
+  TRAY_TITLE,
+  TRAY_UNDER_WAY,
+  fetchNowMessage,
+  lastFetchLine,
+  localTime,
+  syncRoutes,
+  syncRunner,
+  trayFetchNow,
+} from '../service/rawe-ceek-daily.mjs';
+import type { TrayEntry, TrayMenu } from '../service/rawe-ceek-daily.mjs';
 import { GEMINI_KEY_VARIABLE } from '../service/sync/ai.mjs';
 import { memoryStore } from '../service/sync/firestore.mjs';
 import type { DocStore } from '../service/sync/firestore.mjs';
@@ -70,7 +86,7 @@ const noNetwork = async (): Promise<never> => {
   throw new Error('no network in the unit tests');
 };
 
-function runner(o: { store?: () => DocStore | null; env?: NodeJS.ProcessEnv; source?: Source } = {}) {
+function runner(o: { store?: () => DocStore | null; env?: NodeJS.ProcessEnv; source?: Source; onChange?: () => void } = {}) {
   const store = memoryStore();
   const src = heldSource();
   const r = syncRunner({
@@ -80,6 +96,7 @@ function runner(o: { store?: () => DocStore | null; env?: NodeJS.ProcessEnv; sou
     repair: () => null,
     sources: [o.source ?? src.source],
     env: o.env ?? {},
+    ...(o.onChange ? { onChange: o.onChange } : {}),
   });
   return { r, store, src };
 }
@@ -253,5 +270,131 @@ describe('syncRoutes', () => {
     expect((await call(routes, 'GET', '/fetch-now')).next).toBe(true);
     expect((await call(routes, 'DELETE', '/status')).next).toBe(true);
     expect((await call(routes, 'GET', '/other')).next).toBe(true);
+  });
+});
+
+// RW.TRAY.FETCH-NOW: Fetch now on the app's tray menu (desktop-kit's ctx.tray), over a tray that records what it is given.
+function fakeTray() {
+  const t = {
+    entries: [] as TrayEntry[],
+    balloons: [] as Array<[string, string]>,
+    statuses: [] as Array<string | undefined>,
+    clickHandler: null as ((id: string) => void) | null,
+  };
+  const tray: TrayMenu = {
+    setEntries: (e) => { t.entries = e; },
+    onClick: (cb) => { t.clickHandler = cb; },
+    notify: (title, text) => { t.balloons.push([title, text]); },
+    setStatus: (text) => { t.statuses.push(text); },
+  };
+  return { t, tray, click: (id: string) => t.clickHandler!(id) };
+}
+/** Waits until a condition holds (the runner's work is a few promise turns). */
+async function until(ok: () => boolean) {
+  for (let i = 0; i < 200 && !ok(); i += 1) await tick();
+  expect(ok()).toBe(true);
+}
+
+describe("the tray's Fetch now", () => {
+  it('shows Fetch now and the last fetch, greyed, at the start', () => {
+    const { r } = runner();
+    const { t, tray } = fakeTray();
+    trayFetchNow(tray, r, signal());
+    expect(t.entries).toEqual([
+      { id: TRAY_FETCH_NOW, text: 'Fetch now' },
+      { id: TRAY_LAST, text: 'Last fetch: none yet', disabled: true },
+    ]);
+    expect(t.statuses.at(-1)).toBeUndefined();
+    expect(t.clickHandler).not.toBeNull();
+  });
+
+  it("starts the This PC page's run, greys itself while it runs, and says how it ended in a balloon", async () => {
+    let menu = { refresh() {} };
+    const { r, src, store } = runner({ onChange: () => menu.refresh() });
+    const { t, tray, click } = fakeTray();
+    menu = trayFetchNow(tray, r, signal());
+    src.hold();
+    click(TRAY_FETCH_NOW);
+    await until(() => r.status().running !== null);
+    expect(r.status().running).toMatchObject({ kind: 'calendar', trigger: 'fetch-now' });
+    expect(t.entries[0]).toEqual({ id: TRAY_FETCH_NOW, text: 'Fetching (calendar)...', disabled: true });
+    expect(t.statuses.at(-1)).toBe('fetching (calendar)');
+    // a second press while it runs: the page's own words, and no second run
+    click(TRAY_FETCH_NOW);
+    expect(t.balloons).toEqual([[TRAY_TITLE, TRAY_UNDER_WAY]]);
+    src.release();
+    await until(() => t.balloons.length === 2);
+    const last = r.status().last!;
+    expect(last).toMatchObject({ kind: 'calendar', trigger: 'fetch-now', ok: true });
+    expect(last.written).toBeGreaterThan(0);
+    expect(store.docs.has(paths.meta())).toBe(true);
+    expect(t.balloons[1]).toEqual([TRAY_TITLE, `Fetch now: ${last.written} document(s) written.`]);
+    expect(t.entries).toEqual([
+      { id: TRAY_FETCH_NOW, text: 'Fetch now' },
+      { id: TRAY_LAST, text: `Last fetch ${localTime(last.endedAt)}: ${last.written} written`, disabled: true },
+    ]);
+    expect(t.statuses.at(-1)).toBeUndefined();
+    expect(src.maxActive()).toBe(1);
+  });
+
+  it('is greyed while a scheduled run is under way too', async () => {
+    let menu = { refresh() {} };
+    const { r, src } = runner({ onChange: () => menu.refresh() });
+    const { t, tray } = fakeTray();
+    menu = trayFetchNow(tray, r, signal());
+    src.hold();
+    const daily = r.daily(signal());
+    await until(() => r.status().running !== null);
+    expect(t.entries[0]).toMatchObject({ id: TRAY_FETCH_NOW, disabled: true });
+    src.release();
+    await daily;
+    expect(t.entries[0]).toEqual({ id: TRAY_FETCH_NOW, text: 'Fetch now' });
+    // a scheduled run sends no balloon: only a press does
+    expect(t.balloons).toEqual([]);
+  });
+
+  it('says why a run failed, with what to set, never a key or a path', async () => {
+    let menu = { refresh() {} };
+    const { r } = runner({ store: () => null, onChange: () => menu.refresh() });
+    const { t, tray, click } = fakeTray();
+    menu = trayFetchNow(tray, r, signal());
+    click(TRAY_FETCH_NOW);
+    await until(() => t.balloons.length === 1);
+    expect(t.balloons[0]).toEqual([TRAY_TITLE, `Fetch now failed: ${FIREBASE_KEY_FILE_VARIABLE} is not set on this PC: nothing is written`]);
+    expect(t.entries[1]).toMatchObject({ text: expect.stringMatching(/^Last fetch \d{4}-\d\d-\d\d \d\d:\d\d: failed, 1 error\(s\)$/) });
+  });
+
+  it('ignores entries that are not its own, and does nothing in a kit without a tray', () => {
+    const { r } = runner();
+    const { t, tray, click } = fakeTray();
+    trayFetchNow(tray, r, signal());
+    click('other');
+    expect(r.status().running).toBeNull();
+    expect(t.balloons).toEqual([]);
+    expect(() => trayFetchNow(undefined, r, signal()).refresh()).not.toThrow();
+  });
+
+  it('words the balloon and the last line as the This PC page does', () => {
+    const base = { kind: 'calendar' as const, trigger: 'fetch-now' as const, startedAt: NOW.toISOString(), endedAt: NOW.toISOString() };
+    const err = { series: 'f2' as const, at: NOW.toISOString(), what: 'calendar 2026', message: 'f2: a row has no driver name' };
+    expect(fetchNowMessage({ ...base, ok: true, written: 12, errors: [] })).toBe('Fetch now: 12 document(s) written.');
+    expect(fetchNowMessage({ ...base, ok: true, written: 9, errors: [err] })).toBe('Fetch now: 9 document(s) written, 1 error(s): This PC lists them.');
+    expect(fetchNowMessage({ ...base, ok: false, written: 0, errors: [{ ...err, message: 'x'.repeat(300) }] })).toBe(`Fetch now failed: ${'x'.repeat(179)}...`);
+    expect(fetchNowMessage(null)).toBe('Fetch now: nothing to fetch.');
+    expect(lastFetchLine({ ...base, ok: true, written: 9, errors: [err] })).toBe(`Last fetch ${localTime(NOW.toISOString())}: 9 written, 1 error(s)`);
+    expect(localTime('2026-11-27T16:30:00Z')).toMatch(/^2026-11-2[78] \d\d:\d\d$/);
+  });
+
+  it("is set up by the service's start when the kit gives a tray, and the service starts without one", async () => {
+    const ctx = (tray?: TrayMenu) => ({
+      name: 'rawe-ceek-daily', app: 'rawe-ceek', kind: 'leased', machine: { id: 'pc', name: 'PC' },
+      log: { info() {}, warn() {}, error() {} }, signal: signal(), dataDir: '.', daily() {}, every() {},
+      ...(tray ? { tray } : {}),
+    });
+    const { t, tray } = fakeTray();
+    const running = await service.start(ctx(tray) as never);
+    expect(running?.http).toBeTypeOf('function');
+    expect(t.entries.map((e) => ('id' in e ? e.id : 'sep'))).toEqual([TRAY_FETCH_NOW, TRAY_LAST]);
+    expect((await service.start(ctx() as never))?.http).toBeTypeOf('function');
   });
 });

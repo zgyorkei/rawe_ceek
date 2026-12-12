@@ -91,7 +91,13 @@ The service's routes, at `http://127.0.0.1:47341/services/rawe-ceek-daily/` (the
 | `POST /fetch-now` | `202` when a daily run started, `409` while a run is under way |
 | `GET /last` | the last run's time and outcome, or `null` |
 
-A leased service's routes answer only on the machine holding the lease. The page's This PC view reads them as the sync panel (the last fetch, the last daily run, the schedule, the errors, **Fetch now**); on a PC without the lease it says where the sync runs. desktop-kit 0.1.0's service has no tray of its own, so the panel stands in for the tray entries.
+A leased service's routes answer only on the machine holding the lease. The page's This PC view reads them as the sync panel (the last fetch, the last daily run, the schedule, the errors, **Fetch now**); on a PC without the lease it says where the sync runs.
+
+**The tray (RW.TRAY.FETCH-NOW).** On the PC that runs the sync, the app's tray menu has **Fetch now** (the same run as the This PC button, greyed while a run is under way) and below it the last fetch on a greyed line; a balloon says how the run ended (the documents written, the errors to read on This PC, or why it failed), and the icon's tooltip shows a run under way. The menu is desktop-kit's tray (its README, "A service's own entries on the tray menu"), from the desktop-kit that runs the service; desktop-kit 0.1.0, vendored here, has no tray, and with it the menu stays as it was. The tray shows the app once it is named on the PC, with the app id from `chrome://apps`, in desktop-kit's folder:
+
+```powershell
+node bin/desktop-kit-service.mjs tray app rawe-ceek <chrome app id> --name "Rawe Ceek"
+```
 
 ## The kits
 
