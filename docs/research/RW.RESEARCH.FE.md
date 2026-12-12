@@ -42,7 +42,7 @@ Formula E fits the app as a sixth series with no change of architecture. Eight f
 | FE7. Car drawing | Gen4 for season 13; Gen3 Evo only if you keep season 12 history | One generic Formula E car |
 | FE8. Seasons to load | Season 13 live; season 12 as finished history (final standings and race results, read once) | Season 13 only |
 | FE9. Reminders | Qualifying and each race get 1-day and 1-hour reminders; practice is off | Race only; or every session |
-| FE10. Season label | Show "2026-27 (season 13)" and key the data by 2027, as the official site does | Show "2027" |
+| FE10. Season label (decided 2 December 2026: Show "2027") | Show "2026-27 (season 13)" and key the data by 2027, as the official site does | Show "2027" |
 
 ## What is open, and what I did not do
 
@@ -607,11 +607,11 @@ This section lists, in one place, what the earlier sections mark as unconfirmed.
 - **Art.** Gen4 halo, active aero and wheel covers; the Gen4 height; the Evo weight; the final liveries of Citroën, Cupra Kiro, Nissan, Porsche and Opel; any hex value of the new Formula E brand.
 - **Weather.** The browser call itself (CORS was read from headers only); the archive API for 13 of the 14 venues; the cause of the four 503s; the venue coordinates and the IANA zones are my picks.
 - **Notifications and data.** Everything in 6.2 and 6.3 is my design, not something I ran; the quota arithmetic is mine.
-- **Dates from the earlier note.** The F1, F2, F3 and F1 Academy dates and corner names used for the weekend overlap (section 3) and the comparison with the F1 corners (4.5) come from the earlier note's tables and can still move; I read no page of those series for this note.
+- **Dates from the earlier note.** The F1, F2, F3 and F1 Academy dates and corner names used for the weekend overlap (section 3) and the comparison with the F1 corners (4.5) come from the earlier note's tables and can still move; apart from the one fetch described in 7.3 (nothing from it is used), I read no page of those series for this note.
 
 ### 7.3 How this note was made, and what I did not do
 
-- **AI and the F1 group.** Helpers and I read Formula E, FIA, Wikipedia, Wikimedia Commons, Open-Meteo, trade press and car-maker pages with AI models for this research (section 2.4). I did not read any Formula 1, Formula 2, Formula 3 or F1 Academy page or data; the only item near them is the file list of F1DB, a community database of circuit outlines under CC BY 4.0 (names only, 4.3).
+- **AI and the F1 group.** Helpers and I read Formula E, FIA, Wikipedia, Wikimedia Commons, Open-Meteo, trade press and car-maker pages with AI models for this research (section 2.4). **One Formula 1 page also went through an AI model, and this note did not say so before.** In the first run of this research, on 29 November 2026 at about 22:00 UTC, a helper web researcher that I had started used the WebFetch tool, which passes a page through an AI model, on https://f1calendar.com/, a third-party Formula 1 calendar site (the home page of the sportstimes/f1 project). It did this while looking for a Formula E calendar, and asked whether the site offers one. The result described the site's series menu and its Formula 1 trademark footer. That goes against your no-AI rule (D3): no Formula 1, Formula 2, Formula 3 or F1 Academy page or data is fed to an AI model. **Nothing from that page is used in this note.** Section 3 takes its F1 weekend dates from the earlier note's tables (section 1.7 there), and the Formula E calendar in section 1.3 is from the official Formula E pages. Apart from that one fetch, I did not read any Formula 1, Formula 2, Formula 3 or F1 Academy page or data; the only other item near them is the file list of F1DB, a community database of circuit outlines under CC BY 4.0 (names only, 4.3). When this was corrected I did not fetch, open or read f1calendar.com or any other Formula 1, Formula 2, Formula 3 or F1 Academy page or data, not even to check; the facts above are from the first run's helper log.
 - **A helper that never ran.** A helper I started to research the circuit layouts was blocked on a permission prompt that only you can answer and returned nothing. I did the layout and silhouette work myself, reading Wikimedia Commons file pages and the Formula E venue pages, which is why the layouts are marked unconfirmed where I found no official statement.
 - **Code.** None was written and nothing was installed; the scripts I used are throw-away files outside the repository.
 - **Legal readings** are plain-words readings, not legal advice; a public release or any commercial use needs the written permission Formula E's terms ask for.
@@ -707,7 +707,7 @@ Your comment on FE9 (optional): see the HTML version, where each question has a 
 
 ### FE10. How is the season labelled?
 
-The official site calls 2026-27 the "2027 Season" (season 13). The data is keyed by 2027 either way; this is only what you see (section 1.1).
+The official site calls 2026-27 the "2027 Season" (season 13). The data is keyed by 2027 either way; this is only what you see (section 1.1). **Decided:** you answered "2027" in the chat on 2 December 2026.
 
 - **Recommended:** Show "2026-27 (season 13)" and key the data by 2027. (sourced naming; the label is mine)
 - Show "2027", as the official site does. (sourced: fiaformulae.com)
