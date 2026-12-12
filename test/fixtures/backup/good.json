@@ -1,0 +1,80 @@
+{
+  "format": "rawe-ceek-settings",
+  "version": 1,
+  "exportedAt": "2026-12-12T08:30:00.000Z",
+  "device": {
+    "prefs": {
+      "shown": {
+        "f1": true,
+        "f2": true,
+        "f3": false,
+        "f1academy": true,
+        "wec": true,
+        "fe": false
+      },
+      "wecClass": "lmgt3",
+      "hideWinners": true,
+      "view": "list",
+      "menuOpen": false,
+      "theme": "light"
+    },
+    "calApp": "outlook"
+  },
+  "notifications": {
+    "timeZone": "Europe/Budapest",
+    "quietHours": {
+      "enabled": true,
+      "start": "23:00",
+      "end": "07:30"
+    },
+    "week": {
+      "weekday": 1,
+      "time": "09:00"
+    },
+    "leadLongMinutes": 1440,
+    "leadShortMinutes": 60,
+    "sessionTypes": [
+      "qualifying",
+      "sprint",
+      "race"
+    ],
+    "series": {
+      "f1": {
+        "week": true,
+        "long": true,
+        "short": true,
+        "result": true
+      },
+      "f2": {
+        "week": true,
+        "long": true,
+        "short": true,
+        "result": true
+      },
+      "f3": {
+        "week": true,
+        "long": true,
+        "short": true,
+        "result": true
+      },
+      "f1academy": {
+        "week": true,
+        "long": true,
+        "short": true,
+        "result": true
+      },
+      "wec": {
+        "week": true,
+        "long": true,
+        "short": true,
+        "result": true
+      },
+      "fe": {
+        "week": false,
+        "long": false,
+        "short": true,
+        "result": true
+      }
+    }
+  }
+}

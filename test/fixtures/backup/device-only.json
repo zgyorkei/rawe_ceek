@@ -1,0 +1,23 @@
+{
+  "format": "rawe-ceek-settings",
+  "version": 1,
+  "exportedAt": "2026-12-12T08:30:00.000Z",
+  "device": {
+    "prefs": {
+      "shown": {
+        "f1": true,
+        "f2": true,
+        "f3": false,
+        "f1academy": true,
+        "wec": true,
+        "fe": false
+      },
+      "wecClass": "lmgt3",
+      "hideWinners": true,
+      "view": "list",
+      "menuOpen": false,
+      "theme": "light"
+    },
+    "calApp": "outlook"
+  }
+}

@@ -1,11 +1,13 @@
 import ExternalLink from '../components/ExternalLink';
 import { InstallButton } from '../components/StatusLines';
+import SettingsBackup from '../components/SettingsBackup';
 import { allCredits, pictureCredit } from '../lib/circuitArt';
 import { CREDIT_URL } from '../lib/weather';
 import { APP } from '../../app.config';
 
 // About: what the app is, the install, and the notices for what it shows (RW.RESEARCH 4.10): the outlines, the flags,
-// the corner pictures (one line each, from the record scripts/circuit-art.mjs stored), the weather.
+// the corner pictures (one line each, from the record scripts/circuit-art.mjs stored), the weather. RW.BACKUP: the user's own
+// settings, exported to a file and imported from one (components/SettingsBackup.tsx).
 
 export default function About() {
   const credits = allCredits();
@@ -35,6 +37,7 @@ export default function About() {
         Unofficial private fan app, not affiliated with or endorsed by Formula 1, the FIA, Ferrari, the LEGO Group, any
         circuit, team, driver or series. Their marks belong to their owners; the app shows no logo or wordmark.
       </p>
+      <SettingsBackup />
       <h2>Credits</h2>
       <ul className="credits">
         <li>

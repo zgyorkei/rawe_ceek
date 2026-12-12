@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RW.BACKUP: export and import the settings</title>
+<style>
+body{font:15px/1.5 system-ui,sans-serif;margin:0;background:#1f2a24;color:#e6e9ed}main{max-width:1200px;margin:0 auto;padding:24px}
+h1{font-size:22px;margin:0 0 6px}.ok{color:#7fd6a0;font-weight:700}.bad{color:#ff8f8f;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px;margin:16px 0}
+figure{margin:0;background:#26332c;border:1px solid #3a4a41;border-radius:10px;overflow:hidden}figure img{display:block;width:100%}
+figcaption{padding:8px 12px;font-size:13px}table{border-collapse:collapse;width:100%;font-size:13px}td,th{border-bottom:1px solid #3a4a41;padding:4px 8px;text-align:left}
+</style></head><body><main>
+<h1>RW.BACKUP: export and import the settings</h1>
+<p>Edge, started by Playwright over a pipe, 2026-12-12T07:35:43.797Z: <span class="ok">35 of 35 checks pass</span>.</p>
+<div class="grid"><figure><a href="pc-export.jpg"><img src="pc-export.jpg" alt="pc: Your settings on the About page, after Export"></a><figcaption>pc: Your settings on the About page, after Export</figcaption></figure><figure><a href="pc-refused.jpg"><img src="pc-refused.jpg" alt="pc: a file that is not one, refused with its reason"></a><figcaption>pc: a file that is not one, refused with its reason</figcaption></figure><figure><a href="pc-confirm.jpg"><img src="pc-confirm.jpg" alt="pc: Import settings with good.json: what it changes, before Apply"></a><figcaption>pc: Import settings with good.json: what it changes, before Apply</figcaption></figure><figure><a href="pc-applied.jpg"><img src="pc-applied.jpg" alt="pc: after Apply, in the light theme the file chose"></a><figcaption>pc: after Apply, in the light theme the file chose</figcaption></figure><figure><a href="phone-export.jpg"><img src="phone-export.jpg" alt="phone: Your settings on the About page, after Export"></a><figcaption>phone: Your settings on the About page, after Export</figcaption></figure><figure><a href="phone-refused.jpg"><img src="phone-refused.jpg" alt="phone: a file that is not one, refused with its reason"></a><figcaption>phone: a file that is not one, refused with its reason</figcaption></figure><figure><a href="phone-confirm.jpg"><img src="phone-confirm.jpg" alt="phone: Import settings with good.json: what it changes, before Apply"></a><figcaption>phone: Import settings with good.json: what it changes, before Apply</figcaption></figure><figure><a href="phone-applied.jpg"><img src="phone-applied.jpg" alt="phone: after Apply, in the light theme the file chose"></a><figcaption>phone: after Apply, in the light theme the file chose</figcaption></figure></div>
+<table><tr><th>Size</th><th>Check</th><th>Result</th><th>Detail</th></tr>
+<tr><td>pc</td><td>Export on a PC goes through the save dialog, named by the day</td><td class="ok">ok</td><td>rawe-ceek-settings-2026-12-12.json</td></tr>
+<tr><td>pc</td><td>the exported file reads back whole</td><td class="ok">ok</td><td></td></tr>
+<tr><td>pc</td><td>the exported file holds no key, token or credential</td><td class="ok">ok</td><td></td></tr>
+<tr><td>pc</td><td>Export says the file was saved</td><td class="ok">ok</td><td>Saved rawe-ceek-settings-2026-12-12.json (sign in under Series to include the notification settings).</td></tr>
+<tr><td>pc</td><td>bad-value.json is refused with its reason</td><td class="ok">ok</td><td>Not imported: device.prefs.view is not auto, month, weekend or list.</td></tr>
+<tr><td>pc</td><td>bad-value.json asks nothing and changes nothing</td><td class="ok">ok</td><td></td></tr>
+<tr><td>pc</td><td>unknown-key.json is refused with its reason</td><td class="ok">ok</td><td>Not imported: The file has unknown keys: apiKey.</td></tr>
+<tr><td>pc</td><td>unknown-key.json asks nothing and changes nothing</td><td class="ok">ok</td><td></td></tr>
+<tr><td>pc</td><td>not-json.json is refused with its reason</td><td class="ok">ok</td><td>Not imported: The file is not JSON.</td></tr>
+<tr><td>pc</td><td>not-json.json asks nothing and changes nothing</td><td class="ok">ok</td><td></td></tr>
+<tr><td>pc</td><td>Import shows what it changes</td><td class="ok">ok</td><td>7 rows</td></tr>
+<tr><td>pc</td><td>signed out, the notification settings wait for a sign-in</td><td class="ok">ok</td><td></td></tr>
+<tr><td>pc</td><td>no sideways scroll</td><td class="ok">ok</td><td></td></tr>
+<tr><td>pc</td><td>Apply stores the choices</td><td class="ok">ok</td><td>{"prefs":{"shown":{"f1":true,"f2":true,"f3":false,"f1academy":true,"wec":true,"fe":false},"wecClass":"lmgt3","hideWinners":true,"view":"list","menuOpen":false,"theme":"light"},"calApp":"outlook","theme":"light"}</td></tr>
+<tr><td>pc</td><td>Apply turns the light theme on at once</td><td class="ok">ok</td><td>light</td></tr>
+<tr><td>pc</td><td>Apply says the notification settings were left for a sign-in</td><td class="ok">ok</td><td></td></tr>
+<tr><td>pc</td><td>a reload keeps the imported choices</td><td class="ok">ok</td><td></td></tr>
+<tr><td>phone</td><td>Export on the phone is a download named by the day</td><td class="ok">ok</td><td>rawe-ceek-settings-2026-12-12.json</td></tr>
+<tr><td>phone</td><td>the exported file reads back whole</td><td class="ok">ok</td><td></td></tr>
+<tr><td>phone</td><td>the exported file holds no key, token or credential</td><td class="ok">ok</td><td></td></tr>
+<tr><td>phone</td><td>Export says the file was saved</td><td class="ok">ok</td><td>Saved rawe-ceek-settings-2026-12-12.json (sign in under Series to include the notification settings).</td></tr>
+<tr><td>phone</td><td>bad-value.json is refused with its reason</td><td class="ok">ok</td><td>Not imported: device.prefs.view is not auto, month, weekend or list.</td></tr>
+<tr><td>phone</td><td>bad-value.json asks nothing and changes nothing</td><td class="ok">ok</td><td></td></tr>
+<tr><td>phone</td><td>unknown-key.json is refused with its reason</td><td class="ok">ok</td><td>Not imported: The file has unknown keys: apiKey.</td></tr>
+<tr><td>phone</td><td>unknown-key.json asks nothing and changes nothing</td><td class="ok">ok</td><td></td></tr>
+<tr><td>phone</td><td>not-json.json is refused with its reason</td><td class="ok">ok</td><td>Not imported: The file is not JSON.</td></tr>
+<tr><td>phone</td><td>not-json.json asks nothing and changes nothing</td><td class="ok">ok</td><td></td></tr>
+<tr><td>phone</td><td>Import shows what it changes</td><td class="ok">ok</td><td>7 rows</td></tr>
+<tr><td>phone</td><td>signed out, the notification settings wait for a sign-in</td><td class="ok">ok</td><td></td></tr>
+<tr><td>phone</td><td>no sideways scroll</td><td class="ok">ok</td><td></td></tr>
+<tr><td>phone</td><td>Apply stores the choices</td><td class="ok">ok</td><td>{"prefs":{"shown":{"f1":true,"f2":true,"f3":false,"f1academy":true,"wec":true,"fe":false},"wecClass":"lmgt3","hideWinners":true,"view":"list","menuOpen":false,"theme":"light"},"calApp":"outlook","theme":"light"}</td></tr>
+<tr><td>phone</td><td>Apply turns the light theme on at once</td><td class="ok">ok</td><td>light</td></tr>
+<tr><td>phone</td><td>Apply says the notification settings were left for a sign-in</td><td class="ok">ok</td><td></td></tr>
+<tr><td>phone</td><td>a reload keeps the imported choices</td><td class="ok">ok</td><td></td></tr>
+<tr><td>both</td><td>no page or console errors</td><td class="ok">ok</td><td></td></tr>
+</table></main></body></html>

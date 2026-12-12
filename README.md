@@ -99,6 +99,10 @@ A leased service's routes answer only on the machine holding the lease. The page
 node bin/desktop-kit-service.mjs tray app rawe-ceek <chrome app id> --name "Rawe Ceek"
 ```
 
+## Your settings: export and import (RW.BACKUP)
+
+The About page's **Your settings** saves the user's own settings as one JSON file, and reads one back: this device's choices (the series shown, the WEC class, Hide winners, the view, the menu, the theme, the calendar app) and, while signed in, the notification settings. The file (`rawe-ceek-settings-<day>.json`) is `{ "format": "rawe-ceek-settings", "version": 1, "exportedAt", "device": { "prefs", "calApp" }, "notifications"? }`: settings only, never a key, token, push subscription or credential. Import shows what it would change and applies it on Apply; a file of another format, a newer version, an unknown key or a value the app cannot use is refused whole, with the reason (`src/lib/backup.ts`). On a PC Chrome asks where to save; a phone downloads the file.
+
 ## The kits
 
 `desktop-kit` and `pwa-kit` are in `vendor/` as tarballs, pinned by `file:vendor/...` in `package.json`, because Vercel clones only this repository. **This is temporary:** once the kits have release tags (DK.RELEASE), `package.json` pins the tags instead, and `vendor/` and `scripts/kits-refresh.mjs` go. Until then, a newer kit is taken in by:

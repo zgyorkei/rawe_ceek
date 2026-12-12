@@ -67,6 +67,10 @@ main:has(> .rw) > .line { margin: 0.5rem; }
 
 /* RW.NOTIFY: the notifications on the Series page */
 .notify { margin-top: 1.5rem; }
+/* RW.BACKUP: the settings' export and import on the About page */
+.backup-confirm { margin: 0.6rem 0; padding: 0.6rem 0.8rem; border: 1px solid var(--line); border-radius: 8px; }
+.backup-changes { border-collapse: collapse; margin: 0.4rem 0; }
+.backup-changes th, .backup-changes td { padding: 0.25rem 0.5rem; border-bottom: 1px solid var(--line); text-align: left; }
 .notify-note { font-size: 0.9em; opacity: 0.8; }
 .notify-grid { border-collapse: collapse; margin: 0.6rem 0; }
 .notify-grid th, .notify-grid td { padding: 0.3rem 0.5rem; border-bottom: 1px solid var(--line); text-align: center; }
