@@ -7,6 +7,7 @@
 
 import { findCircuit } from '../circuits.mjs';
 import { ShapeError } from '../http.mjs';
+import { namelessRow } from '../source.mjs';
 import { num, roundSpan, sessionId, statusAt, textOf } from '../source.mjs';
 import { offsetToUtc } from '../time.mjs';
 
@@ -250,16 +251,20 @@ function utcOf(local, offset, at, src) {
   }
 }
 
-/** One classified car, from a session's results. @param {unknown} v @param {string} at @param {string} src @returns {ResultRow} */
-function resultRow(v, at, src) {
+/**
+ * One classified car, from a session's results; a car with no driver name is kept or left out by namelessRow.
+ * @param {unknown} v @param {string} at @param {string} src @param {string} where @param {((message: string) => void) | undefined} warn
+ * @returns {ResultRow | null}
+ */
+function resultRow(v, at, src, where, warn) {
   const e = rec(v, at, src);
-  const driverName = [optText(e.driverFirstName), optText(e.driverLastName)].filter(Boolean).join(' ') || optText(e.driverShortName);
-  if (!driverName) throw new ShapeError(src, `${at} has no driver name`);
+  const driverName = [optText(e.driverFirstName), optText(e.driverLastName)].filter(Boolean).join(' ') || optText(e.driverShortName) || '';
   const carNumber = optText(e.racingNumber);
   const driverCode = optText(e.driverTLA);
   const points = num(e.racePoints);
   const laps = num(e.lapsCompleted);
-  return {
+  /** @type {ResultRow} */
+  const row = {
     // positionValue is "" for a car not classified (its positionNumber is then "666")
     position: num(e.positionValue),
     ...(carNumber ? { carNumber } : {}),
@@ -270,6 +275,7 @@ function resultRow(v, at, src) {
     ...(points !== null ? { points } : {}),
     ...(laps !== null ? { laps } : {}),
   };
+  return driverName ? row : namelessRow(row, where, warn);
 }
 
 /**
@@ -283,7 +289,7 @@ function resultRow(v, at, src) {
  * the circuit key come from our circuit table (by the page's slug, its location, the circuit's name), else from the
  * page's own IANA zone without a key. A start at midnight is the sites' placeholder for a time not yet set.
  * @param {string} html
- * @param {{ site: FiaSite, round: number, url: string, now: Date, season?: number }} o
+ * @param {{ site: FiaSite, round: number, url: string, now: Date, season?: number, warn?: (message: string) => void }} o
  * @returns {RoundPage}
  */
 export function parseRoundPage(html, o) {
@@ -323,7 +329,9 @@ export function parseRoundPage(html, o) {
     const startUtc = utcOf(start, offset, at, src);
     const endUtc = end ? utcOf(localTime(end, `${at}.endTime`, src), offset, at, src) : null;
     const id = sessionId(o.round, slugs[n]);
-    const rows = Array.isArray(k.s.results) ? k.s.results.map((r, j) => resultRow(r, `${at}.results[${j}]`, src)) : [];
+    const rows = Array.isArray(k.s.results)
+      ? k.s.results.flatMap((r, j) => resultRow(r, `${at}.results[${j}]`, src, `round ${o.round}, session ${id}, row ${j + 1}`, o.warn) ?? [])
+      : [];
     if (rows.length > 0) results.set(id, rows);
     return {
       id,
@@ -502,7 +510,7 @@ export function fiaSource(site) {
         const url = roundUrl(site, season, slug);
         const html = await readPage(url, deps, src);
         if (html === null) throw new ShapeError(src, `round ${round} has no page at ${url}`);
-        rounds.push(parseRoundPage(html, { site, season, round, url, now }).round);
+        rounds.push(parseRoundPage(html, { site, season, round, url, now, warn: deps.warn }).round);
       }
       return rounds;
     },
@@ -513,7 +521,7 @@ export function fiaSource(site) {
       const html = await readPage(url, deps, src);
       if (html === null) return null;
       const now = deps.now();
-      const rows = parseRoundPage(html, { site, season, round: round.round, url, now }).results.get(session.id);
+      const rows = parseRoundPage(html, { site, season, round: round.round, url, now, warn: deps.warn }).results.get(session.id);
       if (!rows || rows.length === 0) return null;
       return { state: 'provisional', fetchedAt: now.toISOString(), rows, source: { name: site.name, url } };
     },

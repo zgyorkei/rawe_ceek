@@ -49,6 +49,8 @@ export interface SyncRun {
   ok: boolean;
   written: number;
   errors: SyncRunError[];
+  /** What a source kept or left out and said so, such as a result row with no driver name; absent from a service older than RW.SYNC.F2-RESULT-NO-NAME. */
+  warnings?: SyncRunError[];
 }
 
 /** The sync's status as GET /services/rawe-ceek-daily/status answers it: never a key, only whether each is set. */

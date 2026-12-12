@@ -179,6 +179,28 @@ describe('F1 Academy results', () => {
     expect(await source.results(2026, vegas, sessionOf(vegas, 'r6-feature'), deps)).toBeNull();
   });
 
+  it('keeps a car with no driver name as "Unknown driver": the calendar, the other rows and one warning (RW.SYNC.F2-RESULT-NO-NAME)', async () => {
+    const BILLARD = '"DriverForename":"Lisa","DriverSurname":"Billard","TLA":"BIL","DriverDisplayName":"L. Billard"';
+    const page = fixture('results-28.html');
+    expect(page).toContain(BILLARD);
+    const nameless = page.replace(BILLARD, '"DriverForename":null,"DriverSurname":"","TLA":"BIL","DriverDisplayName":null');
+    const warnings: string[] = [];
+    const deps = { ...fake({ [`${BASE}/Racing-Series/Results?raceid=28`]: { status: 200, text: nameless } }).deps, warn: (m: string) => warnings.push(m) };
+
+    const rounds = (await source.calendar(2026, deps)) ?? [];
+    expect(rounds.length).toBeGreaterThan(2);
+    const vegas = rounds[2];
+    const fp = await source.results(2026, vegas, sessionOf(vegas, 'r6-practice'), deps);
+    expect(fp?.rows[0]).toMatchObject({ driverName: 'Alisha Palmowski' });
+    expect(fp?.rows[1]).toEqual({ position: 2, carNumber: '14', driverCode: 'BIL', driverName: 'Unknown driver', team: 'ART Grand Prix', timeOrGap: '2:25.598', laps: 9 });
+    expect(warnings).toEqual(['round 6, session r6-practice, row 2 has no driver name: kept as "Unknown driver"']);
+
+    warnings.length = 0;
+    const feature = await source.results(2026, vegas, sessionOf(vegas, 'r6-feature'), deps);
+    expect(feature?.rows[0]).toMatchObject({ position: 1, driverName: 'Alisha Palmowski' });
+    expect(warnings).toEqual([]);
+  });
+
   it('finds the race id through the calendar when the round was stored without it', async () => {
     const { deps, calls } = fake();
     const vegas = (await calendar2026())[2];
