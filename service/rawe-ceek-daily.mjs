@@ -235,7 +235,8 @@ export const localTime = (iso) => {
 export function lastFetchLine(last) {
   if (!last) return 'Last fetch: none yet';
   const outcome = last.ok ? `${last.written} written` : 'failed';
-  return `Last fetch ${localTime(last.endedAt)}: ${outcome}${last.errors.length ? `, ${last.errors.length} error(s)` : ''}`;
+  const warned = last.warnings?.length ?? 0;
+  return `Last fetch ${localTime(last.endedAt)}: ${outcome}${last.errors.length ? `, ${last.errors.length} error(s)` : ''}${warned ? `, ${warned} warning(s)` : ''}`;
 }
 
 /** The service's part of the tray menu for a status: Fetch now (greyed while a run is under way) and the last fetch. @param {SyncStatus} status @returns {TrayEntry[]} */
@@ -254,8 +255,10 @@ export function fetchNowMessage(record) {
     const why = record.errors.map((e) => e.message).join('; ');
     return `Fetch now failed: ${why.length > 180 ? `${why.slice(0, 179)}...` : why}`;
   }
-  const errors = record.errors.length ? `, ${record.errors.length} error(s): This PC lists them` : '';
-  return `Fetch now: ${record.written} document(s) written${errors}.`;
+  // the counts as This PC's "Last fetch" line gives them (errors, then REVIEW1's warnings: rows kept as "Unknown driver")
+  const warned = record.warnings?.length ?? 0;
+  const counts = [record.errors.length ? `${record.errors.length} error(s)` : '', warned ? `${warned} warning(s)` : ''].filter(Boolean).join(', ');
+  return `Fetch now: ${record.written} document(s) written${counts ? `, ${counts}: This PC lists them` : ''}.`;
 }
 
 /**

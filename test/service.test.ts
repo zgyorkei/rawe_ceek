@@ -391,13 +391,18 @@ describe("the tray's Fetch now", () => {
   });
 
   it('words the balloon and the last line as the This PC page does', () => {
-    const base = { kind: 'calendar' as const, trigger: 'fetch-now' as const, startedAt: NOW.toISOString(), endedAt: NOW.toISOString() };
+    const base = { kind: 'calendar' as const, trigger: 'fetch-now' as const, startedAt: NOW.toISOString(), endedAt: NOW.toISOString(), warnings: [] };
     const err = { series: 'f2' as const, at: NOW.toISOString(), what: 'calendar 2026', message: 'f2: a row has no driver name' };
     expect(fetchNowMessage({ ...base, ok: true, written: 12, errors: [] })).toBe('Fetch now: 12 document(s) written.');
     expect(fetchNowMessage({ ...base, ok: true, written: 9, errors: [err] })).toBe('Fetch now: 9 document(s) written, 1 error(s): This PC lists them.');
     expect(fetchNowMessage({ ...base, ok: false, written: 0, errors: [{ ...err, message: 'x'.repeat(300) }] })).toBe(`Fetch now failed: ${'x'.repeat(179)}...`);
     expect(fetchNowMessage(null)).toBe('Fetch now: nothing to fetch.');
     expect(lastFetchLine({ ...base, ok: true, written: 9, errors: [err] })).toBe(`Last fetch ${localTime(NOW.toISOString())}: 9 written, 1 error(s)`);
+    // a row kept as "Unknown driver" (RW.SYNC.F2-RESULT-NO-NAME, through REVIEW1) is counted as This PC counts it
+    const warn = { ...err, what: 'results 2026 round 3', message: 'f2: a result row has no driver name: kept as Unknown driver' };
+    expect(fetchNowMessage({ ...base, ok: true, written: 4, errors: [], warnings: [warn] })).toBe('Fetch now: 4 document(s) written, 1 warning(s): This PC lists them.');
+    expect(fetchNowMessage({ ...base, ok: true, written: 4, errors: [err], warnings: [warn, warn] })).toBe('Fetch now: 4 document(s) written, 1 error(s), 2 warning(s): This PC lists them.');
+    expect(lastFetchLine({ ...base, ok: true, written: 4, errors: [], warnings: [warn] })).toBe(`Last fetch ${localTime(NOW.toISOString())}: 4 written, 1 warning(s)`);
     expect(localTime('2026-11-27T16:30:00Z')).toMatch(/^2026-11-2[78] \d\d:\d\d$/);
   });
 
