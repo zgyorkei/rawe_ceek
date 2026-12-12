@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rawe_ceek research: each series in your own calendar</title>
+<style>
+  :root { --ink:#1d2330; --muted:#5b6475; --line:#d9dee8; --bg:#f6f7fa; --card:#ffffff; --accent:#0f7fb5; --rec:#1e7a4c; --warn:#8a5a00; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--ink); background:var(--bg); }
+  main { max-width: 980px; margin: 0 auto; padding: 32px 20px 90px; }
+  h1 { font-size: 1.8rem; margin: 0 0 6px; }
+  h2 { font-size: 1.3rem; margin: 40px 0 10px; border-bottom: 1px solid var(--line); padding-bottom: 6px; }
+  p, li { margin: 6px 0; }
+  a { color: var(--accent); }
+  .meta { color: var(--muted); font-size: 0.92rem; }
+  .tw { overflow-x: auto; margin: 10px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.86rem; background: var(--card); }
+  th, td { text-align: left; padding: 6px 8px; border: 1px solid var(--line); vertical-align: top; }
+  th { background: #e8f3f9; }
+  code { background: #eef1f6; padding: 1px 5px; border-radius: 4px; font-size: 0.88em; word-break: break-word; }
+  .tag { display:inline-block; font-size:0.75rem; font-weight:600; padding:1px 7px; border-radius:10px; }
+  .ok { background:#e3f3ea; color:var(--rec); }
+  .un { background:#fff3d9; color:var(--warn); }
+  .box { background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 6px; padding: 10px 14px; margin: 12px 0; }
+  .box.warn { border-left-color: var(--warn); }
+</style>
+</head>
+<body>
+<main>
+<h1>RW.CAL-SYNC: each series in your own calendar, in one click, kept in step</h1>
+<p class="meta">Written 11 Dec 2026; this page is the HTML copy of docs/research/RW.CAL-SYNC.md (12 Dec). The user, 2026-11-26, on RW.DESIGN (verbatim): "user should be able to sync each series to their own calendar with a single click" and "race times might change later, so a steady sync must be held".</p>
+
+<h2>1. The way chosen</h2>
+<p>A subscribed iCalendar feed (RFC 5545) per series, and one for all the series the user shows, served by <code>api/</code> on Vercel from the season documents in Firestore:</p>
+<ul>
+  <li><code>GET /api/cal/f1.ics</code> (also <code>f2</code>, <code>f3</code>, <code>f1academy</code>, <code>wec</code>, <code>fe</code>), and <code>GET /api/cal/all.ics?series=f1,wec&amp;wec=lmgt3</code> for the series shown in the rail. <code>wec=lmgt3</code> follows the rail's WEC class switch (Hypercar by default).</li>
+  <li>One click: the calendar button beside each series in the rail, and "Add my series" under the rows. The button opens the calendar app picked once per device under the rows (Google Calendar by default; Apple Calendar on an iPhone, iPad or Mac):
+    <ul>
+      <li>Google Calendar: <code>https://calendar.google.com/calendar/render?cid=&lt;webcal URL, encoded&gt;</code>, Google's add-by-URL page (the form in <a href="https://til.simonwillison.net/ics/google-calendar-ics-subscribe-link">Simon Willison's TIL</a>: "The format is <code>https://www.google.com/calendar/render?cid=webcal://</code> followed by your URL"; he notes it works only for a feed served over HTTPS, which Vercel does). Encoded here, because the all-series URL carries <code>&amp;</code>.</li>
+      <li>Apple Calendar and the Outlook app: a <code>webcal://</code> link, which the device hands to its calendar app.</li>
+      <li>Outlook.com: <code>https://outlook.live.com/calendar/0/addfromweb?url=...&amp;name=...</code>, Outlook on the web's "Subscribe from web" page. <span class="tag un">UNVERIFIED</span> this deep link is the form add-to-calendar tools use; no Microsoft page found for this item names it. The webcal choice works for Outlook.com too, through the Outlook app.</li>
+    </ul>
+  </li>
+  <li>Google's and Outlook.com's pages open in a Chrome tab (the app's ExternalLink); a webcal link stays in the window and hands over to the app.</li>
+</ul>
+<p>Nothing runs in the desktop service: the feeds are built where the data already is (Firestore, read by <code>api/</code> with the service account that RW.NOTIFY uses), so no new process and no new key.</p>
+
+<h2>2. How often the calendar apps fetch a subscribed calendar</h2>
+<div class="tw"><table>
+  <tr><th>App</th><th>What the sources say</th><th>Status</th></tr>
+  <tr><td>Google Calendar</td><td>Google does not publish it. "Google Calendar polls for updates to the feed less than once every 24 hours ... this isn't documented anywhere" (<a href="https://til.simonwillison.net/ics/google-calendar-ics-subscribe-link">Simon Willison, 2022</a>); "approximately every 8-9 hours" (<a href="https://help.addevent.com/docs/subscription-calendar-update-frequency">AddEvent help, updated 14 Apr 2026</a>); "approximately every 12 to 24 hours ... The exact timing isn't published" (<a href="https://usecarly.com/blog/google-calendar-ics-refresh-rate/">Carly blog, 9 Mar 2026</a>). No manual refresh. No source shows Google reading <code>REFRESH-INTERVAL</code> or <code>X-PUBLISHED-TTL</code>.</td><td><span class="tag ok">VERIFIED</span> quotes; the interval itself is not documented by Google</td></tr>
+  <tr><td>Outlook.com, Outlook on the web</td><td>Microsoft: "This update can take more than 24 hours, although updates should happen approximately every 3 hours" (personal account) and "approximately every 6 hours" (Outlook on the web) (<a href="https://support.microsoft.com/en-us/office/import-or-subscribe-to-a-calendar-in-outlook-com-or-outlook-on-the-web-cff1429c-5af6-41ec-a5b4-74f2c278e98c">Microsoft support</a>); AddEvent: "Outlook.com: Syncs every 3 hours".</td><td><span class="tag ok">VERIFIED</span></td></tr>
+  <tr><td>Outlook desktop app</td><td>AddEvent: "Syncs when the app opens and then every 1-3 hours". Classic Outlook's Internet Calendar subscription has an "Update limit" that follows the publisher's recommendation (<code>X-PUBLISHED-TTL</code>).</td><td>first <span class="tag ok">VERIFIED</span>; the update limit <span class="tag un">UNVERIFIED</span> (from memory, not re-read)</td></tr>
+  <tr><td>Apple Calendar (Mac)</td><td>A per-calendar choice: "Control-click the calendar's name, then choose Get Info. Click the Auto-refresh pop-up menu, then choose an option" (<a href="https://help.apple.com/calendar/mac/10.11/en.lproj/icl1024.html">Apple help, OS X 10.11</a>); the page does not list the options (every 5 minutes to every week, from memory). AddEvent: "Syncs when the app/program opens and then every 1-3 hours".</td><td><span class="tag ok">VERIFIED</span> quote; the option list <span class="tag un">UNVERIFIED</span></td></tr>
+  <tr><td>Apple Calendar (iPhone, iPad)</td><td>A calendar subscribed on the device follows Settings, Calendar, Accounts, Fetch New Data (community answers, such as <a href="https://discussions.apple.com/thread/252298000">Apple Community, iOS 14.3</a>); users report changes arriving only with the app open.</td><td>community reports, <span class="tag un">UNVERIFIED</span> by Apple</td></tr>
+</table></div>
+<p>The feed asks for hourly (<code>REFRESH-INTERVAL;VALUE=DURATION:PT1H</code> and <code>X-PUBLISHED-TTL:PT1H</code>): Apple and the Outlook app can follow it; Google keeps its own pace.</p>
+<div class="box warn"><b>Is it fast enough for a late time change?</b> For a change days ahead, yes, in every app. For a change on the day, no for Google Calendar (8 to 24 hours) and not reliably for Outlook.com (3 to 6 hours, sometimes more than 24); Apple Calendar on a Mac set to a short auto-refresh is fine. The app says so under the buttons, per app, and adds that the calendar in the app and its notifications (RW.NOTIFY: the hour-before reminder is planned from the time as it is then) always have the latest time.</div>
+
+<h2>3. A faster route, proposed (not made)</h2>
+<ol>
+  <li><b>Write the events into the user's Google Calendar</b> through the Google Calendar API: the PC's sync (or the 15-minute schedule of RW.NOTIFY) patches the same event when a time moves, and Google shows it within a minute on every device. Cost: an OAuth client and a one-time consent for the <code>calendar.events</code> scope; the refresh token is a secret the user keeps in an environment variable. A consent screen left in "Testing" gives refresh tokens that expire after 7 days (Google's OAuth documentation, from memory), so the app would need to be published or re-consented weekly. Microsoft Graph does the same for Outlook.</li>
+  <li><b>A copy in the user's own Google account</b>: an Apps Script project such as GAS-ICS-Sync (named by <a href="https://simonwillison.net/2022/Jul/30/gas-ics-sync/">Simon Willison</a>) fetches the feed every few minutes and writes it into a normal calendar. No key in this app; the script runs under his own account.</li>
+</ol>
+<p>Both need a decision from the user (a sign-in he makes himself); neither is built.</p>
+
+<h2>4. The feed</h2>
+<ul>
+  <li>One event per session, <code>UID:&lt;series&gt;-&lt;season&gt;-&lt;session id&gt;@rawe-ceek</code>. The UID never holds the time, so a moved session is the same event at a new time, never a second one.</li>
+  <li><code>SEQUENCE</code> and <code>LAST-MODIFIED</code> come from the season's last write by the PC's sync (<code>round.source.fetchedAt</code>; the sync writes a season only when its content changes). They only ever rise. <code>DTSTAMP</code> is the moment the feed was made (RFC 5545 3.8.7.2, for a calendar with a METHOD).</li>
+  <li>Times in UTC (<code>DTSTART:20261206T130000Z</code>), so every calendar shows its owner's zone; the track's own time and zone are in the description ("Track time: Sun 6 Dec, 17:00 (Asia/Dubai)"). The end is the source's end, or a length by kind (a WEC race from its name: "8 Hours of Bahrain").</li>
+  <li>A time "to be confirmed" is <code>STATUS:TENTATIVE</code>; a day with no time yet is a whole-day event, tentative; a cancelled session stays in the feed as <code>STATUS:CANCELLED</code>, so the apps mark or drop it.</li>
+  <li><b>No result, ever</b>: the builder is never handed a result document, and the specs check every feed against every driver name and summary in the demo data (winners are hidden by default, the user's answer to RW.DESIGN Q2).</li>
+  <li>The CDN keeps each answer 15 minutes (<code>s-maxage=900</code>), so many apps polling cost few Firestore reads. If a season cannot be read the answer is 503 with <code>Retry-After</code>, never a shorter feed: an app would delete what a short feed leaves out, and on an error it keeps its copy.</li>
+  <li>No sign-in: a calendar app cannot sign in. The feeds hold only what the public race calendars hold.</li>
+</ul>
+
+<h2>5. Settings</h2>
+<ul>
+  <li><code>FIREBASE_SERVICE_ACCOUNT</code> (and the optional <code>FIREBASE_PROJECT_ID</code>, <code>FIREBASE_DATABASE_ID</code>): already set for RW.NOTIFY; the feeds read with it. Without it a feed answers 503 naming it.</li>
+  <li><code>PUBLIC_ORIGIN</code>, optional, server: the site's address for each event's link back to its day.</li>
+  <li><code>VITE_PUBLIC_ORIGIN</code>, optional, page: only for the page run from this PC (127.0.0.1, the dev server the desktop app opens by default), since Google cannot fetch a feed from this PC. The deployed site needs nothing.</li>
+</ul>
+
+<h2>6. Desktop app, Chrome app and phone</h2>
+<p>The same rail in every one: the PC-sized window shows the buttons at the right of each series and the panel under the rows; the phone has them in the drawer. On the folded rail the buttons hide with the names. The desktop app opened on the deployed site (APP_URL) works as the Chrome app does; opened on 127.0.0.1 it needs <code>VITE_PUBLIC_ORIGIN</code>, and says so on the buttons until it is set.</p>
+
+<h2>7. Open</h2>
+<ul>
+  <li>The Outlook.com deep link (UNVERIFIED above) and the Google link were checked by their form only: no sign-in was made for this item. A click by the user settles both.</li>
+  <li>Google's interval is not documented; the figures above are observations.</li>
+</ul>
+</main>
+</body>
+</html>
