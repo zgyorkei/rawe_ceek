@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rawe Ceek: four light options</title>
+<style>
+:root{color-scheme:light;--ink:#1b2026;--mut:#5d6670;--rule:#d5dbe1;--acc:#0a7fc2}
+*{box-sizing:border-box}body{margin:0;background:#f3f5f7;color:var(--ink);font:15px/1.55 "Segoe UI",system-ui,sans-serif}
+main{max-width:1060px;margin:0 auto;padding:28px 22px 60px}h1{margin:0 0 6px;font-size:26px}p.lead{color:var(--mut);margin:0 0 18px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-bottom:26px}
+.card{display:flex;flex-direction:column;gap:6px;padding:14px;background:#fff;border:1px solid var(--rule);border-radius:8px;color:inherit;text-decoration:none}.card:hover{border-color:var(--acc)}.card span{font-size:13.5px;color:var(--mut)}.card em{margin-top:auto;font-style:normal;font-weight:600;color:var(--acc)}
+fieldset{margin:0 0 16px;padding:12px 16px 14px;background:#fff;border:1px solid var(--rule);border-radius:8px}legend{padding:0 6px;font-weight:700}
+.opt{display:block;padding:4px 0}.cm{display:flex;flex-direction:column;gap:4px;margin-top:8px;font-size:13px;color:var(--mut)}textarea{width:100%;font:inherit;padding:8px;border:1px solid var(--rule);border-radius:6px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}button{padding:9px 16px;font:inherit;font-weight:600;background:var(--acc);color:#fff;border:0;border-radius:6px;cursor:pointer}button.alt{background:#fff;color:var(--acc);border:1px solid var(--acc)}
+#out{white-space:pre-wrap;margin-top:12px;padding:12px;background:#fff;border:1px dashed var(--rule);border-radius:6px;font:13px ui-monospace,Consolas,monospace;display:none}
+</style>
+</head>
+<body>
+<main>
+<h1>Rawe Ceek: four light options</h1>
+<p class="lead">Your answer on RW.DESIGN Q12 was "Dark first, a light option later". Here are four genuinely different light looks for the made app: the month with the day sheet, the list with the champion window, and the phone, each with the same cars, flags and track outlines. Open each, then answer below. Nothing in the app changes until you pick.</p>
+<div class="cards"><a class="card" href="a.html"><b>A. Timing sheet</b><span>Paper and ink: an off-white page like a printed timing sheet, black type, hairline rules, every number in monospace, the series colours only as thin bars. No glass, no shadows: the dark look turned into print.</span><em>Open a.html</em></a><a class="card" href="b.html"><b>B. Daylight glass</b><span>Night glass in daylight: frosted white panels over soft glows of the series colours, blurred through, rounded corners, a cool blue accent. The closest relative of the dark look, only brighter.</span><em>Open b.html</em></a><a class="card" href="c.html"><b>C. Pit lane white</b><span>Bright white with bold blocks: the top bar stays a black pit-wall strip, each day and weekend gets a header in its series colour, heavy type and big numbers, square corners and 2 px rules. Loud and sporty, readable at a glance.</span><em>Open c.html</em></a><a class="card" href="d.html"><b>D. Overcast</b><span>Soft grey, low glare: a mid-light grey page with slightly lighter cards, muted series colours, teal and amber accents and gentle shadows. Light without the white: easy on the eyes beside the dark look, and calm for a long read.</span><em>Open d.html</em></a></div>
+<form id="f">
+<fieldset data-q="q1"><legend>Q1. Which light option do you want?</legend>
+<label class="opt"><input type="radio" name="q1" value="A. Timing sheet"> A. Timing sheet</label>
+<label class="opt"><input type="radio" name="q1" value="B. Daylight glass"> B. Daylight glass</label>
+<label class="opt"><input type="radio" name="q1" value="C. Pit lane white"> C. Pit lane white</label>
+<label class="opt"><input type="radio" name="q1" value="D. Overcast"> D. Overcast</label>
+<label class="opt"><input type="radio" name="q1" value="None of these: say what in the comment"> None of these: say what in the comment</label>
+<label class="cm">Comment (optional)<textarea name="q1-comment" rows="3"></textarea></label>
+</fieldset>
+<fieldset data-q="q2"><legend>Q2. How does the app pick light or dark?</legend>
+<label class="opt"><input type="radio" name="q2" value="A switch in the app (dark by default)"> A switch in the app (dark by default)</label>
+<label class="opt"><input type="radio" name="q2" value="Follow the system setting of the device"> Follow the system setting of the device</label>
+<label class="opt"><input type="radio" name="q2" value="Follow the system, with a switch to override it"> Follow the system, with a switch to override it</label>
+<label class="cm">Comment (optional)<textarea name="q2-comment" rows="3"></textarea></label>
+</fieldset>
+<fieldset data-q="q3"><legend>Q3. What should change in the option you picked?</legend>
+
+<label class="cm">Your answer<textarea name="q3-comment" rows="3"></textarea></label>
+</fieldset>
+<fieldset><legend>Additional comments</legend><label class="cm">Anything else (optional)<textarea name="additional" rows="4"></textarea></label></fieldset>
+<div class="actions"><button type="button" id="copy">Copy my answers</button><button type="button" class="alt" id="save">Save my answers</button></div>
+<div id="out"></div>
+</form>
+</main>
+<script>
+const QS = [{"id":"q1","n":1,"text":"Which light option do you want?"},{"id":"q2","n":2,"text":"How does the app pick light or dark?"},{"id":"q3","n":3,"text":"What should change in the option you picked?"}];
+function answers() {
+  const f = document.getElementById('f');
+  const lines = ['Rawe Ceek light options (RW.THEME.LIGHT.DESIGN), answers of ' + new Date().toISOString().slice(0, 10), ''];
+  for (const q of QS) {
+    const picked = f.querySelector('input[name="' + q.id + '"]:checked');
+    const comment = f.querySelector('textarea[name="' + q.id + '-comment"]').value.trim();
+    lines.push('Q' + q.n + '. ' + q.text);
+    if (f.querySelector('input[name="' + q.id + '"]')) lines.push('Answer: ' + (picked ? picked.value : '(none picked)'));
+    lines.push('Comment on Q' + q.n + ': ' + (comment || '(none)'), '');
+  }
+  lines.push('Additional comments', 'Text: ' + (f.querySelector('textarea[name="additional"]').value.trim() || '(none)'));
+  return lines.join('\n');
+}
+function show(t) { const o = document.getElementById('out'); o.style.display = 'block'; o.textContent = t; }
+document.getElementById('copy').addEventListener('click', async () => {
+  const t = answers();
+  try { await navigator.clipboard.writeText(t); show('Copied:\n\n' + t); } catch { show('Copy this:\n\n' + t); }
+});
+document.getElementById('save').addEventListener('click', () => {
+  const t = answers();
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([t], { type: 'text/plain' }));
+  a.download = 'rawe-ceek-light-answers.txt';
+  a.click();
+  show('Saved:\n\n' + t);
+});
+</script>
+</body>
+</html>
