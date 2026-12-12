@@ -37,7 +37,11 @@ import { resultSummary } from './texts.mjs';
  */
 
 /** @typedef {{ series: SeriesId, at: string, what: string, message: string }} SyncError */
-/** @typedef {{ kind: 'calendar' | 'results', at: string, written: string[], errors: SyncError[] }} SyncReport */
+/**
+ * A run's report: what it wrote, its errors (a series or a step that failed) and its warnings (what a source kept or
+ * left out and said so, such as a result row with no driver name: the rest was written; RW.SYNC.F2-RESULT-NO-NAME).
+ * @typedef {{ kind: 'calendar' | 'results', at: string, written: string[], errors: SyncError[], warnings: SyncError[] }} SyncReport
+ */
 
 /** The series' names as the app shows them (the same as raceData.ts SERIES_NAMES). */
 export const SERIES_NAMES = /** @type {const} */ ({ f1: 'Formula 1', f2: 'Formula 2', f3: 'Formula 3', f1academy: 'F1 Academy', wec: 'FIA WEC', fe: 'Formula E' });
@@ -83,8 +87,21 @@ export function seasonsAround(now) {
   return now.getUTCMonth() === 0 ? [y - 1, y, y + 1] : [y, y + 1];
 }
 
-/** What a source's call gets: the WEC alone gets the AI repair (decision D3). @param {Source} source @param {SyncDeps} deps @returns {SourceDeps} */
-const sourceDeps = (source, deps) => ({ get: deps.get, now: deps.now, ...(source.series === 'wec' && deps.repair ? { repair: deps.repair } : {}) });
+/**
+ * What a source's call gets: the WEC alone gets the AI repair (decision D3); what the source warns of goes into the report
+ * as a warning of that call (`what`), and into the log.
+ * @param {Source} source @param {SyncDeps} deps @param {SyncReport} report @param {string} what
+ * @returns {SourceDeps}
+ */
+const sourceDeps = (source, deps, report, what) => ({
+  get: deps.get,
+  now: deps.now,
+  ...(source.series === 'wec' && deps.repair ? { repair: deps.repair } : {}),
+  warn: (message) => {
+    report.warnings.push({ series: source.series, at: report.at, what, message });
+    deps.log?.warn(`${source.series} ${what}: ${message}`);
+  },
+});
 
 /** @param {unknown} e */
 const messageOf = (e) => (e instanceof Error ? e.message : String(e));
@@ -142,7 +159,7 @@ export function currentSeason(bySeason, now) {
 export async function syncCalendar(deps, seasons = seasonsAround(deps.now())) {
   const at = deps.now().toISOString();
   /** @type {SyncReport} */
-  const report = { kind: 'calendar', at, written: [], errors: [] };
+  const report = { kind: 'calendar', at, written: [], errors: [], warnings: [] };
   /** @type {Map<string, SeasonDoc>} */
   const stored = new Map();
   /** @type {Map<string, Round[]>} */
@@ -154,7 +171,7 @@ export async function syncCalendar(deps, seasons = seasonsAround(deps.now())) {
       const old = /** @type {SeasonDoc | null} */ (await deps.store.get(paths.season(source.series, season)));
       if (old) stored.set(key(source.series, season), old);
       try {
-        const rounds = await source.calendar(season, sourceDeps(source, deps));
+        const rounds = await source.calendar(season, sourceDeps(source, deps, report, `calendar ${season}`));
         if (rounds) fresh.set(key(source.series, season), carryOver(rounds, old));
       } catch (e) {
         deps.signal?.throwIfAborted();
@@ -231,7 +248,7 @@ export async function syncResults(deps, o = {}) {
   const at = now.toISOString();
   const lastTry = o.lastTry ?? new Map();
   /** @type {SyncReport} */
-  const report = { kind: 'results', at, written: [], errors: [] };
+  const report = { kind: 'results', at, written: [], errors: [], warnings: [] };
   for (const source of deps.sources) {
     for (const season of o.seasons ?? seasonsAround(now)) {
       deps.signal?.throwIfAborted();
@@ -245,7 +262,7 @@ export async function syncResults(deps, o = {}) {
           if (!resultsDue(session, source.resultsWindowMinutes(session), now, lastTry.get(tryKey), o.backfill === true)) continue;
           lastTry.set(tryKey, now.getTime());
           try {
-            const result = await source.results(season, round, session, sourceDeps(source, deps));
+            const result = await source.results(season, round, session, sourceDeps(source, deps, report, `results ${season} ${session.id}`));
             if (!result) {
               if (session.resultsState === 'none') {
                 session.resultsState = 'pending';
@@ -318,7 +335,7 @@ export function refreshStatus(rounds, now) {
  */
 export async function syncStandings(deps, source, season, report) {
   try {
-    const tables = await source.standings(season, sourceDeps(source, deps));
+    const tables = await source.standings(season, sourceDeps(source, deps, report, `standings ${season}`));
     for (const kind of /** @type {const} */ (['drivers', 'teams'])) {
       const table = tables[kind];
       if (!table) continue;
@@ -345,7 +362,7 @@ export async function dailySync(deps, o = {}) {
   const calendar = await syncCalendar(deps);
   const results = await syncResults(deps, { backfill: true, lastTry: o.lastTry });
   /** @type {SyncReport} */
-  const standings = { kind: 'results', at: deps.now().toISOString(), written: [], errors: [] };
+  const standings = { kind: 'results', at: deps.now().toISOString(), written: [], errors: [], warnings: [] };
   for (const source of deps.sources) {
     const doc = /** @type {Partial<SeriesDoc> | null} */ (await deps.store.get(paths.seriesDoc(source.series)));
     await syncStandings(deps, source, doc?.currentSeason ?? deps.now().getUTCFullYear(), standings);

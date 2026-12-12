@@ -41,7 +41,7 @@ export const RESULTS_EVERY_MS = 5 * 60_000;
 
 /**
  * How one run ended, as the page shows it: when, which run, how many documents it wrote, what failed.
- * @typedef {{ kind: 'calendar' | 'results', trigger: 'schedule' | 'fetch-now', startedAt: string, endedAt: string, ok: boolean, written: number, errors: RunError[] }} RunRecord
+ * @typedef {{ kind: 'calendar' | 'results', trigger: 'schedule' | 'fetch-now', startedAt: string, endedAt: string, ok: boolean, written: number, errors: RunError[], warnings: RunError[] }} RunRecord
  */
 
 /**
@@ -110,13 +110,15 @@ export function syncRunner(o) {
         running = null;
       }
       const errors = [...reports.flatMap((r) => r.errors), ...failures].map((e) => ({ ...e, message: publicMessage(e.message) }));
+      // What a source kept or left out and said so (a result row with no driver name): listed, not counted as errors
+      const warnings = reports.flatMap((r) => r.warnings ?? []).map((e) => ({ ...e, message: publicMessage(e.message) }));
       const written = reports.reduce((n, r) => n + r.written.length, 0);
-      if (kind === 'results' && written === 0 && errors.length === 0) return null;
+      if (kind === 'results' && written === 0 && errors.length === 0 && warnings.length === 0) return null;
       /** @type {RunRecord} */
-      const record = { kind, trigger, startedAt, endedAt: now().toISOString(), ok: failures.length === 0, written, errors };
+      const record = { kind, trigger, startedAt, endedAt: now().toISOString(), ok: failures.length === 0, written, errors, warnings };
       last = record;
       if (kind === 'calendar') lastCalendar = record;
-      o.log?.info(`the ${kind} run wrote ${written} document(s)${errors.length ? `, ${errors.length} error(s)` : ''}`);
+      o.log?.info(`the ${kind} run wrote ${written} document(s)${errors.length ? `, ${errors.length} error(s)` : ''}${warnings.length ? `, ${warnings.length} warning(s)` : ''}`);
       return record;
     };
     const p = chain.then(job, job);
