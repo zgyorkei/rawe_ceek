@@ -31,6 +31,12 @@ export interface NotificationSettings {
   leadShortMinutes: number;
   /** The kinds of session the reminders and results are for (an F1 weekend's three practices would be noise). */
   sessionTypes: SessionKind[];
+  /**
+   * Whether a result notification names the winners. Off by default, as the user picked for the calendar ("A switch,
+   * winners hidden by default": no winner name anywhere before a result is opened); off, the text says only that the
+   * results are in. One switch for every device, as the sender cannot see a device's own Hide winners.
+   */
+  resultNames: boolean;
   series: Partial<Record<SeriesId, SeriesSwitches>>;
 }
 
@@ -49,6 +55,7 @@ export function defaultNotificationSettings(timeZone: string = DEFAULT_TIME_ZONE
     leadLongMinutes: 24 * 60,
     leadShortMinutes: 60,
     sessionTypes: [...DEFAULT_SESSION_TYPES],
+    resultNames: false,
     series: Object.fromEntries(SERIES_IDS.map((id) => [id, allOn()])),
   };
 }
@@ -95,6 +102,7 @@ export function normaliseSettings(raw: unknown, fallbackZone: string = DEFAULT_T
     leadLongMinutes: minutesIn(o.leadLongMinutes, 60, 7 * 24 * 60, d.leadLongMinutes),
     leadShortMinutes: minutesIn(o.leadShortMinutes, 5, 6 * 60, d.leadShortMinutes),
     sessionTypes: types ?? d.sessionTypes,
+    resultNames: typeof o.resultNames === 'boolean' ? o.resultNames : d.resultNames,
     series,
   };
 }

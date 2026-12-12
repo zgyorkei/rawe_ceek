@@ -7,7 +7,7 @@
 
 import { findCircuit } from '../circuits.mjs';
 import { ShapeError } from '../http.mjs';
-import { num, roundSpan, sessionId, statusAt } from '../source.mjs';
+import { namelessRow, num, roundSpan, sessionId, statusAt } from '../source.mjs';
 import { localToUtc } from '../time.mjs';
 
 /** @typedef {import('../source.mjs').Round} Round */
@@ -280,21 +280,21 @@ export function parseCalendar(html, now) {
 
 /**
  * A classified car. Races give the leader's time and the others' gap ("+0.316", "DNF"); practice and qualifying the
- * best lap.
- * @param {unknown} v @param {string} at @param {boolean} race
- * @returns {ResultRow}
+ * best lap. A car with no driver name is kept or left out by namelessRow.
+ * @param {unknown} v @param {string} at @param {boolean} race @param {string} where @param {((message: string) => void) | undefined} warn
+ * @returns {ResultRow | null}
  */
-function resultRow(v, at, race) {
+function resultRow(v, at, race, where, warn) {
   const e = rec(v, at);
-  const driverName = [optText(e.DriverForename), optText(e.DriverSurname)].filter(Boolean).join(' ') || optText(e.DriverDisplayName);
-  if (!driverName) throw new ShapeError(SRC, `${at} has no driver name`);
+  const driverName = [optText(e.DriverForename), optText(e.DriverSurname)].filter(Boolean).join(' ') || optText(e.DriverDisplayName) || '';
   const time = optText(e.TimeOrFinishReason);
   const gap = optText(e.Gap);
   const timeOrGap = !race || gap === null ? time : num(gap) !== null ? `+${gap}` : gap;
   const carNumber = optText(e.CarNumber);
   const driverCode = optText(e.TLA);
   const laps = num(e.LapsCompleted);
-  return {
+  /** @type {ResultRow} */
+  const row = {
     position: num(e.FinishPosition),
     ...(carNumber ? { carNumber } : {}),
     ...(driverCode ? { driverCode } : {}),
@@ -303,15 +303,17 @@ function resultRow(v, at, race) {
     timeOrGap: timeOrGap ?? optText(e.ResultStatus) ?? optText(e.DisplayFinishPosition) ?? '',
     ...(laps !== null ? { laps } : {}),
   };
+  return driverName ? row : namelessRow(row, where, warn);
 }
 
 /**
  * A results page's classification of one session (found by the slug of its name, as the calendar made it; else by its
  * start), or null while the site has none: no rows, results hidden, not classified, not available yet.
  * @param {string} html @param {Session} session @param {number} round @param {string} timeZone
+ * @param {(message: string) => void} [warn] where a row kept or left out for want of a driver name is said
  * @returns {ResultRow[] | null}
  */
-export function parseResults(html, session, round, timeZone) {
+export function parseResults(html, session, round, timeZone, warn) {
   const pageData = pageDataOf(parseNextData(html));
   const all = list(pageData.SessionResults, 'pageData.SessionResults').map((s, i) => rec(s, `SessionResults[${i}]`));
   const names = all.map((s, i) => text(s.SessionName, `SessionResults[${i}].SessionName`));
@@ -327,7 +329,10 @@ export function parseResults(html, session, round, timeZone) {
   const s = all[i];
   if (s.HideSessionResult === true || s.NoClassification === true || s.SessionResultsAvailable === false) return null;
   const race = (optText(s.SessionType) ?? optText(s.SessionCode)) === 'RESULT';
-  const rows = (Array.isArray(s.Results) ? s.Results : []).map((r, j) => resultRow(r, `SessionResults[${i}].Results[${j}]`, race));
+  const rows = (Array.isArray(s.Results) ? s.Results : []).flatMap((r, j) => {
+    const at = `SessionResults[${i}].Results[${j}]`;
+    return resultRow(r, at, race, `round ${round}, session ${session.id}, row ${j + 1}`, warn) ?? [];
+  });
   return rows.length > 0 ? rows : null;
 }
 
@@ -402,7 +407,7 @@ export const source = {
     const url = resultsUrl(raceId);
     const html = await readPage(url, deps);
     if (html === null) return null;
-    const rows = parseResults(html, session, round.round, round.timeZone);
+    const rows = parseResults(html, session, round.round, round.timeZone, deps.warn);
     if (!rows) return null;
     return { state: 'provisional', fetchedAt: deps.now().toISOString(), rows, source: { name: NAME, url } };
   },

@@ -137,6 +137,13 @@ export default function NotificationsPanel({ db, owner }: { db: Db; owner: strin
             ))}
           </fieldset>
           <p>
+            <label>
+              <input type="checkbox" checked={settings.resultNames} onChange={(e) => save({ ...settings, resultNames: e.target.checked })} />{' '}
+              Name the winners in result notifications
+            </label>{' '}
+            (off: the notification says only that the results are in, as the calendar hides winners by default)
+          </p>
+          <p>
             Times and the Monday schedule in <strong>{settings.timeZone}</strong>
             {settings.timeZone !== zone && (
               <>

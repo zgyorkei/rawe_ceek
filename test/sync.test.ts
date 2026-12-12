@@ -375,6 +375,31 @@ describe('syncResults', () => {
     expect(standings.kind).toBe('results');
   });
 
+  it("lists a source's warning beside the series and the session, not as an error, and writes the result (RW.SYNC.F2-RESULT-NO-NAME)", async () => {
+    const f1 = fakeSource('f1', { rounds: { 2026: season2026() } });
+    const calendar = f1.source.calendar;
+    f1.source.calendar = async (season, deps) => {
+      deps.warn?.('round 22, session r22-race, row 3 has no driver name: kept as "Unknown driver"');
+      return calendar(season, deps);
+    };
+    f1.source.results = async (_season, _round, session, deps) => {
+      if (session.id !== 'r22-fp1') return null;
+      deps.warn?.('round 22, session r22-fp1, row 2 has no driver name: kept as "Unknown driver"');
+      return { state: 'provisional', fetchedAt: NOW.toISOString(), rows: rows('Unknown driver'), source: { name: 'fake', url: 'https://example.test/' } };
+    };
+    const { store, deps } = setup([f1.source]);
+    const cal = await syncCalendar(deps, [2026]);
+    expect(cal.errors).toEqual([]);
+    expect(cal.warnings.map((w) => [w.series, w.what, w.message])).toEqual([
+      ['f1', 'calendar 2026', 'round 22, session r22-race, row 3 has no driver name: kept as "Unknown driver"'],
+    ]);
+    expect(store.docs.has(paths.season('f1', 2026))).toBe(true);
+    const report = await syncResults(deps);
+    expect(report.errors).toEqual([]);
+    expect(report.warnings.map((w) => [w.series, w.what])).toEqual([['f1', 'results 2026 r22-fp1']]);
+    expect(report.written).toContain(paths.result('f1', 2026, 'r22-fp1'));
+  });
+
   it('names the series and the session of a failed result, and goes on', async () => {
     const f1 = fakeSource('f1', { rounds: { 2026: season2026() } });
     f1.source.results = async () => {
@@ -422,7 +447,7 @@ describe('writeMeta', () => {
     const { store, deps, setNow } = setup([f1.source]);
     await writeMeta(deps, await dailySync(deps));
     setNow(new Date('2026-11-27T20:00:00Z'));
-    const quiet = { kind: 'results' as const, at: '2026-11-27T20:00:00.000Z', written: [], errors: [] };
+    const quiet = { kind: 'results' as const, at: '2026-11-27T20:00:00.000Z', written: [], errors: [], warnings: [] };
     expect(await writeMeta(deps, [quiet])).toBe(false);
     const wrote = { ...quiet, written: [paths.result('f1', 2026, 'r22-fp1')] };
     expect(await writeMeta(deps, [wrote])).toBe(true);

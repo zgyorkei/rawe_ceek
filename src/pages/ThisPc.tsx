@@ -64,7 +64,8 @@ function RunLine({ label, run }: { label: string; run: SyncRun | null }) {
   if (!run) return <li>{label}: none yet.</li>;
   const outcome = run.ok ? `${run.written} document(s) written` : 'failed';
   const by = run.trigger === 'fetch-now' ? ', by Fetch now' : '';
-  return <li>{label}: {when(run.endedAt)}, {outcome}{run.errors.length ? `, ${run.errors.length} error(s)` : ''}{by}.</li>;
+  const warned = run.warnings?.length ?? 0;
+  return <li>{label}: {when(run.endedAt)}, {outcome}{run.errors.length ? `, ${run.errors.length} error(s)` : ''}{warned ? `, ${warned} warning(s)` : ''}{by}.</li>;
 }
 
 /**
@@ -108,6 +109,7 @@ function SyncPanel({ health }: { health: ServiceHealth }) {
   if (status === null) return <><h2>The data sync</h2><p>The sync does not answer on this PC yet (it may be starting, or switched off).</p></>;
 
   const errors = status.last?.errors ?? [];
+  const warnings = status.last?.warnings ?? [];
   return (
     <>
       <h2>The data sync</h2>
@@ -127,6 +129,15 @@ function SyncPanel({ health }: { health: ServiceHealth }) {
           <h3>Errors of the last fetch</h3>
           <ul>
             {errors.map((e, i) => <li key={i}>{seriesName(e.series)}, {e.what}: {e.message}</li>)}
+          </ul>
+        </>
+      )}
+      {warnings.length > 0 && (
+        <>
+          <h3>Warnings of the last fetch</h3>
+          <p>The rest was written; these rows were kept as &quot;Unknown driver&quot; or left out.</p>
+          <ul>
+            {warnings.map((e, i) => <li key={i}>{seriesName(e.series)}, {e.what}: {e.message}</li>)}
           </ul>
         </>
       )}

@@ -135,6 +135,22 @@ describe('syncRunner', () => {
     expect(status.lastCalendar).toEqual(record);
   });
 
+  it("records a source's warnings apart from its errors, and still writes (RW.SYNC.F2-RESULT-NO-NAME)", async () => {
+    const src = heldSource();
+    const calendar = src.source.calendar;
+    src.source.calendar = async (season, deps) => {
+      if (season === 2026) deps.warn?.('round 22, session r22-race, row 4 has no driver name, position or car number: left out');
+      return calendar(season, deps);
+    };
+    const { r, store } = runner({ source: src.source });
+    const record = await r.daily(signal());
+    expect(record).toMatchObject({ ok: true, errors: [] });
+    expect(record!.warnings).toEqual([
+      { series: 'f1', at: NOW.toISOString(), what: 'calendar 2026', message: 'round 22, session r22-race, row 4 has no driver name, position or car number: left out' },
+    ]);
+    expect(store.docs.has(paths.season('f1', 2026))).toBe(true);
+  });
+
   it('says what to set when no key file is set, and writes nothing', async () => {
     const { r, store } = runner({ store: () => null });
     const record = await r.daily(signal());

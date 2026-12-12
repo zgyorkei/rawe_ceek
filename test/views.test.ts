@@ -223,6 +223,9 @@ describe('weather', () => {
     expect(url.searchParams.get('start_date')).toBe('2026-11-29');
     // the next day too: a night session past the circuit's midnight keeps its hours
     expect(url.searchParams.get('end_date')).toBe('2026-11-30');
+    // but not past the forecast's last day, which Open-Meteo refuses with a 400
+    expect(new URL(weatherUrl(25.49, 51.4542, '2026-12-12', 'forecast', '2026-12-12')).searchParams.get('end_date')).toBe('2026-12-12');
+    expect(new URL(weatherUrl(25.49, 51.4542, '2026-12-11', 'forecast', '2026-12-12')).searchParams.get('end_date')).toBe('2026-12-12');
     expect(url.searchParams.get('timezone')).toBe('auto');
     expect(url.searchParams.get('timeformat')).toBe('unixtime');
     expect(url.searchParams.get('hourly')).toContain('wind_gusts_10m');

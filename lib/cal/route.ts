@@ -52,6 +52,9 @@ export function registerCalendarRoute(
     const at = now();
     try {
       const seasons = await Promise.all(feed.series.flatMap((s) => feedYears(at).map((y) => read(s, y))));
+      // No season at all (a wrong or empty database answers every read with nothing) would be an empty feed, and the
+      // calendar app would delete every event; a missing next season alone is normal, so only all-missing is an error.
+      if (seasons.every((s) => s === null)) throw new Error(`No season found for ${feed.name}`);
       res.setHeader('Content-Type', 'text/calendar; charset=utf-8');
       res.setHeader('Content-Disposition', `inline; filename="rawe-ceek-${feed.name}.ics"`);
       res.setHeader('Cache-Control', FEED_CACHE);
