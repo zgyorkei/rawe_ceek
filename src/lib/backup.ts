@@ -52,6 +52,9 @@ const PREF_KEYS = ['shown', 'wecClass', 'hideWinners', 'view', 'menuOpen', 'them
 const VIEWS: readonly Prefs['view'][] = ['auto', 'month', 'weekend', 'list'];
 const WEC_CLASSES: readonly Prefs['wecClass'][] = ['hypercar', 'lmgt3'];
 const NOTIFY_KEYS = ['timeZone', 'quietHours', 'week', 'leadLongMinutes', 'leadShortMinutes', 'sessionTypes', 'series'] as const;
+// Keys a version 1 file may leave out: resultNames came with RW.SYNC.F2-RESULT-NO-NAME (through RW.PRO-NIGHT.REVIEW1)
+// after the format was set; a file without it is read with the default (off), which the confirm list shows.
+const NOTIFY_OPTIONAL = ['resultNames'] as const;
 
 /** Keys a record has beyond the known ones. */
 const unknownKeys = (o: Record<string, unknown>, known: readonly string[]) => Object.keys(o).filter((k) => !known.includes(k));
@@ -95,13 +98,14 @@ function readPrefs(raw: unknown): Prefs | string {
 
 function readNotifications(raw: unknown): NotificationSettings | string {
   if (!isRecord(raw)) return 'notifications is not a record';
-  const extra = unknownKeys(raw, NOTIFY_KEYS);
+  const extra = unknownKeys(raw, [...NOTIFY_KEYS, ...NOTIFY_OPTIONAL]);
   if (extra.length) return `notifications has unknown keys: ${extra.join(', ')}`;
   const missing = NOTIFY_KEYS.filter((k) => !(k in raw));
   if (missing.length) return `notifications lacks ${missing.join(', ')}`;
   // Read as the sender reads it; anything it would replace with a default is a value it cannot use
   const read = normaliseSettings(raw);
-  for (const key of NOTIFY_KEYS) if (!same(read[key], raw[key])) return `notifications.${key} holds a value the app cannot use`;
+  const given = [...NOTIFY_KEYS, ...NOTIFY_OPTIONAL.filter((k) => k in raw)];
+  for (const key of given) if (!same(read[key], raw[key])) return `notifications.${key} holds a value the app cannot use`;
   return read;
 }
 
@@ -176,6 +180,7 @@ export function changesOf(current: { prefs: Prefs; calApp: CalApp; notifications
   if (n && m) {
     for (const id of SERIES_IDS) for (const k of NOTIFY_KINDS) add(`Notify ${SERIES_NAMES[id]}: ${NOTIFY_KIND_LABELS[k]}`, onOff(n.series[id]?.[k]), onOff(m.series[id]?.[k]));
     add('Reminders and results for', sessionList(n.sessionTypes), sessionList(m.sessionTypes));
+    add('Name the winners in result notifications', onOff(n.resultNames), onOff(m.resultNames));
     add('Notification time zone', n.timeZone, m.timeZone);
     add('Weekly schedule', `day ${n.week.weekday} at ${n.week.time}`, `day ${m.week.weekday} at ${m.week.time}`);
     add('Early reminder', `${n.leadLongMinutes} min before`, `${m.leadLongMinutes} min before`);

@@ -77,7 +77,8 @@ describe('the import', () => {
     ['not-json.json', 'The file is not JSON.'],
     ['wrong-format.json', 'This is not a Rawe Ceek settings file.'],
     ['newer-version.json', 'The file was made by a newer version of the app (version 2); update the app first.'],
-    ['unknown-key.json', 'The file has unknown keys: apiKey.'],
+    // not unknown-key.json: .gitignore's *-key.json (the Firebase key files) kept that name out of the commit
+    ['unknown-top-field.json', 'The file has unknown keys: apiKey.'],
     ['token-in-prefs.json', 'device.prefs has unknown keys: token.'],
     ['bad-value.json', 'device.prefs.view is not auto, month, weekend or list.'],
     ['bad-notify.json', 'notifications.leadShortMinutes holds a value the app cannot use.'],
@@ -114,6 +115,21 @@ describe('the import', () => {
     expect(changesOf({ prefs: read.backup.device.prefs, calApp: 'outlook', notifications: read.backup.notifications! }, read.backup)).toEqual([]);
     // signed out now: the notification settings are not compared
     expect(changesOf({ prefs: DEFAULT_PREFS, calApp: 'google', notifications: null }, read.backup).some((c) => c.what.startsWith('Notify'))).toBe(false);
+  });
+
+  it('reads Name the winners (resultNames, through RW.PRO-NIGHT.REVIEW1) when the file has it, and the default when it does not', () => {
+    const named = makeBackup({ prefs, calApp: 'google', notifications: { ...notifications, resultNames: true }, now: NOW });
+    expect(readBackup(backupText(named))).toEqual({ ok: true, backup: named });
+    // good.json was made before the setting: read as off, and the confirm list says so to a user who has it on
+    const read = readBackup(fixture('good.json'));
+    if (!read.ok) throw new Error(read.error);
+    expect('resultNames' in JSON.parse(fixture('good.json')).notifications).toBe(false);
+    expect(read.backup.notifications?.resultNames).toBe(false);
+    const changes = changesOf({ prefs: read.backup.device.prefs, calApp: 'outlook', notifications: { ...read.backup.notifications!, resultNames: true } }, read.backup);
+    expect(changes).toEqual([{ what: 'Name the winners in result notifications', from: 'on', to: 'off' }]);
+    const good = JSON.parse(fixture('good.json'));
+    const bad = { ...good, notifications: { ...good.notifications, resultNames: 'yes' } };
+    expect(readBackup(JSON.stringify(bad))).toEqual({ ok: false, error: 'notifications.resultNames holds a value the app cannot use.' });
   });
 
   it('applies on confirm: this device\'s choices, and the notification settings only when signed in', () => {
