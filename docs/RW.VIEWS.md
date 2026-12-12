@@ -61,8 +61,11 @@ phone-6-month-day-card, phone-7-results.
 2. Hungaroring: settled by RW.VIEWS.HUNGARORING (11 Dec 2026). The user: "the last corner leading into the start/finish line",
    so the corner is "The Michael Schumacher corner, Turn 14 onto the start/finish straight". No Commons file shows Turn 14
    clear of cars, boards and faces, so it shows the outline only, as item 1.
-3. Formula E's seven venues of their own (Sao Paulo Anhembi, Sanya, Berlin Tempelhof, Jarama, Tokyo, Brands Hatch,
-   Miami) have no outline and no corner yet: their art comes after the Formula E corner review.
+3. Formula E's seven venues of their own: settled by RW.VIEWS.FE-ART (the user's picks, 12 Dec 2026). Outlines from
+   Commons for six (Sao Paulo Anhembi, Sanya, Berlin Tempelhof, Jarama, Brands Hatch's Grand Prix circuit, Miami's main
+   road course), none for Tokyo; corner pictures for three (Tempelhof's airfield with the radar tower, Tokyo past Tokyo Big
+   Sight, Brands Hatch's Graham Hill Bend); the others show the outline only. Each outline is credited on the About page
+   with its own file, author and licence.
 4. The month cell has room for the viewer's time only; the track's time is its tooltip and is in the list, the weekend
    card and the sheets.
 5. The demo data has no weekend with two venues, so the two cards side by side are covered by the CSS and a test, not by

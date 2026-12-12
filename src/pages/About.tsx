@@ -42,7 +42,11 @@ export default function About() {
           <ExternalLink href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</ExternalLink>, SVG assets by Jules Roy; recoloured and resized
           for this app.
         </li>
-        {credits.outlines.filter((o) => !o.startsWith('F1DB')).map((o) => <li key={o}>Le Mans outline (2002 layout): {o}.</li>)}
+        {credits.outlines.map(({ key, name, outline }) => (
+          <li key={key}>
+            {name} outline ({outline.layout}): <ExternalLink href={outline.page}>{outline.source}</ExternalLink>.
+          </li>
+        ))}
         <li>
           Flags: <ExternalLink href="https://github.com/lipis/flag-icons">flag-icons</ExternalLink>, Copyright (c) 2013 Panayiotis Lipiridis, MIT License
           (the text ships in /flags/LICENSE.txt).

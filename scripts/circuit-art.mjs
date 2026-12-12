@@ -6,8 +6,9 @@
 // - public/corners/<key>.jpg: the corner pictures, 800 px wide, from Wikimedia Commons;
 // - public/flags/<cc>.svg and public/flags/LICENSE.txt: the flags, from flag-icons (MIT), never emoji (4.5).
 //
-// Sources: F1DB (CC BY 4.0, outlines by Jules Roy) for the outlines and the coordinates; the public-domain Commons file
-// Circuit_de_la_sarthe_rev12.svg for Le Mans, which F1DB lacks; Commons for the pictures. The corners are the ones the
+// Sources: F1DB (CC BY 4.0, outlines by Jules Roy) for the outlines and the coordinates; Commons SVGs (public domain,
+// CC BY or CC BY-SA, the licence recorded per file) for Le Mans and Formula E's venues of their own, which F1DB lacks
+// or draws in another layout; Commons for the pictures. The corners are the ones the
 // user approved on RW.CORNERS.REVIEW (26 Nov 2026); a picture is named below only where a Commons file shows that
 // corner with no race car, sponsor board or recognisable face (looked at by eye, RW.VIEWS, 11 Dec 2026). Everywhere
 // else the outline stands alone (4.7, "Where Commons has no good photo, show the silhouette alone").
@@ -23,9 +24,15 @@ const FLAGS = 'https://raw.githubusercontent.com/lipis/flag-icons/main';
 const PICTURE_WIDTH = 800;
 
 /**
+ * A Commons outline: the SVG file, its track line (the path's id, or its place among the file's <path> elements from 0
+ * where the file gives it no id), and the layout it draws, as the About page names it.
+ * @typedef {{ file: string, path: string | number, layout: string }} CommonsOutline
+ */
+/**
  * Per circuit key: its F1DB circuit and the layout the 2026 and 2027 rounds use (read from F1DB's race.yml files on
- * 11 Dec 2026), or the Commons outline; the approved corner; the chosen picture; coordinates where F1DB has none.
- * @typedef {{ f1db?: string, layout?: string, commonsOutline?: string, corner: string | null, picture?: string, coords?: [number, number] }} Entry
+ * 11 Dec 2026), or the Commons outline; the name where neither source gives the right one; the approved corner; the
+ * chosen picture; coordinates where F1DB has none.
+ * @typedef {{ f1db?: string, layout?: string, commonsOutline?: CommonsOutline, name?: string, corner: string | null, picture?: string, coords?: [number, number] }} Entry
  * @type {Record<string, Entry>}
  */
 export const TABLE = {
@@ -65,17 +72,58 @@ export const TABLE = {
   fuji: { f1db: 'fuji', layout: 'fuji-2', corner: 'The start straight with Mount Fuji behind', picture: 'File:Fuji Speedway with Mount Fuji.jpg' },
   // F1DB has only the Bugatti circuit at Le Mans; its coordinates are within a few km of the Sarthe circuit, enough for
   // a weather grid of 1 to 25 km (RW.RESEARCH 3.7). The outline is the 2002 layout, public domain (4.3).
-  le_mans: { f1db: 'bugatti', commonsOutline: 'File:Circuit_de_la_sarthe_rev12.svg', corner: 'The Porsche Curves' },
-  // Formula E's venues: no outline source and no corner review yet (their review comes after RW.RESEARCH.FE). The
-  // coordinates of the venues F1DB lacks are the venue's own point, to a few hundred metres, for the weather only.
-  anhembi: { corner: null, coords: [-23.5154, -46.6359] },
-  sanya: { corner: null, coords: [18.2528, 109.5119] },
-  tempelhof: { corner: null, coords: [52.4731, 13.4039] },
-  jarama: { f1db: 'jarama', corner: null },
-  odaiba: { corner: null, coords: [35.6298, 139.7942] },
-  brands_hatch: { f1db: 'brands-hatch', corner: null },
-  miami_ia: { corner: null, coords: [25.4517, -80.4087] },
+  le_mans: {
+    f1db: 'bugatti',
+    name: 'Circuit de la Sarthe',
+    commonsOutline: { file: 'File:Circuit_de_la_sarthe_rev12.svg', path: 'path2294', layout: '2002 layout' },
+    corner: 'The Porsche Curves',
+  },
+  // Formula E's venues of their own: the outlines and corners the user picked on the RW.VIEWS.FE-ART review (12 Dec
+  // 2026); where he picked "None: the outline only" the corner stays null, and Tokyo has no outline by his pick. Brands
+  // Hatch: Formula E races the full Grand Prix circuit, "with some small modifications to support Formula E regeneration,
+  // subject to FIA homologation" (Brands Hatch's announcement of June 2026), so the outline is the Grand Prix circuit as
+  // drawn in 2003. The coordinates of the venues F1DB lacks are the venue's own point, to a few hundred metres, for the
+  // weather only.
+  anhembi: {
+    commonsOutline: { file: 'File:Anhembi.svg', path: 'path2712', layout: 'the street circuit round the Anhembi Sambadrome' },
+    corner: null,
+    coords: [-23.5154, -46.6359],
+  },
+  sanya: {
+    commonsOutline: { file: 'File:Sanya Street Circuit 2019.svg', path: 'path1', layout: 'the street circuit at Haitang Bay, 2019 layout' },
+    corner: null,
+    coords: [18.2528, 109.5119],
+  },
+  tempelhof: {
+    commonsOutline: { file: 'File:Berlin Tempelhof 2020 circuit.svg', path: 'path847', layout: 'the airport street circuit, 2020 layout' },
+    corner: 'The airfield with the radar tower',
+    picture: 'File:Vorfeld, Taxiway, Radarturm und Flughafengeb\u00e4ude ehemaliger Flughafen Berlin Tempelhof.jpg',
+    coords: [52.4731, 13.4039],
+  },
+  jarama: {
+    f1db: 'jarama',
+    commonsOutline: { file: 'File:Circuito Permanente del Jarama.svg', path: 'path2417', layout: 'the permanent circuit' },
+    corner: null,
+  },
+  odaiba: { corner: 'Past Tokyo Big Sight', picture: 'File:Tokyo International Exhibition Center 20221216.jpg', coords: [35.6298, 139.7942] },
+  // Brands Hatch 2003.svg gives its paths no ids; the 37th is the one it draws (the four black loops after it are copies
+  // that are not shown).
+  brands_hatch: {
+    f1db: 'brands-hatch',
+    commonsOutline: { file: 'File:Brands Hatch 2003.svg', path: 36, layout: 'the Grand Prix circuit, as drawn in 2003' },
+    corner: 'Graham Hill Bend',
+    picture: 'File:Brands Hatch Graham Hill Bend 7-6-2026.jpg',
+  },
+  // The file draws its black layout with a <use> of path3610 (path3623 beside it is the pit lane).
+  miami_ia: {
+    commonsOutline: { file: 'File:Homestead-Miami Speedway track map--Main Road Course.svg', path: 'path3610', layout: 'the main road course' },
+    corner: null,
+    coords: [25.4517, -80.4087],
+  },
 };
+
+/** The licences the research allows (RW.RESEARCH 4.3), for outlines and pictures alike. */
+const FREE = /^(CC0|Public domain|CC BY(-SA)? [0-9.]+)$/i;
 
 /** @param {string} html */
 const plain = (html) => html.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#039;/g, "'").replace(/\s+/g, ' ').trim();
@@ -96,6 +144,37 @@ function pathOf(svg, which) {
   if (!d) return null;
   const transform = tag.match(/\stransform="([^"]+)"/)?.[1] ?? null;
   return { d: d.replace(/\s+/g, ' ').trim(), transform };
+}
+
+/**
+ * A Commons SVG's track line: its `d`, with the transforms of the groups round it and its own as one list, so it draws
+ * where the file draws it. `which` is the path's id, or its place among the file's <path> elements (from 0).
+ * @param {string} svg @param {string | number} which
+ */
+export function trackOf(svg, which) {
+  /** @type {(string | null)[]} */
+  const open = [];
+  let n = -1;
+  for (const m of svg.matchAll(/<(\/?)([A-Za-z][\w:.-]*)\b([^>]*?)(\/?)>/g)) {
+    const [, close, tag, attrs, self] = m;
+    if (close) {
+      open.pop();
+      continue;
+    }
+    const transform = attrs.match(/\stransform="([^"]+)"/)?.[1] ?? null;
+    if (tag === 'path') {
+      n += 1;
+      if (which === n || which === attrs.match(/\sid="([^"]+)"/)?.[1]) {
+        const d = attrs.match(/\sd="([^"]+)"/)?.[1];
+        if (!d) return null;
+        // open[0] is the root <svg>, whose viewBox the outline keeps
+        const list = [...open.slice(1), transform].filter(Boolean).join(' ');
+        return { d: d.replace(/\s+/g, ' ').trim(), transform: list || null };
+      }
+    }
+    if (!self) open.push(transform);
+  }
+  return null;
 }
 
 async function main() {
@@ -152,7 +231,7 @@ async function main() {
         coordsSource = 'F1DB';
       }
     }
-    if (e.commonsOutline) name = 'Circuit de la Sarthe';
+    if (e.name) name = e.name;
 
     let outline = null;
     if (e.layout) {
@@ -161,12 +240,25 @@ async function main() {
       if (!p) throw new Error(`circuit-art: no path in F1DB's ${e.layout}.svg`);
       outline = { viewBox: '0 0 500 500', ...p, layout: e.layout, source: 'F1DB, CC BY 4.0, outline by Jules Roy', page: 'https://github.com/f1db/f1db' };
     } else if (e.commonsOutline) {
-      const info = JSON.parse(await text(`${COMMONS}?action=query&format=json&prop=imageinfo&iiprop=url|size&titles=${encodeURIComponent(e.commonsOutline)}`));
-      const ii = Object.values(info.query.pages)[0].imageinfo[0];
+      const o = e.commonsOutline;
+      const info = JSON.parse(await text(`${COMMONS}?action=query&format=json&prop=imageinfo&iiprop=url|size|extmetadata&iiextmetadatafilter=LicenseShortName|Artist&titles=${encodeURIComponent(o.file)}`));
+      const ii = Object.values(info.query.pages)[0].imageinfo?.[0];
+      if (!ii) throw new Error(`circuit-art: Commons has no ${o.file}`);
+      const m = ii.extmetadata ?? {};
+      const licence = plain(m.LicenseShortName?.value ?? '');
+      if (!FREE.test(licence)) throw new Error(`circuit-art: ${o.file} is under ${licence}, not one the research allows`);
       const svg = await text(ii.url);
-      const p = pathOf(svg, /stroke:#000000/);
-      if (!p) throw new Error(`circuit-art: no black path in ${e.commonsOutline}`);
-      outline = { viewBox: `0 0 ${ii.width} ${ii.height}`, ...p, layout: 'Circuit de la Sarthe (2002 layout)', source: 'Alexander Jones (AlexJ), public domain, via Wikimedia Commons', page: ii.descriptionurl ?? `https://commons.wikimedia.org/wiki/${encodeURIComponent(e.commonsOutline)}` };
+      const p = trackOf(svg, o.path);
+      if (!p) throw new Error(`circuit-art: no track line ${o.path} in ${o.file}`);
+      const box = svg.match(/<svg\b[^>]*\sviewBox="([^"]+)"/)?.[1];
+      const author = plain(m.Artist?.value ?? '') || 'unknown';
+      outline = {
+        viewBox: box ? box.trim().split(/[\s,]+/).join(' ') : `0 0 ${ii.width} ${ii.height}`,
+        ...p,
+        layout: o.layout,
+        source: `"${o.file.replace(/^File:/, '').replace(/_/g, ' ')}" by ${author}, ${licence}, via Wikimedia Commons; the track line only, in one colour`,
+        page: ii.descriptionurl ?? `https://commons.wikimedia.org/wiki/${encodeURIComponent(o.file)}`,
+      };
     }
 
     let picture = null;
@@ -177,7 +269,7 @@ async function main() {
       if (!ii) throw new Error(`circuit-art: Commons has no ${e.picture}`);
       const m = ii.extmetadata ?? {};
       const licence = plain(m.LicenseShortName?.value ?? '');
-      if (!/^(CC0|Public domain|CC BY(-SA)? [0-9.]+)$/i.test(licence)) throw new Error(`circuit-art: ${e.picture} is under ${licence}, not one the research allows`);
+      if (!FREE.test(licence)) throw new Error(`circuit-art: ${e.picture} is under ${licence}, not one the research allows`);
       const file = `/corners/${c.key}.jpg`;
       fs.writeFileSync(path.join(ROOT, 'public', file), await bytes(ii.thumburl));
       picture = {
@@ -214,7 +306,7 @@ async function main() {
   fs.writeFileSync(path.join(ROOT, 'public/flags/LICENSE.txt'), `The flags in this folder are from flag-icons (https://github.com/lipis/flag-icons), 4x3 set.\n\n${await text(`${FLAGS}/LICENSE`)}`);
 
   const out = {
-    note: 'Written by scripts/circuit-art.mjs; do not edit by hand. Outlines: F1DB (CC BY 4.0, by Jules Roy), Le Mans public domain via Commons. Pictures: Wikimedia Commons, licence per file. Flags: flag-icons (MIT).',
+    note: 'Written by scripts/circuit-art.mjs; do not edit by hand. Outlines: F1DB (CC BY 4.0, by Jules Roy), the others from Wikimedia Commons, licence per file. Pictures: Wikimedia Commons, licence per file. Flags: flag-icons (MIT).',
     circuits,
   };
   fs.writeFileSync(path.join(ROOT, 'src/art/circuits.json'), `${JSON.stringify(out, null, 1)}\n`);

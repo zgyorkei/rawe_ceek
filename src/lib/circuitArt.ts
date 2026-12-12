@@ -36,7 +36,7 @@ export interface CircuitArt {
   long: number | null;
   coordsSource: string | null;
   outline: Outline | null;
-  /** The corner the user approved on RW.CORNERS.REVIEW, or null (Formula E's venues: their review comes later). */
+  /** The corner the user approved (RW.CORNERS.REVIEW; Formula E's own venues on RW.VIEWS.FE-ART), or null where he picked the outline alone. */
   corner: string | null;
   picture: Picture | null;
 }
@@ -59,9 +59,14 @@ export const flagSrc = (countryCode: string) => `/flags/${countryCode.toLowerCas
 /** One credit line for a picture: the file, its author, the licence and the change (CC BY's three duties). */
 export const pictureCredit = (p: Picture) => `"${p.title}" by ${p.author}, ${p.licence}, via Wikimedia Commons; ${p.change}.`;
 
-/** The credits the About page lists (RW.RESEARCH 4.10). */
-export function allCredits(): { outlines: string[]; pictures: { key: string; corner: string | null; picture: Picture }[] } {
-  const outlines = [...new Set(Object.values(CIRCUIT_ART).flatMap((c) => (c.outline ? [c.outline.source] : [])))];
+/**
+ * The credits the About page lists (RW.RESEARCH 4.10): F1DB's outlines share one line there, so `outlines` holds the
+ * others, each from its own Commons file with its author and licence.
+ */
+export function allCredits(): { outlines: { key: string; name: string; outline: Outline }[]; pictures: { key: string; corner: string | null; picture: Picture }[] } {
+  const outlines = Object.entries(CIRCUIT_ART)
+    .filter(([, c]) => c.outline && !c.outline.source.startsWith('F1DB'))
+    .map(([key, c]) => ({ key, name: c.name, outline: c.outline as Outline }));
   const pictures = Object.entries(CIRCUIT_ART)
     .filter(([, c]) => c.picture)
     .map(([key, c]) => ({ key, corner: c.corner, picture: c.picture as Picture }));

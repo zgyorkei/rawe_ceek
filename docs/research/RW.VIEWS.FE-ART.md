@@ -45,3 +45,26 @@ The review page is RW.VIEWS.FE-ART.html (same folder). Candidates from Wikimedia
 - Outline: Homestead-Miami Speedway track map, Modified Road Course.svg | File:Homestead-Miami Speedway track map--Modified Road Course.svg | Will Pittenger | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Homestead-Miami_Speedway_track_map--Modified_Road_Course.svg
 - Corner: The infield and the oval from the stands | File:Homestead Miami Speedway Panaramic (22692235444).jpg | Chad Sparkes from Kissimmee,Florida, United States | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Homestead_Miami_Speedway_Panaramic_(22692235444).jpg | A very wide panorama; the app would show its middle.
 
+
+## The user's picks (12 Dec 2026) and what was made of them
+
+| Venue | Outline | Corner picture |
+| --- | --- | --- |
+| Sao Paulo (anhembi) | Anhembi.svg | none, the outline only |
+| Sanya (sanya) | Sanya Street Circuit 2019.svg | none, the outline only |
+| Berlin (tempelhof) | Berlin Tempelhof 2020 circuit.svg | The airfield with the radar tower, at dusk |
+| Madrid (jarama) | Circuito Permanente del Jarama.svg | none, the outline only |
+| Tokyo (odaiba) | none, by the user's pick | Past Tokyo Big Sight, by day |
+| Brands Hatch (brands_hatch) | Brands Hatch 2003.svg, the Grand Prix circuit (see below) | Graham Hill Bend |
+| Miami (miami_ia) | Homestead-Miami Speedway track map, Main Road Course.svg | none, the outline only |
+
+No comments and no additional comments, except on the Brands Hatch outline: "check which outline Formula E uses".
+Brands Hatch's own announcement (23 June 2026, https://www.brandshatch.co.uk/news/2026/jun/23/brands-hatch-to-host-london-eprix-from-202627-season):
+"In the first year of a multi-year agreement, the grid will tackle the full Grand Prix circuit, with some small
+modifications to support Formula E regeneration, subject to FIA homologation." Formula E's own article
+(https://fiaformulae.com/en/news/1075006) quotes MSV's Jonathan Palmer on "our iconic Grand Prix circuit" and does not
+name a layout otherwise. So the outline is the Grand Prix circuit as drawn in 2003; the small changes are not public yet.
+
+scripts/circuit-art.mjs takes each outline's track line alone (its id in the file, or its place where the file gives it
+no id, with the transforms of the groups round it), checked by drawing each over its file; the pit lanes stay out. Each
+outline is credited on the About page with its file, author and licence, and "the track line only, in one colour".
