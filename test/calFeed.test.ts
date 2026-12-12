@@ -225,4 +225,12 @@ describe('the endpoint', () => {
     expect(r.status).toBe(503);
     expect(r.headers.get('retry-after')).toBe('900');
   });
+
+  it('answers 503, never an empty feed, when no season is found at all', async () => {
+    reader = () => async () => null;
+    const r = await fetch(`${base}/api/cal/f1.ics`);
+    expect(r.status).toBe(503);
+    expect(r.headers.get('cache-control')).toBe('no-store');
+    expect(r.headers.get('retry-after')).toBe('900');
+  });
 });
