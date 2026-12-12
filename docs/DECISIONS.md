@@ -1,0 +1,30 @@
+---
+id: rawece.decisions
+title: Decisions log of rawe_ceek
+status: live
+summary: The user's decisions on rawe_ceek, each with the user's own words verbatim, the decision in one line, where it applies and its status.
+---
+
+# Decisions log of rawe_ceek
+
+Each entry holds the user's words verbatim (a quote is the user's own, never an agent's paraphrase), the decision in one line, where it applies (a document section or a code path) and its status (live, or superseded by another entry). The id is D-RAWECE-nnnn. The log is made by aao docs decisions --extract rawe_ceek --write, which only adds entries and never removes a quote from its document; aao docs check fails when the log holds fewer quotes than its last committed version.
+
+## D-RAWECE-0001: RW.CAL-SYNC: each series in the user's own calendar, in one click, kept in step
+
+- Date: 2026-11-26
+- The user: "user should be able to sync each series to their own calendar with a single click"
+- Decision: Each series (and all the series shown) is a subscribed iCalendar feed the user adds to their own calendar with one click, and the calendar keeps it in step as session times move.
+- Applies to: docs/research/RW.CAL-SYNC.md; lib/cal/feed.ts; lib/cal/route.ts; src/lib/calSync.ts
+- Status: live
+
+## D-RAWECE-0002: Hungaroring: the corner is the last one onto the start/finish straight
+
+- Date: 2026-12-11
+- The user: "the last corner leading into the start/finish line"
+- Decision: The Hungaroring's corner is "The Michael Schumacher corner, Turn 14 onto the start/finish straight"; with no free Commons picture of it clear of cars, boards and faces, it shows the outline only.
+- Applies to: docs/RW.VIEWS.md, Gaps, for follow-up items (item 2); src/art/circuits.json; scripts/circuit-art.mjs
+- Status: live
+
+## Left out
+
+Quotes the extractor found that are not the user's own words (a template, an agent's example, a quote of someone else), kept so a re-run does not add them again.
