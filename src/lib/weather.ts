@@ -30,16 +30,18 @@ export function sourceFor(day: string, today: string): WeatherSource | null {
 
 /**
  * The request for one circuit and one day (the circuit's own date; the hours come back as Unix seconds). It reaches
- * into the next day, so a night session that ends after the circuit's midnight (Las Vegas, Lusail) keeps its hours.
+ * into the next day, so a night session that ends after the circuit's midnight (Las Vegas, Lusail) keeps its hours,
+ * except on the forecast's last day (`lastDay`), where Open-Meteo answers 400 to a day past its reach.
  */
-export function weatherUrl(lat: number, long: number, day: string, source: WeatherSource): string {
+export function weatherUrl(lat: number, long: number, day: string, source: WeatherSource, lastDay?: string): string {
+  const next = addDays(day, 1);
   const q = new URLSearchParams({
     latitude: lat.toFixed(4),
     longitude: long.toFixed(4),
     timezone: 'auto',
     timeformat: 'unixtime',
     start_date: day,
-    end_date: addDays(day, 1),
+    end_date: lastDay && next > lastDay ? day : next,
     wind_speed_unit: 'kmh',
     hourly: (source === 'archive' ? ARCHIVE_HOURLY : HOURLY).join(','),
   });
@@ -208,7 +210,7 @@ export async function loadWeather(
     return cached ? { state: 'ok', weather: cached, stale: true } : { state: 'failed', weather: null, message: 'waiting before the next try' };
   }
   try {
-    const r = await (deps.fetch ?? fetch)(weatherUrl(o.lat, o.long, o.day, source), { signal: AbortSignal.timeout(15_000) });
+    const r = await (deps.fetch ?? fetch)(weatherUrl(o.lat, o.long, o.day, source, addDays(o.today, HORIZON_DAYS)), { signal: AbortSignal.timeout(15_000) });
     const json: unknown = await r.json().catch(() => null);
     if (!r.ok) throw new Error(`Open-Meteo answered ${r.status}${json && typeof json === 'object' && 'reason' in json ? `: ${String((json as { reason: unknown }).reason)}` : ''}`);
     const weather = parseWeather(json, source, now);
