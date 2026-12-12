@@ -44,7 +44,7 @@ export default function About() {
         </li>
         {credits.outlines.map(({ key, name, outline }) => (
           <li key={key}>
-            {name} outline ({outline.layout}): <ExternalLink href={outline.page}>{outline.source}</ExternalLink>.
+            {name} outline ({outline.layout}): <ExternalLink href={outline.page}>{outline.source}</ExternalLink>, recoloured.
           </li>
         ))}
         <li>

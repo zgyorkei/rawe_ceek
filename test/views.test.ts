@@ -372,7 +372,7 @@ describe('circuit art', () => {
     for (const [k, file] of Object.entries(outlines)) {
       const o = CIRCUIT_ART[k].outline;
       expect(decodeURIComponent(o?.page ?? ''), k).toContain(file);
-      expect(o?.source, k).toMatch(/^".+" by .+, (CC0|Public domain|CC BY(-SA)? [\d.]+), via Wikimedia Commons; the track line only, in one colour$/i);
+      expect(o?.source, k).toMatch(/^".+" by .+, (CC0|Public domain|CC BY(-SA)? [\d.]+), via Wikimedia Commons; the track line only$/i);
     }
     // Formula E races Brands Hatch\'s full Grand Prix circuit, not the Indy one
     expect(CIRCUIT_ART.brands_hatch.outline?.layout).toMatch(/Grand Prix circuit/);

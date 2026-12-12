@@ -67,4 +67,4 @@ name a layout otherwise. So the outline is the Grand Prix circuit as drawn in 20
 
 scripts/circuit-art.mjs takes each outline's track line alone (its id in the file, or its place where the file gives it
 no id, with the transforms of the groups round it), checked by drawing each over its file; the pit lanes stay out. Each
-outline is credited on the About page with its file, author and licence, and "the track line only, in one colour".
+outline is credited on the About page and in the day sheet with its file, author and licence, "the track line only", recoloured.

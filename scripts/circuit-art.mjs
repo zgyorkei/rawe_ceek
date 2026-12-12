@@ -256,7 +256,7 @@ async function main() {
         viewBox: box ? box.trim().split(/[\s,]+/).join(' ') : `0 0 ${ii.width} ${ii.height}`,
         ...p,
         layout: o.layout,
-        source: `"${o.file.replace(/^File:/, '').replace(/_/g, ' ')}" by ${author}, ${licence}, via Wikimedia Commons; the track line only, in one colour`,
+        source: `"${o.file.replace(/^File:/, '').replace(/_/g, ' ')}" by ${author}, ${licence}, via Wikimedia Commons; the track line only`,
         page: ii.descriptionurl ?? `https://commons.wikimedia.org/wiki/${encodeURIComponent(o.file)}`,
       };
     }
