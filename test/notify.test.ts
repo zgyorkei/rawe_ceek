@@ -6,7 +6,7 @@ import type { AddressInfo } from 'node:net';
 import express from 'express';
 import { generateVapidKeys, memorySubscriptions } from 'pwa-kit/push/server';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { ledgerOf, isoWeek, plan, planResultReads, recorded, topicOf, wallClock, type Ledger, type PlanInput } from '../lib/notify/plan';
+import { ledgerOf, isoWeek, plan, planResultReads, recorded, topicOf, RESULT_NO_NAMES, wallClock, type Ledger, type PlanInput } from '../lib/notify/plan';
 import { authorised, depsFromEnvironment, pushSender, registerNotifyRoute, NOTIFY_ROUTE } from '../lib/notify/route';
 import { runNotify, yearsOf, type NotifySend, type NotifyStore, type SendSummary } from '../lib/notify/run';
 import { SESSION_KINDS } from '../src/lib/ids';
@@ -80,6 +80,7 @@ describe('the settings', () => {
     expect([d.leadLongMinutes, d.leadShortMinutes]).toEqual([1440, 60]);
     expect(d.sessionTypes).toEqual(SESSION_KINDS.filter((k) => k !== 'practice'));
     expect(d.quietHours.enabled).toBe(false);
+    expect(d.resultNames).toBe(false);
   });
 
   it('fall back to the defaults for anything missing or broken', () => {
@@ -89,6 +90,9 @@ describe('the settings', () => {
     expect(s.series.f1).toEqual({ week: true, long: true, short: false, result: true });
     expect(s.week).toEqual({ weekday: 1, time: '09:00' });
     expect(s.sessionTypes).toEqual(['race']);
+    expect(s.resultNames).toBe(false);
+    expect(normaliseSettings({ resultNames: true }).resultNames).toBe(true);
+    expect(normaliseSettings({ resultNames: 'yes' }).resultNames).toBe(false);
     expect(withSwitch(s, 'f2', 'result', false).series.f2?.result).toBe(false);
   });
 
@@ -240,13 +244,21 @@ describe('the results of a finished session', () => {
     expect(planResultReads({ now: race + 2 * HOUR, settings: settings((d) => withSwitch(d, 'f1', 'result', false)), seasons: [done], ledger: { sent: [] } })).toEqual([]);
   });
 
-  it('sends a result once it is in, the top three or the summary', () => {
+  it('sends a result once it is in, with no winner named by default', () => {
     const now = race + 2 * HOUR;
-    const p = plan(input(now, { seasons: [done], results: { 'f1/2026/r24-race': result('2026-12-20T15:00:00Z') } }));
+    const p = plan(input(now, { seasons: [done], results: { 'f1/2026/r24-race': result('2026-12-20T15:00:00Z', 'Leclerc wins from Norris') } }));
     expect(p.notices).toHaveLength(1);
     expect(p.notices[0].title).toBe('Formula 1 Race: results');
+    expect(p.notices[0].body).toBe(`Abu Dhabi Grand Prix. ${RESULT_NO_NAMES}`);
+    expect(p.notices[0].body).not.toMatch(/Leclerc|Norris|Piastri/);
+  });
+
+  it('names the winners when the settings ask for them: the top three or the summary', () => {
+    const now = race + 2 * HOUR;
+    const names = settings((d) => ({ ...d, resultNames: true }));
+    const p = plan(input(now, { settings: names, seasons: [done], results: { 'f1/2026/r24-race': result('2026-12-20T15:00:00Z') } }));
     expect(p.notices[0].body).toBe('Abu Dhabi Grand Prix. 1. Charles Leclerc (Ferrari), 2. Lando Norris (McLaren), 3. Oscar Piastri (McLaren)');
-    const s = plan(input(now, { seasons: [done], results: { 'f1/2026/r24-race': result('2026-12-20T15:00:00Z', 'Leclerc wins from Norris') } }));
+    const s = plan(input(now, { settings: names, seasons: [done], results: { 'f1/2026/r24-race': result('2026-12-20T15:00:00Z', 'Leclerc wins from Norris') } }));
     expect(s.notices[0].body).toBe('Abu Dhabi Grand Prix. Leclerc wins from Norris');
   });
 

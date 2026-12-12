@@ -20,8 +20,9 @@ export default function About() {
       <InstallButton />
       <h2>Notifications</h2>
       <p>
-        The week ahead on Monday at 09:00, a reminder 1 day and 1 hour before each session, and a finished session&rsquo;s results. Turn them on under
-        Series, on each device that should get them; which series and kinds go is chosen there too, for every device at once.
+        The week ahead on Monday at 09:00, a reminder 1 day and 1 hour before each session, and a finished session&rsquo;s results (with no winner
+        named unless you turn that on, as the calendar hides winners by default). Turn them on under Series, on each device that should get them;
+        which series and kinds go is chosen there too, for every device at once.
       </p>
       <ul className="install-steps">
         <li>Android and a PC: open the app in Chrome, go to Series and tap Turn on on this device; Chrome asks once.</li>

@@ -7,7 +7,8 @@
 // - Reminders: one a day before (leadLongMinutes) and one an hour before (leadShortMinutes) each session of the kinds
 //   chosen. The free Vercel schedule runs every 15 minutes, up to 15 minutes late, so the hour reminder is due 15 minutes
 //   early and its text says the start time and the minutes left; it may still come about 30 minutes late (decision D8).
-// - Results: once a session's result is in (fetched in the last day, so a first run or a late sync sends no history).
+// - Results: once a session's result is in (fetched in the last day, so a first run or a late sync sends no history),
+//   with the winners named only when the settings' resultNames is on (off by default, as the calendar hides winners).
 // - Each notification has a key; the record keeps the keys sent, and a key in it is never due again (no duplicate after
 //   a restart, a second run or a second fetch). A reminder's key holds the session's start, so a moved session is
 //   reminded again at its new time.
@@ -253,6 +254,9 @@ function reminderNotices(input: PlanInput, sent: Set<string>): Notice[] {
   return notices;
 }
 
+/** A result's text while the settings hide the winners (resultNames off, the default): no name before it is opened. */
+export const RESULT_NO_NAMES = 'The results are in: open the day to see them.';
+
 /** The result's text: its one-line summary (a fixed template, never AI written, D3), else the top three. */
 function resultText(result: ResultDoc): string {
   if (result.summary) return result.summary;
@@ -277,7 +281,7 @@ function resultNotices(input: PlanInput, sent: Set<string>): Notice[] {
       kind: 'result',
       series: i.series,
       title: `${SERIES_NAMES[i.series]} ${i.session.name}: ${result.state === 'final' ? 'results' : 'provisional results'}`,
-      body: `${i.round.name}. ${resultText(result)}`,
+      body: settings.resultNames ? `${i.round.name}. ${resultText(result)}` : `${i.round.name}. ${RESULT_NO_NAMES}`,
       tag: key,
       url: dayLink(i.session.localDate),
       ttl: 6 * 60 * 60,
