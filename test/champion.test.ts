@@ -209,6 +209,19 @@ describe('no longer possible: the round it was decided', () => {
     expect(complete).toBe(true);
     expect(contenders(table, s, { 'r1-race': results['r1-race'] }).complete).toBe(false);
   });
+
+  it('names the round the title was made sure only when every result is here', () => {
+    const ended = season(2026, [...s.rounds.slice(0, 3), rnd(4, 'Bahrain Grand Prix', [sess('r4-race', 'race', '2026-04-12', true)], 'Bahrain')]);
+    const partial = { 'r2-race': results['r2-race'], 'r3-race': results['r3-race'], 'r4-race': result(order(D(2), D(3), D(4))) };
+    const final = standings(4, [[ANT, 100, 4], [D(2), 63, 0], [D(3), 60, 0], [D(4), 57, 0], [LEC, 4, 0]]);
+    // with round 1 missing, the sums alone would say round 4, a round too late
+    expect(history(ended, partial).clinchedAt?.round).toBe(4);
+    const v = championView({ season: ended, standings: final, results: partial, next: null });
+    expect(v.state).toBe('final');
+    expect(v.lines[0]).toBe('Antonelli won the title with 100 points.');
+    const whole = championView({ season: ended, standings: final, results: { ...partial, 'r1-race': results['r1-race'] }, next: null });
+    expect(whole.lines[0]).toBe('Antonelli made it sure at the Japanese Grand Prix (round 3, 29 Mar 2026).');
+  });
 });
 
 describe('between seasons', () => {
