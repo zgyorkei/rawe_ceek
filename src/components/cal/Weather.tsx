@@ -8,29 +8,30 @@ import ExternalLink from '../ExternalLink';
 // The day sheet's weather (RW.RESEARCH 3.7, the user's pick on RW.DESIGN Q6: the hourly table as on A, plus wind):
 // from one hour before the first session to one hour after the last, in track time, session hours marked.
 
-const AMB = '#ffb62e';
-const CY = '#38d6ea';
-const GR = '#aeb9c5';
+// the colours are the theme's tokens (src/calendar.css, --wx-*), set as styles: an SVG stroke attribute cannot read them
+const AMB = { stroke: 'var(--wx-sun)' };
+const CY = { stroke: 'var(--wx-rain)' };
+const GR = { stroke: 'var(--wx-cloud)' };
 
 /** Thin line weather icons in the timing colours (design A). */
 export function WxIcon({ code }: { code: number | null }) {
   const k = wxKind(code);
   const st = { fill: 'none', strokeWidth: 1.8, strokeLinecap: 'round', strokeLinejoin: 'round' } as const;
   const sun = (
-    <g {...st} stroke={AMB}>
+    <g {...st} style={AMB}>
       <circle cx="16" cy="16" r="5" />
       <path d="M16 5v3M16 24v3M5 16h3M24 16h3M8.2 8.2l2.1 2.1M21.7 21.7l2.1 2.1M8.2 23.8l2.1-2.1M21.7 10.3l2.1-2.1" />
     </g>
   );
-  const cloud = <path {...st} stroke={GR} d="M9 23a5 5 0 0 1 0-10 7 7 0 0 1 13.5-1.5A5.5 5.5 0 0 1 22 23z" />;
+  const cloud = <path {...st} style={GR} d="M9 23a5 5 0 0 1 0-10 7 7 0 0 1 13.5-1.5A5.5 5.5 0 0 1 22 23z" />;
   const body = {
     clear: sun,
     partly: (<><g transform="translate(-4 -5) scale(.7)">{sun}</g><g transform="translate(2 3) scale(.88)">{cloud}</g></>),
     cloud,
-    fog: (<>{cloud}<path {...st} stroke={GR} d="M7 25h18M10 28.5h12" /></>),
-    rain: (<>{cloud}<path {...st} stroke={CY} d="M11 25l-1.5 4M16 25l-1.5 4M21 25l-1.5 4" /></>),
-    storm: (<>{cloud}<path {...st} stroke={AMB} d="M17 21l-4 5h4l-2 4" /></>),
-    snow: (<>{cloud}<g fill="#e9eef3"><circle cx="11" cy="26.5" r="1.5" /><circle cx="16" cy="28.5" r="1.5" /><circle cx="21" cy="26.5" r="1.5" /></g></>),
+    fog: (<>{cloud}<path {...st} style={GR} d="M7 25h18M10 28.5h12" /></>),
+    rain: (<>{cloud}<path {...st} style={CY} d="M11 25l-1.5 4M16 25l-1.5 4M21 25l-1.5 4" /></>),
+    storm: (<>{cloud}<path {...st} style={AMB} d="M17 21l-4 5h4l-2 4" /></>),
+    snow: (<>{cloud}<g style={{ fill: 'var(--wx-snow)' }}><circle cx="11" cy="26.5" r="1.5" /><circle cx="16" cy="28.5" r="1.5" /><circle cx="21" cy="26.5" r="1.5" /></g></>),
   }[k];
   return (
     <svg className="wx" viewBox="0 0 32 32" role="img" aria-label={wxWords[k]}>

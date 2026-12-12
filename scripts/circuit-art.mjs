@@ -177,6 +177,156 @@ export function trackOf(svg, which) {
   return null;
 }
 
+/** An SVG transform list as one matrix [a, b, c, d, e, f]. @param {string | null} list @returns {number[]} */
+function matrixOf(list) {
+  /** @param {number[]} m @param {number[]} n */
+  const mul = (m, n) => [m[0] * n[0] + m[2] * n[1], m[1] * n[0] + m[3] * n[1], m[0] * n[2] + m[2] * n[3], m[1] * n[2] + m[3] * n[3], m[0] * n[4] + m[2] * n[5] + m[4], m[1] * n[4] + m[3] * n[5] + m[5]];
+  let m = [1, 0, 0, 1, 0, 0];
+  for (const [, name, args] of (list ?? '').matchAll(/(matrix|translate|scale|rotate|skewX|skewY)\s*\(([^)]*)\)/g)) {
+    const v = args.trim().split(/[\s,]+/).filter(Boolean).map(Number);
+    const rad = ((v[0] ?? 0) * Math.PI) / 180;
+    /** @type {number[]} */
+    let n;
+    if (name === 'matrix') n = v;
+    else if (name === 'translate') n = [1, 0, 0, 1, v[0] ?? 0, v[1] ?? 0];
+    else if (name === 'scale') n = [v[0] ?? 1, 0, 0, v[1] ?? v[0] ?? 1, 0, 0];
+    else if (name === 'rotate') {
+      const [cx, cy] = [v[1] ?? 0, v[2] ?? 0];
+      n = mul(mul([1, 0, 0, 1, cx, cy], [Math.cos(rad), Math.sin(rad), -Math.sin(rad), Math.cos(rad), 0, 0]), [1, 0, 0, 1, -cx, -cy]);
+    } else if (name === 'skewX') n = [1, 0, Math.tan(rad), 1, 0, 0];
+    else n = [1, Math.tan(rad), 0, 1, 0, 0];
+    m = mul(m, n);
+  }
+  return m;
+}
+
+/**
+ * The box a path's line covers, with its transform: [minX, minY, maxX, maxY], the curves sampled (32 points each, well
+ * inside the outline's margin). Moves, lines, cubic and quadratic curves and arcs, absolute and relative (an arc's two
+ * flags written apart, as the files write them).
+ * @param {string} d @param {string | null} transform
+ * @returns {[number, number, number, number]}
+ */
+export function pathBox(d, transform) {
+  const [a, b, c, e, f, g] = matrixOf(transform);
+  const box = [Infinity, Infinity, -Infinity, -Infinity];
+  /** @param {number} x @param {number} y */
+  const add = (x, y) => {
+    const X = a * x + c * y + f;
+    const Y = b * x + e * y + g;
+    box[0] = Math.min(box[0], X);
+    box[1] = Math.min(box[1], Y);
+    box[2] = Math.max(box[2], X);
+    box[3] = Math.max(box[3], Y);
+  };
+  /** @param {number[]} p the start, the control points and the end, as x, y pairs */
+  const curve = (p) => {
+    const k = p.length / 2 - 1;
+    for (let i = 1; i <= 32; i += 1) {
+      const t = i / 32;
+      const pt = [0, 0];
+      for (let j = 0; j <= k; j += 1) {
+        const w = (k === 3 ? [1, 3, 3, 1] : [1, 2, 1])[j] * (1 - t) ** (k - j) * t ** j;
+        pt[0] += w * p[2 * j];
+        pt[1] += w * p[2 * j + 1];
+      }
+      add(pt[0], pt[1]);
+    }
+  };
+  /**
+   * An elliptical arc from (x0, y0), sampled through its centre form (SVG 1.1, F.6.5).
+   * @param {number} x0 @param {number} y0 @param {number[]} p rx, ry, the rotation, the two flags, the end
+   */
+  const arc = (x0, y0, p) => {
+    let [rx, ry] = [Math.abs(p[0]), Math.abs(p[1])];
+    const [phi, large, sweep, ex, ey] = [(p[2] * Math.PI) / 180, p[3] !== 0, p[4] !== 0, p[5], p[6]];
+    if (rx === 0 || ry === 0 || (x0 === ex && y0 === ey)) return add(ex, ey);
+    const [cos, sin] = [Math.cos(phi), Math.sin(phi)];
+    const dx = (x0 - ex) / 2;
+    const dy = (y0 - ey) / 2;
+    const x1 = cos * dx + sin * dy;
+    const y1 = -sin * dx + cos * dy;
+    const grow = (x1 * x1) / (rx * rx) + (y1 * y1) / (ry * ry);
+    if (grow > 1) [rx, ry] = [rx * Math.sqrt(grow), ry * Math.sqrt(grow)];
+    const num = rx * rx * ry * ry - rx * rx * y1 * y1 - ry * ry * x1 * x1;
+    const k = (large === sweep ? -1 : 1) * Math.sqrt(Math.max(0, num / (rx * rx * y1 * y1 + ry * ry * x1 * x1)));
+    const [cx1, cy1] = [(k * rx * y1) / ry, (-k * ry * x1) / rx];
+    const [mx, my] = [cos * cx1 - sin * cy1 + (x0 + ex) / 2, sin * cx1 + cos * cy1 + (y0 + ey) / 2];
+    const angle = (/** @type {number} */ ux, /** @type {number} */ uy, /** @type {number} */ vx, /** @type {number} */ vy) => Math.atan2(ux * vy - uy * vx, ux * vx + uy * vy);
+    const t0 = angle(1, 0, (x1 - cx1) / rx, (y1 - cy1) / ry);
+    let dt = angle((x1 - cx1) / rx, (y1 - cy1) / ry, (-x1 - cx1) / rx, (-y1 - cy1) / ry);
+    if (!sweep && dt > 0) dt -= 2 * Math.PI;
+    if (sweep && dt < 0) dt += 2 * Math.PI;
+    for (let i = 1; i <= 32; i += 1) {
+      const t = t0 + (dt * i) / 32;
+      add(mx + rx * Math.cos(t) * cos - ry * Math.sin(t) * sin, my + rx * Math.cos(t) * sin + ry * Math.sin(t) * cos);
+    }
+  };
+  let [x, y, sx, sy, cx, cy] = [0, 0, 0, 0, 0, 0];
+  let last = '';
+  for (const [, cmd, args] of d.matchAll(/([MmLlHhVvCcSsQqTtZzAa])([^MmLlHhVvCcSsQqTtZzAa]*)/g)) {
+    const v = (args.match(/-?(?:\d+\.?\d*|\.\d+)(?:e[-+]?\d+)?/gi) ?? []).map(Number);
+    const rel = cmd === cmd.toLowerCase();
+    const C = cmd.toUpperCase();
+    if (C === 'Z') {
+      [x, y] = [sx, sy];
+      add(x, y);
+      last = 'Z';
+      continue;
+    }
+    const size = { M: 2, L: 2, H: 1, V: 1, C: 6, S: 4, Q: 4, T: 2, A: 7 }[C] ?? 2;
+    for (let i = 0; i + size <= v.length; i += size) {
+      const p = v.slice(i, i + size);
+      const ox = rel ? x : 0;
+      const oy = rel ? y : 0;
+      const step = C === 'M' && i > 0 ? 'L' : C;
+      if (step === 'A') {
+        const [ex, ey] = [p[5] + ox, p[6] + oy];
+        arc(x, y, [...p.slice(0, 5), ex, ey]);
+        [x, y] = [ex, ey];
+      } else if (step === 'M') {
+        [x, y] = [p[0] + ox, p[1] + oy];
+        [sx, sy] = [x, y];
+        add(x, y);
+      } else if (step === 'L' || step === 'H' || step === 'V') {
+        x = step === 'V' ? x : p[0] + ox;
+        y = step === 'H' ? y : step === 'V' ? p[0] + oy : p[1] + oy;
+        add(x, y);
+      } else if (step === 'C' || step === 'S') {
+        const [x1, y1] = step === 'C' ? [p[0] + ox, p[1] + oy] : /[CS]/.test(last) ? [2 * x - cx, 2 * y - cy] : [x, y];
+        const q = step === 'C' ? p.slice(2) : p;
+        [cx, cy] = [q[0] + ox, q[1] + oy];
+        const [ex, ey] = [q[2] + ox, q[3] + oy];
+        curve([x, y, x1, y1, cx, cy, ex, ey]);
+        [x, y] = [ex, ey];
+      } else {
+        const [qx, qy] = step === 'Q' ? [p[0] + ox, p[1] + oy] : /[QT]/.test(last) ? [2 * x - cx, 2 * y - cy] : [x, y];
+        const q = step === 'Q' ? p.slice(2) : p;
+        [cx, cy] = [qx, qy];
+        const [ex, ey] = [q[0] + ox, q[1] + oy];
+        curve([x, y, qx, qy, ex, ey]);
+        [x, y] = [ex, ey];
+      }
+      last = step;
+    }
+  }
+  if (!Number.isFinite(box[0])) throw new Error('pathBox: a path with no points');
+  return /** @type {[number, number, number, number]} */ (box);
+}
+
+/**
+ * A viewBox fitted to a track line: its box with an even margin of 3.2 percent of its longer side, so it sits in the
+ * middle of its tile with the 3 percent margin F1DB's outlines have (RW.THEME.LIGHT.MAKE: a Commons file's own canvas
+ * put some lines off centre, Tempelhof's at the very edge).
+ * @param {string} d @param {string | null} transform
+ */
+export function fitBox(d, transform) {
+  const [x0, y0, x1, y1] = pathBox(d, transform);
+  const pad = 0.032 * Math.max(x1 - x0, y1 - y0);
+  const r = (/** @type {number} */ n) => String(Math.round(n * 100) / 100);
+  return [x0 - pad, y0 - pad, x1 - x0 + 2 * pad, y1 - y0 + 2 * pad].map(r).join(' ');
+}
+
 async function main() {
   const get = politeGet({ gapMs: 600 });
   /** @param {string} url */
@@ -250,10 +400,10 @@ async function main() {
       const svg = await text(ii.url);
       const p = trackOf(svg, o.path);
       if (!p) throw new Error(`circuit-art: no track line ${o.path} in ${o.file}`);
-      const box = svg.match(/<svg\b[^>]*\sviewBox="([^"]+)"/)?.[1];
       const author = plain(m.Artist?.value ?? '') || 'unknown';
       outline = {
-        viewBox: box ? box.trim().split(/[\s,]+/).join(' ') : `0 0 ${ii.width} ${ii.height}`,
+        // fitted to the track line, not the file's canvas, so the line sits in the middle of its tile
+        viewBox: fitBox(p.d, p.transform),
         ...p,
         layout: o.layout,
         source: `"${o.file.replace(/^File:/, '').replace(/_/g, ' ')}" by ${author}, ${licence}, via Wikimedia Commons; the track line only`,

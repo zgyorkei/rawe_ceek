@@ -1,0 +1,221 @@
+{
+ "errors": [],
+ "checks": {
+  "light-pc-first-paint": {
+   "theme": "light",
+   "bodyYet": false
+  },
+  "light-phone-first-paint": {
+   "theme": "light",
+   "bodyYet": false
+  },
+  "dark-pc-first-paint": {
+   "theme": "dark",
+   "bodyYet": false
+  },
+  "dark-phone-first-paint": {
+   "theme": "dark",
+   "bodyYet": false
+  },
+  "switch": {
+   "start": {
+    "theme": "dark",
+    "pressed": "SYSTEM"
+   },
+   "systemTurnsLight": "light",
+   "darkOverride": "dark",
+   "darkOverrideAfterSystemChanges": "dark",
+   "lightOverride": "light",
+   "stored": "light",
+   "afterReload": {
+    "theme": "light",
+    "pressed": "LIGHT"
+   },
+   "backToSystem": "dark",
+   "systemTurnsLightAgain": "light",
+   "barColour": "#e6e9ed"
+  }
+ },
+ "shots": [
+  {
+   "shot": "light-pc-1-month.jpg",
+   "theme": "light",
+   "size": "pc",
+   "view": "1-month",
+   "outlines": 12,
+   "offCentre": [],
+   "overflow": false
+  },
+  {
+   "shot": "light-pc-2-day-sheet.jpg",
+   "theme": "light",
+   "size": "pc",
+   "view": "2-day-sheet",
+   "outlines": 13,
+   "offCentre": [],
+   "overflow": false
+  },
+  {
+   "shot": "light-pc-3-list.jpg",
+   "theme": "light",
+   "size": "pc",
+   "view": "3-list",
+   "outlines": 2,
+   "offCentre": [],
+   "overflow": false
+  },
+  {
+   "shot": "light-pc-4-champion.jpg",
+   "theme": "light",
+   "size": "pc",
+   "view": "4-champion",
+   "outlines": 2,
+   "offCentre": [],
+   "overflow": false
+  },
+  {
+   "shot": "light-pc-5-menu-theme-switch.jpg",
+   "theme": "light",
+   "size": "pc",
+   "view": "5-menu-theme-switch",
+   "outlines": 2,
+   "offCentre": [],
+   "overflow": false
+  },
+  {
+   "shot": "light-phone-1-month.jpg",
+   "theme": "light",
+   "size": "phone",
+   "view": "1-month",
+   "outlines": 1,
+   "offCentre": [],
+   "overflow": false
+  },
+  {
+   "shot": "light-phone-2-day-sheet.jpg",
+   "theme": "light",
+   "size": "phone",
+   "view": "2-day-sheet",
+   "outlines": 2,
+   "offCentre": [],
+   "overflow": false
+  },
+  {
+   "shot": "light-phone-3-list.jpg",
+   "theme": "light",
+   "size": "phone",
+   "view": "3-list",
+   "outlines": 2,
+   "offCentre": [],
+   "overflow": false
+  },
+  {
+   "shot": "light-phone-4-champion.jpg",
+   "theme": "light",
+   "size": "phone",
+   "view": "4-champion",
+   "outlines": 2,
+   "offCentre": [],
+   "overflow": false
+  },
+  {
+   "shot": "light-phone-5-menu-theme-switch.jpg",
+   "theme": "light",
+   "size": "phone",
+   "view": "5-menu-theme-switch",
+   "outlines": 2,
+   "offCentre": [],
+   "overflow": false
+  },
+  {
+   "shot": "dark-pc-1-month.jpg",
+   "theme": "dark",
+   "size": "pc",
+   "view": "1-month",
+   "outlines": 12,
+   "offCentre": [],
+   "overflow": false
+  },
+  {
+   "shot": "dark-pc-2-day-sheet.jpg",
+   "theme": "dark",
+   "size": "pc",
+   "view": "2-day-sheet",
+   "outlines": 13,
+   "offCentre": [],
+   "overflow": false
+  },
+  {
+   "shot": "dark-pc-3-list.jpg",
+   "theme": "dark",
+   "size": "pc",
+   "view": "3-list",
+   "outlines": 2,
+   "offCentre": [],
+   "overflow": false
+  },
+  {
+   "shot": "dark-pc-4-champion.jpg",
+   "theme": "dark",
+   "size": "pc",
+   "view": "4-champion",
+   "outlines": 2,
+   "offCentre": [],
+   "overflow": false
+  },
+  {
+   "shot": "dark-pc-5-menu-theme-switch.jpg",
+   "theme": "dark",
+   "size": "pc",
+   "view": "5-menu-theme-switch",
+   "outlines": 2,
+   "offCentre": [],
+   "overflow": false
+  },
+  {
+   "shot": "dark-phone-1-month.jpg",
+   "theme": "dark",
+   "size": "phone",
+   "view": "1-month",
+   "outlines": 1,
+   "offCentre": [],
+   "overflow": false
+  },
+  {
+   "shot": "dark-phone-2-day-sheet.jpg",
+   "theme": "dark",
+   "size": "phone",
+   "view": "2-day-sheet",
+   "outlines": 2,
+   "offCentre": [],
+   "overflow": false
+  },
+  {
+   "shot": "dark-phone-3-list.jpg",
+   "theme": "dark",
+   "size": "phone",
+   "view": "3-list",
+   "outlines": 2,
+   "offCentre": [],
+   "overflow": false
+  },
+  {
+   "shot": "dark-phone-4-champion.jpg",
+   "theme": "dark",
+   "size": "phone",
+   "view": "4-champion",
+   "outlines": 2,
+   "offCentre": [],
+   "overflow": false
+  },
+  {
+   "shot": "dark-phone-5-menu-theme-switch.jpg",
+   "theme": "dark",
+   "size": "phone",
+   "view": "5-menu-theme-switch",
+   "outlines": 2,
+   "offCentre": [],
+   "overflow": false
+  }
+ ]
+}

@@ -71,4 +71,7 @@ phone-6-month-day-card, phone-7-results.
 5. The demo data has no weekend with two venues, so the two cards side by side are covered by the CSS and a test, not by
    a screen.
 6. Offline, the corner pictures (not precached, about 2 MB) do not show; the outline, the flags and the cars do.
-7. Light theme: later (RW.DESIGN Q12, dark first).
+7. Light theme: made in RW.THEME.LIGHT.MAKE as D "Overcast" (the pick on RW.THEME.LIGHT.DESIGN). It follows the
+   device's light or dark setting, live; the series menu's Theme switch (System, Light, Dark) overrides it on that device
+   (kept in localStorage, rw.prefs.v1, with the other choices). The track outlines sit in the middle of their tiles in
+   both themes. Screens: docs/screens/RW.THEME.LIGHT.MAKE.

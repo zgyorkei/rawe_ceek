@@ -1,16 +1,26 @@
 /* The layout follows pwa-kit/nav's modes: a bar at the foot under 600 px, a rail from 600, a slim top bar from 1200 px
    (the desktop layout of a PC-sized window, npm run app opens 1400 x 900), so the calendar's series rail is the one
    column on the left. Dark first (the user's answer on RW.DESIGN Q12: "Dark first, a light option later"; the light
-   look is RW.THEME.LIGHT.DESIGN). The calendar's own look is in calendar.css. */
+   look is RW.THEME.LIGHT.DESIGN, made as D "Overcast" in RW.THEME.LIGHT.MAKE: data-theme="light" on <html>, set by
+   index.html and src/lib/theme.ts). The calendar's own look is in calendar.css. */
 :root {
   color-scheme: dark;
   --ink: #e6eaee;
   --paper: #0b0d10;
   --accent: #38d6ea;
   --line: #262d36;
+  --nav-bg: #0f1216;
   font-family: system-ui, 'Segoe UI', sans-serif;
   color: var(--ink);
   background: var(--paper);
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --ink: #2a3138;
+  --paper: #dfe3e7;
+  --accent: #0f6a71;
+  --line: #c5ccd3;
+  --nav-bg: #e6e9ed;
 }
 * { box-sizing: border-box; }
 body { margin: 0; }
@@ -26,7 +36,7 @@ main { flex: 1; min-height: 0; overflow: auto; padding: 1rem 1rem calc(1rem + en
 main:has(> .rw) { max-width: none; padding: 0; overflow: hidden; display: flex; flex-direction: column; }
 main:has(> .rw) > .line { margin: 0.5rem; }
 
-.nav { display: flex; gap: 0.25rem; border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); background: #0f1216; }
+.nav { display: flex; gap: 0.25rem; border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); background: var(--nav-bg); }
 .nav a { flex: 1; text-align: center; padding: 0.75rem 0.5rem; text-decoration: none; color: inherit; border-radius: 0.25rem; font: 600 12px ui-monospace, 'Cascadia Mono', Consolas, monospace; letter-spacing: 0.06em; text-transform: uppercase; }
 .nav a.active { color: var(--accent); }
 

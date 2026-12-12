@@ -1,11 +1,14 @@
 import { useSyncExternalStore } from 'react';
 import { DEFAULT_PREFS, type Prefs } from './calendar';
 import { SERIES_IDS } from './raceData';
+import { parseThemeChoice } from './theme';
 
 // The viewer's choices on this device (which series show, the WEC class, Hide winners, the view, the rail open or
-// folded): kept in localStorage, so the phone and each PC keep their own, and read through one small store.
+// folded, the theme): kept in localStorage, so the phone and each PC keep their own, and read through one small store.
+// index.html reads the theme from the same key before the first paint (src/lib/theme.ts).
 
-const KEY = 'rw.prefs.v1';
+export const PREFS_KEY = 'rw.prefs.v1';
+const KEY = PREFS_KEY;
 
 /** Stored choices over the defaults; anything unknown or broken falls back to the default. */
 export function parsePrefs(raw: string | null): Prefs {
@@ -20,6 +23,7 @@ export function parsePrefs(raw: string | null): Prefs {
       hideWinners: typeof o.hideWinners === 'boolean' ? o.hideWinners : DEFAULT_PREFS.hideWinners,
       view: o.view === 'month' || o.view === 'weekend' || o.view === 'list' ? o.view : 'auto',
       menuOpen: typeof o.menuOpen === 'boolean' ? o.menuOpen : DEFAULT_PREFS.menuOpen,
+      theme: parseThemeChoice(o.theme),
     };
   } catch {
     return DEFAULT_PREFS;

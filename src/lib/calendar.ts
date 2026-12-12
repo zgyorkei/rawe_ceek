@@ -1,6 +1,7 @@
 import type { Round, SeasonDoc, SeriesId, Session, SessionKind } from './raceData';
 import { SERIES_IDS } from './raceData';
 import { seriesOrder } from './series';
+import type { ThemeChoice } from './theme';
 import { addDays, daysBetween } from './time';
 
 // The views' logic over the season documents (RW.RESEARCH 2.3 and the user's picks on RW.DESIGN, 26 Nov 2026): which
@@ -21,6 +22,8 @@ export interface Prefs {
   view: ViewChoice;
   /** The series rail on a wide window: open with the names, or folded to the car and the code. */
   menuOpen: boolean;
+  /** Light or dark: System by default, the device's own setting, live (RW.THEME.LIGHT.MAKE, src/lib/theme.ts). */
+  theme: ThemeChoice;
 }
 
 export const DEFAULT_PREFS: Prefs = {
@@ -29,6 +32,7 @@ export const DEFAULT_PREFS: Prefs = {
   hideWinners: true,
   view: 'auto',
   menuOpen: true,
+  theme: 'system',
 };
 
 /** One round of one series, with the season it belongs to. */
