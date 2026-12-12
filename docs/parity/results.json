@@ -1,0 +1,105 @@
+{
+  "at": "2026-12-12T04:46:06.315Z",
+  "browser": "Chrome (channel chrome), 1400 x 900",
+  "results": [
+    {
+      "id": "01-layout",
+      "name": "The desktop layout in a PC-sized window",
+      "ok": true,
+      "seen": "calendar wide, main navigation nav nav-top",
+      "shot": "01-layout.jpg"
+    },
+    {
+      "id": "02-menu",
+      "name": "The series menu: show and hide a series, fold the rail",
+      "ok": true,
+      "seen": "the second series toggled to \"si off\" and back; the rail folded (closed) and opened again",
+      "shot": "02-menu.jpg"
+    },
+    {
+      "id": "03-month",
+      "name": "The month view",
+      "ok": true,
+      "seen": "42 day cells, 12 with sessions",
+      "shot": "03-month.jpg"
+    },
+    {
+      "id": "04-weekend",
+      "name": "The weekend view",
+      "ok": true,
+      "seen": "Lusail / QATAR",
+      "shot": "04-weekend.jpg"
+    },
+    {
+      "id": "05-list",
+      "name": "The list view",
+      "ok": true,
+      "seen": "781 lines in the list",
+      "shot": "05-list.jpg"
+    },
+    {
+      "id": "06-popup",
+      "name": "The day popup (the side sheet)",
+      "ok": true,
+      "seen": "opened: 6 HOURS OF MONZA",
+      "shot": "06-popup.jpg"
+    },
+    {
+      "id": "07-weather",
+      "name": "The weather in the day popup",
+      "ok": true,
+      "seen": "WEATHER AT MONZA",
+      "shot": "07-weather.jpg"
+    },
+    {
+      "id": "08-results",
+      "name": "The results behind a Results button",
+      "ok": true,
+      "seen": "Monte Carlo / MONACO / F3 FEATURE RACE",
+      "shot": "08-results.jpg"
+    },
+    {
+      "id": "09-champion",
+      "name": "The champion window",
+      "ok": true,
+      "seen": "Not this season. Mathematically out: 152 behind with 25 points left.",
+      "shot": "09-champion.jpg"
+    },
+    {
+      "id": "10-calendar-sync",
+      "name": "One-click calendar sync (RW.CAL-SYNC)",
+      "ok": true,
+      "seen": "https://calendar.google.com/calendar/render?cid=webcal%3A%2F%2Frawe-ceek.example%2Fapi%2Fcal%2Ff1.ics",
+      "shot": "10-calendar-sync.jpg"
+    },
+    {
+      "id": "11-notifications",
+      "name": "The notifications and their settings",
+      "ok": true,
+      "seen": "the notifications panel shows once signed in (demo has no sign-in)",
+      "shot": "11-notifications.jpg"
+    },
+    {
+      "id": "12-this-pc",
+      "name": "This PC: the local service, Fetch now",
+      "ok": true,
+      "seen": "This PC /  / AT1HUN664066059: runs this app's timed jobs (it holds the lease). / ",
+      "shot": "12-this-pc.jpg"
+    },
+    {
+      "id": "13-sign-in",
+      "name": "The sign-in",
+      "ok": true,
+      "seen": "FIREBASE IS NOT SET UP / VITE_FIREBASE_PROJECT_ID is not set (README, \"The Firebase project\"). The README's \"The first setup\" names the variables.",
+      "shot": "13-sign-in.jpg"
+    },
+    {
+      "id": "14-links",
+      "name": "Links to other sites open in a Chrome tab",
+      "ok": true,
+      "seen": "35 outside links, all target _blank with noopener",
+      "shot": "14-links.jpg"
+    }
+  ],
+  "errors": []
+}
