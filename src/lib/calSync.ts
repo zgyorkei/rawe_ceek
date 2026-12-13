@@ -69,7 +69,7 @@ let current: CalApp | null = null;
 
 function read(): CalApp {
   if (!current) {
-    let raw: string | null = null;
+    let raw: string | null;
     try {
       raw = typeof localStorage === 'undefined' ? null : localStorage.getItem(KEY);
     } catch {

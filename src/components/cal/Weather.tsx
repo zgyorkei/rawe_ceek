@@ -103,7 +103,7 @@ export function WeatherBlock({ round, day, sessions, now }: { round: Round; day:
 
 const credit = (
   <p className="wnote">
-    Hours are track time; shaded hours have a session; g is the gust. A model value for the circuit's grid cell, not a trackside sensor, and no
+    Hours are track time; shaded hours have a session; g is the gust. A model value for the circuit&rsquo;s grid cell, not a trackside sensor, and no
     asphalt temperature. Weather data by <ExternalLink href={CREDIT_URL}>Open-Meteo.com</ExternalLink>.
   </p>
 );

@@ -154,9 +154,9 @@ function ChampionBody({ view }: { view: ChampionView }) {
         </div>
       )}
       <p className="mut">
-        Points: races 25-18-15-12-10-8-6-4-2-1, sprints 8 to 1, no point for the fastest lap. Countback on equal points: the most wins, then 2nd places, then 3rd places, Grand Prix places only (the rule does not say whether a sprint win counts; Grand Prix places alone give Jolpica's order).
+        Points: races 25-18-15-12-10-8-6-4-2-1, sprints 8 to 1, no point for the fastest lap. Countback on equal points: the most wins, then 2nd places, then 3rd places, Grand Prix places only (the rule does not say whether a sprint win counts; Grand Prix places alone give Jolpica&rsquo;s order).
         {!view.complete && ' Some race results are not on this device yet, so the countback past the wins may miss places.'}
-        {' '}From the standings the PC's sync reads from Jolpica after every race. The words are templates over the numbers: no AI on Formula 1 content.
+        {' '}From the standings the PC&rsquo;s sync reads from Jolpica after every race. The words are templates over the numbers: no AI on Formula 1 content.
       </p>
     </>
   );
