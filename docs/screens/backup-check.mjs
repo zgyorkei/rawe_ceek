@@ -71,7 +71,7 @@ for (const [size, viewport, mobile] of /** @type {const} */ ([['pc', { width: 14
 
   // Export
   /** @type {string | null} */
-  let exported = null;
+  let exported;
   if (mobile) {
     const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Export settings' }).click()]);
     exported = fs.readFileSync(await download.path(), 'utf8');

@@ -71,12 +71,14 @@ export interface Weather {
 }
 
 const arr = (v: unknown): unknown[] => (Array.isArray(v) ? v : []);
+/** The API's reason as text: only from a string or a number, never an object's "[object Object]". */
+const reasonText = (v: unknown): string | null => (typeof v === 'string' || typeof v === 'number' ? String(v) : null);
 const numAt = (v: unknown[], i: number): number | null => (typeof v[i] === 'number' && Number.isFinite(v[i]) ? v[i] : null);
 
 /** An Open-Meteo answer as the popup reads it; throws on an error answer or a shape it does not know. */
 export function parseWeather(json: unknown, source: WeatherSource, fetchedAt: number): Weather {
   const o = (json ?? {}) as Record<string, unknown>;
-  if (o.error) throw new Error(`Open-Meteo: ${typeof o.reason === 'string' ? o.reason : 'error'}`);
+  if (o.error) throw new Error(`Open-Meteo: ${reasonText(o.reason) ?? 'error'}`);
   const h = (o.hourly ?? null) as Record<string, unknown> | null;
   if (!h || !Array.isArray(h.time)) throw new Error('Open-Meteo: no hourly block');
   const time = arr(h.time);
@@ -213,7 +215,8 @@ export async function loadWeather(
     const r = await (deps.fetch ?? fetch)(weatherUrl(o.lat, o.long, o.day, source, addDays(o.today, HORIZON_DAYS)), { signal: AbortSignal.timeout(15_000) });
     const json: unknown = await r.json().catch(() => null);
     if (!r.ok) {
-      const why = json && typeof json === 'object' && 'reason' in json && typeof json.reason === 'string' ? `: ${json.reason}` : '';
+      const reason = json && typeof json === 'object' && 'reason' in json ? reasonText(json.reason) : null;
+      const why = reason === null ? '' : `: ${reason}`;
       throw new Error(`Open-Meteo answered ${r.status}${why}`);
     }
     const weather = parseWeather(json, source, now);

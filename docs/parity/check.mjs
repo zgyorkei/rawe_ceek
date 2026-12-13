@@ -34,7 +34,8 @@ const results = [];
 /** @param {string} id @param {string} name @param {() => Promise<string>} run */
 async function check(id, name, run) {
   let ok = true;
-  let seen = '';
+  /** @type {string} */
+  let seen;
   try {
     seen = await run();
   } catch (e) {
