@@ -121,7 +121,7 @@ describe('the stored choice', () => {
     prefsStore.set({ theme: 'light' });
     expect(PREFS_KEY).toBe('rw.prefs.v1');
     const raw = store.get(PREFS_KEY) ?? null;
-    expect(JSON.parse(raw ?? '{}').theme).toBe('light');
+    expect((JSON.parse(raw ?? '{}') as { theme?: unknown }).theme).toBe('light');
     expect(parsePrefs(raw).theme).toBe('light');
     expect(parsePrefs(JSON.stringify({ theme: 'neon' })).theme).toBe('system');
     expect(parsePrefs(null).theme).toBe('system');

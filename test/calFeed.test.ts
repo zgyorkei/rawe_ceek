@@ -203,9 +203,9 @@ describe('the endpoint', () => {
 
   it('serves the feed for the calendar apps, kept 15 minutes by the CDN', async () => {
     const asked: string[] = [];
-    reader = () => async (series, year) => {
+    reader = () => (series, year) => {
       asked.push(`${series}/${year}`);
-      return series === 'f1' && year === 2026 ? f1([session('r24-race', 'race', '2026-12-06T13:00:00Z')]) : null;
+      return Promise.resolve(series === 'f1' && year === 2026 ? f1([session('r24-race', 'race', '2026-12-06T13:00:00Z')]) : null);
     };
     const r = await fetch(`${base}/api/cal/f1.ics`);
     expect(r.status).toBe(200);
@@ -217,17 +217,14 @@ describe('the endpoint', () => {
   });
 
   it('answers 503, never a short feed, when a season cannot be read', async () => {
-    reader = () => async (series) => {
-      if (series === 'wec') throw new Error('Firestore said no');
-      return null;
-    };
+    reader = () => (series) => (series === 'wec' ? Promise.reject(new Error('Firestore said no')) : Promise.resolve(null));
     const r = await fetch(`${base}/api/cal/all.ics`);
     expect(r.status).toBe(503);
     expect(r.headers.get('retry-after')).toBe('900');
   });
 
   it('answers 503, never an empty feed, when no season is found at all', async () => {
-    reader = () => async () => null;
+    reader = () => () => Promise.resolve(null);
     const r = await fetch(`${base}/api/cal/f1.ics`);
     expect(r.status).toBe(503);
     expect(r.headers.get('cache-control')).toBe('no-store');

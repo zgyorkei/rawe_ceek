@@ -48,7 +48,8 @@ function read(): Prefs {
 
 export const prefsStore = {
   now: read,
-  subscribe(listener: () => void) {
+  // an arrow property, not a method: it is handed to useSyncExternalStore and followTheme apart from the store
+  subscribe: (listener: () => void) => {
     listeners.add(listener);
     return () => listeners.delete(listener);
   },

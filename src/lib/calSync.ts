@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from 'react';
 import { SERIES_IDS, SERIES_NAMES, type SeriesId } from './ids';
+import { viteEnv } from './viteEnv';
 
 // RW.CAL-SYNC, the page's side: the one-click links that subscribe the user's own calendar to a series' feed (or to
 // all the series he shows), and the calendar app they open, picked once per device. The feeds are lib/cal/feed.ts;
@@ -39,7 +40,7 @@ const LOCAL = /^(localhost|127\.\d+\.\d+\.\d+|\[::1\])$/;
  * The address a calendar app on the internet can fetch the feed from: the site itself, or, when this page runs from
  * this PC (127.0.0.1, the dev server the desktop app opens by default), VITE_PUBLIC_ORIGIN. Null when there is none.
  */
-export function feedOrigin(loc: { origin: string; hostname: string }, configured: string | undefined = import.meta.env.VITE_PUBLIC_ORIGIN): string | null {
+export function feedOrigin(loc: { origin: string; hostname: string }, configured: string | undefined = viteEnv().VITE_PUBLIC_ORIGIN): string | null {
   const set = configured?.trim().replace(/\/+$/, '');
   if (set && /^https:\/\/[^/]+$/.test(set)) return set;
   if (LOCAL.test(loc.hostname)) return null;
@@ -83,7 +84,8 @@ function read(): CalApp {
 /** The app the buttons open, kept per device beside the other choices. */
 export const calAppStore = {
   now: read,
-  subscribe(listener: () => void) {
+  // an arrow property, not a method: it is handed to useSyncExternalStore apart from the store
+  subscribe: (listener: () => void) => {
     listeners.add(listener);
     return () => listeners.delete(listener);
   },

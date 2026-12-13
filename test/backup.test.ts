@@ -13,6 +13,14 @@ import { defaultNotificationSettings } from '../src/lib/notifySettings';
 // test/fixtures/backup.
 
 const fixture = (name: string) => fs.readFileSync(path.join(import.meta.dirname, 'fixtures/backup', name), 'utf8');
+/** good.json as the tests below read it: only the parts they reach into are named, the rest stays unknown. */
+interface RawBackup {
+  version: number;
+  notifications: { quietHours: Record<string, unknown>; [key: string]: unknown };
+  device: { prefs: { shown: Record<string, unknown>; [key: string]: unknown }; [key: string]: unknown };
+  [key: string]: unknown;
+}
+const goodFile = (): RawBackup => JSON.parse(fixture('good.json')) as RawBackup;
 const NOW = new Date('2026-12-12T08:30:00Z');
 const prefs: Prefs = { ...DEFAULT_PREFS, shown: { ...DEFAULT_PREFS.shown, f3: false }, view: 'month', theme: 'dark' };
 const notifications = defaultNotificationSettings('Europe/Budapest');
@@ -38,7 +46,7 @@ describe('the export', () => {
   });
 
   it('holds settings only: no key, token or credential, by key or by value', () => {
-    const json = JSON.parse(backupText(makeBackup({ prefs, calApp: 'google', notifications, now: NOW })));
+    const json = JSON.parse(backupText(makeBackup({ prefs, calApp: 'google', notifications, now: NOW }))) as { device: object; [key: string]: unknown };
     const keys = keyPaths(json);
     expect(keys.filter((k) => /key|token|secret|password|credential|auth|endpoint|p256dh|uid|email/i.test(k))).toEqual([]);
     expect(texts(json).filter((t) => /^(AIza|ya29\.|eyJ|sk-|-----BEGIN)|@/.test(t))).toEqual([]);
@@ -87,7 +95,7 @@ describe('the import', () => {
   });
 
   it('refuses other odd files: an old version, a list, a key hidden in the notification settings, a series it does not know', () => {
-    const good = JSON.parse(fixture('good.json'));
+    const good = goodFile();
     expect(readBackup(JSON.stringify({ ...good, version: 0 }))).toEqual({ ok: false, error: "The file's version 0 is not one this app reads." });
     expect(readBackup('[]')).toEqual({ ok: false, error: 'This is not a Rawe Ceek settings file.' });
     const hidden = { ...good, notifications: { ...good.notifications, quietHours: { ...good.notifications.quietHours, token: 'x' } } };
@@ -123,12 +131,12 @@ describe('the import', () => {
     // good.json was made before the setting: read as off, and the confirm list says so to a user who has it on
     const read = readBackup(fixture('good.json'));
     if (!read.ok) throw new Error(read.error);
-    expect('resultNames' in JSON.parse(fixture('good.json')).notifications).toBe(false);
+    expect('resultNames' in goodFile().notifications).toBe(false);
     expect(read.backup.notifications?.resultNames).toBe(false);
     const changes = changesOf({ prefs: read.backup.device.prefs, calApp: 'outlook', notifications: { ...read.backup.notifications!, resultNames: true } }, read.backup);
     expect(changes).toEqual([{ what: 'Name the winners in result notifications', from: 'on', to: 'off' }]);
-    const good = JSON.parse(fixture('good.json'));
-    const bad = { ...good, notifications: { ...good.notifications, resultNames: 'yes' } };
+    const good = goodFile();
+    const bad ={ ...good, notifications: { ...good.notifications, resultNames: 'yes' } };
     expect(readBackup(JSON.stringify(bad))).toEqual({ ok: false, error: 'notifications.resultNames holds a value the app cannot use.' });
   });
 

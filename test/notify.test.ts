@@ -288,23 +288,24 @@ describe('the record of what went', () => {
 /** Firestore in memory: the documents survive a new store over them, as a restart reads the same database. */
 function fakeStore(docs: Map<string, unknown>, log: string[] = []): NotifyStore {
   return {
-    settings: async () => docs.get('settings/notifications') ?? null,
-    season: async (series, year) => (docs.get(`series/${series}/seasons/${year}`) as SeasonDoc | undefined) ?? null,
-    result: async (series, year, id) => (docs.get(`series/${series}/seasons/${year}/results/${id}`) as ResultDoc | undefined) ?? null,
-    ledger: async () => docs.get('notifyState/ledger') ?? null,
-    saveLedger: async (l) => {
+    settings: () => Promise.resolve(docs.get('settings/notifications') ?? null),
+    season: (series, year) => Promise.resolve((docs.get(`series/${series}/seasons/${year}`) as SeasonDoc | undefined) ?? null),
+    result: (series, year, id) => Promise.resolve((docs.get(`series/${series}/seasons/${year}/results/${id}`) as ResultDoc | undefined) ?? null),
+    ledger: () => Promise.resolve(docs.get('notifyState/ledger') ?? null),
+    saveLedger: (l) => {
       log.push(`save ${l.sent.length}`);
       docs.set('notifyState/ledger', JSON.parse(JSON.stringify(l)) as Ledger);
+      return Promise.resolve();
     },
   };
 }
 
 function fakeSend(answer: (key: string) => SendSummary, log: string[] = []): NotifySend & { keys: string[] } {
   const keys: string[] = [];
-  const send = (async (n) => {
+  const send = ((n) => {
     keys.push(n.key);
     log.push(`send ${n.key}`);
-    return answer(n.key);
+    return Promise.resolve(answer(n.key));
   }) as NotifySend & { keys: string[] };
   send.keys = keys;
   return send;
@@ -376,9 +377,10 @@ describe('the push to the devices (pwa-kit/push/server, a fake push service)', (
     const keys = generateVapidKeys();
     const vapid = { ...keys, subject: 'mailto:owner@example.com' };
     const calls: { url: string; headers: Record<string, string> }[] = [];
-    const fakeFetch = (async (url: string | URL | Request, init?: RequestInit) => {
-      calls.push({ url: String(url), headers: init?.headers as Record<string, string> });
-      return new Response(null, { status: String(url).includes('apple') ? 410 : 201 });
+    const fakeFetch = ((url: string | URL | Request, init?: RequestInit) => {
+      const href = typeof url === 'string' ? url : url instanceof URL ? url.href : url.url;
+      calls.push({ url: href, headers: init?.headers as Record<string, string> });
+      return Promise.resolve(new Response(null, { status: href.includes('apple') ? 410 : 201 }));
     }) as typeof fetch;
     const send = pushSender(subs, vapid, fakeFetch);
     const r = await send({ key: 'k', kind: 'short', title: 'Formula 1 Race starts 14:00', body: 'in 52 min', tag: 'k', url: '/?day=2026-12-20', ttl: 3000, urgency: 'high', topic: 'short-abc' });

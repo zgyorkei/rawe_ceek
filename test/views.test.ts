@@ -272,10 +272,10 @@ describe('weather', () => {
     const storage = { getItem: (k: string) => store.get(k) ?? null, setItem: (k: string, v: string) => void store.set(k, v) };
     let calls = 0;
     let fail = false;
-    const fetchFn = (async () => {
+    const fetchFn = (() => {
       calls++;
-      if (fail) throw new Error('offline');
-      return new Response(JSON.stringify(answer), { status: 200 });
+      if (fail) return Promise.reject(new Error('offline'));
+      return Promise.resolve(new Response(JSON.stringify(answer), { status: 200 }));
     }) as typeof fetch;
     let t = Date.parse('2026-11-29T10:00:00Z');
     const deps = { fetch: fetchFn, store: storage, now: () => t };
@@ -301,10 +301,10 @@ describe('weather', () => {
   });
 
   it('says when the day is past the forecast and when the circuit has no point', async () => {
-    const fetchFn = (async () => { throw new Error('not called'); }) as typeof fetch;
+    const fetchFn = (() => Promise.reject(new Error('not called'))) as typeof fetch;
     expect(await loadWeather({ lat: 1, long: 1, day: '2027-01-15', today: '2026-11-27' }, { fetch: fetchFn, store: null })).toEqual({ state: 'far', firstDay: '2026-12-31' });
     expect(await loadWeather({ lat: null, long: null, day: '2026-11-29', today: '2026-11-27' }, { fetch: fetchFn, store: null })).toEqual({ state: 'no-place' });
-    const bad = (async () => new Response(JSON.stringify({ error: true, reason: 'Parameter end_date is out of allowed range' }), { status: 400 })) as typeof fetch;
+    const bad = (() => Promise.resolve(new Response(JSON.stringify({ error: true, reason: 'Parameter end_date is out of allowed range' }), { status: 400 }))) as typeof fetch;
     const r = await loadWeather({ lat: 1, long: 1, day: '2026-11-29', today: '2026-11-27' }, { fetch: bad, store: null });
     expect(r).toMatchObject({ state: 'failed', weather: null });
     expect(r.state === 'failed' && r.message).toMatch(/400: Parameter end_date/);

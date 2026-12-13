@@ -35,14 +35,22 @@ export function originOf(req: Request, env: NodeJS.ProcessEnv): string | null {
   return `${proto}://${host}`;
 }
 
+/** The answer for a feed that cannot be read: a 503, so a calendar app keeps the copy it has. */
+function unreadable(res: Response, e: unknown): void {
+  console.error('A calendar feed could not be read', e);
+  res.setHeader('Cache-Control', 'no-store');
+  res.setHeader('Retry-After', '900');
+  res.status(503).json({ error: 'The calendar could not be read just now; the app keeps the copy it has' });
+}
+
 export function registerCalendarRoute(
   app: Express,
   env: NodeJS.ProcessEnv = process.env,
   reader: () => SeasonReader | { missing: string[] } = () => seasonReaderFromEnvironment(env),
   now: () => number = Date.now,
 ): void {
-  app.get(CAL_ROUTE, async (req: Request, res: Response) => {
-    const feed = parseFeedRequest(String(req.params.file ?? ''), req.query as { series?: unknown; wec?: unknown });
+  const serve = async (req: Request, res: Response): Promise<void> => {
+    const feed = parseFeedRequest(String(req.params.file ?? ''), req.query);
     if (!feed) return void res.status(404).type('text/plain').send('No such calendar. Ask for <series>.ics or all.ics.');
     const read = reader();
     if ('missing' in read) {
@@ -60,10 +68,15 @@ export function registerCalendarRoute(
       res.setHeader('Cache-Control', FEED_CACHE);
       res.send(buildFeed({ req: feed, seasons, now: at, origin: originOf(req, env) }));
     } catch (e) {
-      console.error('A calendar feed could not be read', e);
-      res.setHeader('Cache-Control', 'no-store');
-      res.setHeader('Retry-After', '900');
-      res.status(503).json({ error: 'The calendar could not be read just now; the app keeps the copy it has' });
+      unreadable(res, e);
     }
+  };
+  // Express 4 ignores the promise a handler returns: handle it here, so a throw outside the try gets the same answer
+  // (when the response has not started) instead of an unhandled rejection
+  app.get(CAL_ROUTE, (req: Request, res: Response) => {
+    serve(req, res).catch((e: unknown) => {
+      if (res.headersSent) console.error('A calendar feed could not be read', e);
+      else unreadable(res, e);
+    });
   });
 }

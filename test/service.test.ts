@@ -377,7 +377,7 @@ describe("the tray's Fetch now", () => {
     click(TRAY_FETCH_NOW);
     await until(() => t.balloons.length === 1);
     expect(t.balloons[0]).toEqual([TRAY_TITLE, `Fetch now failed: ${FIREBASE_KEY_FILE_VARIABLE} is not set on this PC: nothing is written`]);
-    expect(t.entries[1]).toMatchObject({ text: expect.stringMatching(/^Last fetch \d{4}-\d\d-\d\d \d\d:\d\d: failed, 1 error\(s\)$/) });
+    expect(t.entries[1]).toMatchObject({ text: expect.stringMatching(/^Last fetch \d{4}-\d\d-\d\d \d\d:\d\d: failed, 1 error\(s\)$/) as string });
   });
 
   it('ignores entries that are not its own, and does nothing in a kit without a tray', () => {
@@ -406,16 +406,17 @@ describe("the tray's Fetch now", () => {
     expect(localTime('2026-11-27T16:30:00Z')).toMatch(/^2026-11-2[78] \d\d:\d\d$/);
   });
 
-  it("is set up by the service's start when the kit gives a tray, and the service starts without one", async () => {
+  it("is set up by the service's start when the kit gives a tray, and the service starts without one", () => {
     const ctx = (tray?: TrayMenu) => ({
       name: 'rawe-ceek-daily', app: 'rawe-ceek', kind: 'leased', machine: { id: 'pc', name: 'PC' },
       log: { info() {}, warn() {}, error() {} }, signal: signal(), dataDir: '.', daily() {}, every() {},
       ...(tray ? { tray } : {}),
     });
     const { t, tray } = fakeTray();
-    const running = await service.start(ctx(tray) as never);
+    // the service's start answers at once (it returns its routes, not a promise): the type says so, and tsc guards it
+    const running = service.start(ctx(tray) as never);
     expect(running?.http).toBeTypeOf('function');
     expect(t.entries.map((e) => ('id' in e ? e.id : 'sep'))).toEqual([TRAY_FETCH_NOW, TRAY_LAST]);
-    expect((await service.start(ctx() as never))?.http).toBeTypeOf('function');
+    expect(service.start(ctx() as never)?.http).toBeTypeOf('function');
   });
 });

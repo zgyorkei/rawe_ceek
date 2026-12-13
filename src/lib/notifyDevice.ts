@@ -3,13 +3,14 @@ import { browserPushDeps, currentSubscription, endPush, pushSupport, subscribePu
 import type { Db } from 'desktop-kit/sync';
 import { normaliseSettings, type NotificationSettings } from './notifySettings';
 import { notificationSettingsPath, pushSubscriptionPath } from './raceData';
+import { viteEnv } from './viteEnv';
 
 // RW.NOTIFY, the page's side: this device's push subscription (pwa-kit/push: permission is asked only when the owner
 // turns notifications on, never on load) kept in pushSubscriptions/{deviceId}, and the settings document. The sender
 // (lib/notify) reads both with its service account.
 
 /** The site's public VAPID key: a page setting (VITE_VAPID_PUBLIC_KEY), not a secret; the private half stays on Vercel. */
-export const vapidPublicKey = (): string => (import.meta.env.VITE_VAPID_PUBLIC_KEY ?? '').trim();
+export const vapidPublicKey = (): string => (viteEnv().VITE_VAPID_PUBLIC_KEY ?? '').trim();
 
 /** The device's zone, for the settings' default. */
 export const deviceZone = (): string => Intl.DateTimeFormat().resolvedOptions().timeZone || 'Europe/Budapest';

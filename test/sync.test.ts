@@ -382,10 +382,10 @@ describe('syncResults', () => {
       deps.warn?.('round 22, session r22-race, row 3 has no driver name: kept as "Unknown driver"');
       return calendar(season, deps);
     };
-    f1.source.results = async (_season, _round, session, deps) => {
-      if (session.id !== 'r22-fp1') return null;
+    f1.source.results = (_season, _round, session, deps) => {
+      if (session.id !== 'r22-fp1') return Promise.resolve(null);
       deps.warn?.('round 22, session r22-fp1, row 2 has no driver name: kept as "Unknown driver"');
-      return { state: 'provisional', fetchedAt: NOW.toISOString(), rows: rows('Unknown driver'), source: { name: 'fake', url: 'https://example.test/' } };
+      return Promise.resolve({ state: 'provisional', fetchedAt: NOW.toISOString(), rows: rows('Unknown driver'), source: { name: 'fake', url: 'https://example.test/' } });
     };
     const { store, deps } = setup([f1.source]);
     const cal = await syncCalendar(deps, [2026]);
