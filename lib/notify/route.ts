@@ -90,6 +90,14 @@ export function registerNotifyRoute(
       res.status(500).json({ error: 'The notification run failed' });
     }
   };
-  app.post(NOTIFY_ROUTE, run);
-  app.get(NOTIFY_ROUTE, run);
+  // Express 4 ignores the promise a handler returns: handle it here, so a throw outside the try gets the same 500
+  // (when the response has not started) instead of an unhandled rejection
+  const handle = (req: Request, res: Response): void => {
+    run(req, res).catch((e: unknown) => {
+      console.error('The notification run failed', e);
+      if (!res.headersSent) res.status(500).json({ error: 'The notification run failed' });
+    });
+  };
+  app.post(NOTIFY_ROUTE, handle);
+  app.get(NOTIFY_ROUTE, handle);
 }

@@ -1,7 +1,7 @@
 /// <reference types="vitest/config" />
 import react from '@vitejs/plugin-react';
 import path from 'node:path';
-import { defineConfig, type Plugin } from 'vite';
+import { defineConfig } from 'vite';
 import { pwa } from 'pwa-kit/vite';
 import { APP } from './app.config';
 import pwaConfig from './pwa.config';
@@ -13,7 +13,7 @@ export default defineConfig({
     react(),
     // the manifest, the head tags and dist/sw.js from pwa-kit (pwa.config.ts, src/sw.ts); the corner pictures (about
     // 2 MB, scripts/circuit-art.mjs) are decoration fetched when a day shows them, never precached
-    pwa({ config: pwaConfig, worker: path.resolve(import.meta.dirname, 'src/sw.ts'), skip: [/^corners\//] }) as unknown as Plugin,
+    pwa({ config: pwaConfig, worker: path.resolve(import.meta.dirname, 'src/sw.ts'), skip: [/^corners\//] }),
   ],
   // the app's fixed origin on this PC: http://127.0.0.1:<port>, never another port
   server: { host: '127.0.0.1', port: APP.port, strictPort: true },

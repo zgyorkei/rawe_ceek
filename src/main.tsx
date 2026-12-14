@@ -4,6 +4,8 @@ import { BrowserRouter } from 'react-router';
 import { install } from 'pwa-kit/install';
 import { registerServiceWorker, shouldRegister } from 'pwa-kit/update';
 import App from './App';
+import { prefsStore } from './lib/prefs';
+import { followTheme } from './lib/theme';
 import './styles.css';
 
 // Chrome's install event fires once, often before the page that offers the install is open: kept from the start.
@@ -16,6 +18,9 @@ if (shouldRegister({ prod: import.meta.env.PROD, mode: import.meta.env.MODE, sup
     registerServiceWorker(navigator.serviceWorker).catch((err) => console.warn('the service worker was not registered', err));
   });
 }
+
+// The theme: index.html set it before the first paint; from here it follows the choice and the system (src/lib/theme.ts).
+followTheme(window, { now: () => prefsStore.now().theme, subscribe: prefsStore.subscribe });
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

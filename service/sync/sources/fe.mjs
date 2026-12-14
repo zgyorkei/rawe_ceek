@@ -16,7 +16,7 @@
 
 import { circuitByKey, normalise } from '../circuits.mjs';
 import { ShapeError } from '../http.mjs';
-import { decodeEntities, num, roundSpan, sessionId, statusAt, textOf } from '../source.mjs';
+import { decodeEntities, namelessRow, num, roundSpan, sessionId, statusAt, textOf } from '../source.mjs';
 import { localToUtc } from '../time.mjs';
 
 /** @typedef {import('../source.mjs').Round} Round */
@@ -427,14 +427,15 @@ const joined = (cell) => cell.join(' ').trim();
  * One classified car of a results table. The name cell holds the driver's name, then his three letter code, then the
  * team. Races print the leader's time and the others' gap, "1 Lap", or, for a car not classified, a time and no
  * position: that is stored as "NC", not as a finish time. Qualifying and practice print the best lap.
+ * A car with no driver name is kept or left out by namelessRow.
  * @param {string[][]} cells @param {'result' | 'qualifying' | 'practice'} kind @param {string} at
- * @returns {ResultRow}
+ * @param {((message: string) => void) | undefined} warn @param {string} where the round and session, for the warning
+ * @returns {ResultRow | null}
  */
-function resultRow(cells, kind, at) {
+function resultRow(cells, kind, at, warn, where) {
   const need = kind === 'result' ? 6 : 4;
   if (cells.length < need) throw new ShapeError(SRC, `${at} has ${cells.length} cells, not ${need} or more`);
-  const name = cells[1][0];
-  if (!name) throw new ShapeError(SRC, `${at} has no driver name`);
+  const name = cells[1][0] ?? '';
   const code = cells[1][1] && /^[A-Z]{3}$/.test(cells[1][1]) ? cells[1][1] : null;
   const team = joined(cells[2]) || cells[1][2] || '';
   const position = rankOf(cells[0]);
@@ -448,18 +449,20 @@ function resultRow(cells, kind, at) {
   } else {
     row.timeOrGap = best;
   }
-  return row;
+  return name ? row : namelessRow(row, where ? `${where}, ${at}` : at, warn);
 }
 
 /**
  * The classification a results page shows: its rows, and which of the round's session tabs it is.
  * @param {string} html
+ * @param {{ warn?: (message: string) => void, where?: string }} [o] where a row kept or left out for want of a driver
+ *   name is said, and the round and session it is in
  * @returns {{ rows: ResultRow[], kind: 'result' | 'qualifying' | 'practice' | null }}
  */
-export function parseResultRows(html) {
+export function parseResultRows(html, o = {}) {
   for (const kind of /** @type {const} */ (['result', 'qualifying', 'practice'])) {
     const raw = rowsByTestId(html, `results-row-${kind}`);
-    if (raw.length > 0) return { rows: raw.map((cells, i) => resultRow(cells, kind, `${kind} row ${i + 1}`)), kind };
+    if (raw.length > 0) return { rows: raw.flatMap((cells, i) => resultRow(cells, kind, `${kind} row ${i + 1}`, o.warn, o.where ?? '') ?? []), kind };
   }
   return { rows: [], kind: null };
 }
@@ -595,7 +598,7 @@ export const source = {
       html = await readPage(url, deps);
       if (html === null) return null;
     }
-    const { rows } = parseResultRows(html);
+    const { rows } = parseResultRows(html, { warn: deps.warn, where: `round ${round.round}, session ${session.id}` });
     if (rows.length === 0) return null;
     return { state: 'provisional', fetchedAt: deps.now().toISOString(), rows, source: { name: NAME, url } };
   },

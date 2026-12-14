@@ -6,7 +6,7 @@ import type { AddressInfo } from 'node:net';
 import express from 'express';
 import { generateVapidKeys, memorySubscriptions } from 'pwa-kit/push/server';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { ledgerOf, isoWeek, plan, planResultReads, recorded, topicOf, wallClock, type Ledger, type PlanInput } from '../lib/notify/plan';
+import { ledgerOf, isoWeek, plan, planResultReads, recorded, topicOf, RESULT_NO_NAMES, wallClock, type Ledger, type PlanInput } from '../lib/notify/plan';
 import { authorised, depsFromEnvironment, pushSender, registerNotifyRoute, NOTIFY_ROUTE } from '../lib/notify/route';
 import { runNotify, yearsOf, type NotifySend, type NotifyStore, type SendSummary } from '../lib/notify/run';
 import { SESSION_KINDS } from '../src/lib/ids';
@@ -80,6 +80,7 @@ describe('the settings', () => {
     expect([d.leadLongMinutes, d.leadShortMinutes]).toEqual([1440, 60]);
     expect(d.sessionTypes).toEqual(SESSION_KINDS.filter((k) => k !== 'practice'));
     expect(d.quietHours.enabled).toBe(false);
+    expect(d.resultNames).toBe(false);
   });
 
   it('fall back to the defaults for anything missing or broken', () => {
@@ -89,6 +90,9 @@ describe('the settings', () => {
     expect(s.series.f1).toEqual({ week: true, long: true, short: false, result: true });
     expect(s.week).toEqual({ weekday: 1, time: '09:00' });
     expect(s.sessionTypes).toEqual(['race']);
+    expect(s.resultNames).toBe(false);
+    expect(normaliseSettings({ resultNames: true }).resultNames).toBe(true);
+    expect(normaliseSettings({ resultNames: 'yes' }).resultNames).toBe(false);
     expect(withSwitch(s, 'f2', 'result', false).series.f2?.result).toBe(false);
   });
 
@@ -240,13 +244,21 @@ describe('the results of a finished session', () => {
     expect(planResultReads({ now: race + 2 * HOUR, settings: settings((d) => withSwitch(d, 'f1', 'result', false)), seasons: [done], ledger: { sent: [] } })).toEqual([]);
   });
 
-  it('sends a result once it is in, the top three or the summary', () => {
+  it('sends a result once it is in, with no winner named by default', () => {
     const now = race + 2 * HOUR;
-    const p = plan(input(now, { seasons: [done], results: { 'f1/2026/r24-race': result('2026-12-20T15:00:00Z') } }));
+    const p = plan(input(now, { seasons: [done], results: { 'f1/2026/r24-race': result('2026-12-20T15:00:00Z', 'Leclerc wins from Norris') } }));
     expect(p.notices).toHaveLength(1);
     expect(p.notices[0].title).toBe('Formula 1 Race: results');
+    expect(p.notices[0].body).toBe(`Abu Dhabi Grand Prix. ${RESULT_NO_NAMES}`);
+    expect(p.notices[0].body).not.toMatch(/Leclerc|Norris|Piastri/);
+  });
+
+  it('names the winners when the settings ask for them: the top three or the summary', () => {
+    const now = race + 2 * HOUR;
+    const names = settings((d) => ({ ...d, resultNames: true }));
+    const p = plan(input(now, { settings: names, seasons: [done], results: { 'f1/2026/r24-race': result('2026-12-20T15:00:00Z') } }));
     expect(p.notices[0].body).toBe('Abu Dhabi Grand Prix. 1. Charles Leclerc (Ferrari), 2. Lando Norris (McLaren), 3. Oscar Piastri (McLaren)');
-    const s = plan(input(now, { seasons: [done], results: { 'f1/2026/r24-race': result('2026-12-20T15:00:00Z', 'Leclerc wins from Norris') } }));
+    const s = plan(input(now, { settings: names, seasons: [done], results: { 'f1/2026/r24-race': result('2026-12-20T15:00:00Z', 'Leclerc wins from Norris') } }));
     expect(s.notices[0].body).toBe('Abu Dhabi Grand Prix. Leclerc wins from Norris');
   });
 
@@ -276,23 +288,24 @@ describe('the record of what went', () => {
 /** Firestore in memory: the documents survive a new store over them, as a restart reads the same database. */
 function fakeStore(docs: Map<string, unknown>, log: string[] = []): NotifyStore {
   return {
-    settings: async () => docs.get('settings/notifications') ?? null,
-    season: async (series, year) => (docs.get(`series/${series}/seasons/${year}`) as SeasonDoc | undefined) ?? null,
-    result: async (series, year, id) => (docs.get(`series/${series}/seasons/${year}/results/${id}`) as ResultDoc | undefined) ?? null,
-    ledger: async () => docs.get('notifyState/ledger') ?? null,
-    saveLedger: async (l) => {
+    settings: () => Promise.resolve(docs.get('settings/notifications') ?? null),
+    season: (series, year) => Promise.resolve((docs.get(`series/${series}/seasons/${year}`) as SeasonDoc | undefined) ?? null),
+    result: (series, year, id) => Promise.resolve((docs.get(`series/${series}/seasons/${year}/results/${id}`) as ResultDoc | undefined) ?? null),
+    ledger: () => Promise.resolve(docs.get('notifyState/ledger') ?? null),
+    saveLedger: (l) => {
       log.push(`save ${l.sent.length}`);
       docs.set('notifyState/ledger', JSON.parse(JSON.stringify(l)) as Ledger);
+      return Promise.resolve();
     },
   };
 }
 
 function fakeSend(answer: (key: string) => SendSummary, log: string[] = []): NotifySend & { keys: string[] } {
   const keys: string[] = [];
-  const send = (async (n) => {
+  const send = ((n) => {
     keys.push(n.key);
     log.push(`send ${n.key}`);
-    return answer(n.key);
+    return Promise.resolve(answer(n.key));
   }) as NotifySend & { keys: string[] };
   send.keys = keys;
   return send;
@@ -364,9 +377,10 @@ describe('the push to the devices (pwa-kit/push/server, a fake push service)', (
     const keys = generateVapidKeys();
     const vapid = { ...keys, subject: 'mailto:owner@example.com' };
     const calls: { url: string; headers: Record<string, string> }[] = [];
-    const fakeFetch = (async (url: string | URL | Request, init?: RequestInit) => {
-      calls.push({ url: String(url), headers: init?.headers as Record<string, string> });
-      return new Response(null, { status: String(url).includes('apple') ? 410 : 201 });
+    const fakeFetch = ((url: string | URL | Request, init?: RequestInit) => {
+      const href = typeof url === 'string' ? url : url instanceof URL ? url.href : url.url;
+      calls.push({ url: href, headers: init?.headers as Record<string, string> });
+      return Promise.resolve(new Response(null, { status: href.includes('apple') ? 410 : 201 }));
     }) as typeof fetch;
     const send = pushSender(subs, vapid, fakeFetch);
     const r = await send({ key: 'k', kind: 'short', title: 'Formula 1 Race starts 14:00', body: 'in 52 min', tag: 'k', url: '/?day=2026-12-20', ttl: 3000, urgency: 'high', topic: 'short-abc' });

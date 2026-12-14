@@ -21,9 +21,30 @@ import { localDateOf } from './time.mjs';
  */
 
 /**
- * What a source's calls get: the polite getter, the clock, and (the WEC only, when the user set a key) the AI repair.
- * @typedef {{ get: Get, now: () => Date, repair?: Repair }} SourceDeps
+ * What a source's calls get: the polite getter, the clock, (the WEC only, when the user set a key) the AI repair, and where
+ * to say what the sync lists as a warning, not an error: a row the source kept or left out (RW.SYNC.F2-RESULT-NO-NAME).
+ * @typedef {{ get: Get, now: () => Date, repair?: Repair, warn?: (message: string) => void }} SourceDeps
  */
+
+/** The name a result row is kept under when its source names no driver (RW.SYNC.F2-RESULT-NO-NAME). */
+export const UNKNOWN_DRIVER = 'Unknown driver';
+
+/**
+ * A result row its source gives no driver name for. It is kept as "Unknown driver" while it still has a position or a
+ * car number, else left out (null); either way the sync lists it as a warning, and the rest of the series is written:
+ * one such row no longer stops a series' calendar or results (it did, F2, 12 Dec 2026).
+ * @param {ResultRow} row its driverName empty @param {string} where the session and the row, for the warning
+ * @param {((message: string) => void) | undefined} warn
+ * @returns {ResultRow | null}
+ */
+export function namelessRow(row, where, warn) {
+  if (row.position !== null || row.carNumber) {
+    warn?.(`${where} has no driver name: kept as "${UNKNOWN_DRIVER}"`);
+    return { ...row, driverName: UNKNOWN_DRIVER };
+  }
+  warn?.(`${where} has no driver name, position or car number: left out`);
+  return null;
+}
 
 /**
  * A series' source.

@@ -1,0 +1,250 @@
+{
+  "at": "2026-12-12T07:35:43.796Z",
+  "results": [
+    {
+      "size": "pc",
+      "what": "Export on a PC goes through the save dialog, named by the day",
+      "ok": true,
+      "detail": "rawe-ceek-settings-2026-12-12.json"
+    },
+    {
+      "size": "pc",
+      "what": "the exported file reads back whole",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "size": "pc",
+      "what": "the exported file holds no key, token or credential",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "size": "pc",
+      "what": "Export says the file was saved",
+      "ok": true,
+      "detail": "Saved rawe-ceek-settings-2026-12-12.json (sign in under Series to include the notification settings)."
+    },
+    {
+      "size": "pc",
+      "what": "bad-value.json is refused with its reason",
+      "ok": true,
+      "detail": "Not imported: device.prefs.view is not auto, month, weekend or list."
+    },
+    {
+      "size": "pc",
+      "what": "bad-value.json asks nothing and changes nothing",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "size": "pc",
+      "what": "unknown-key.json is refused with its reason",
+      "ok": true,
+      "detail": "Not imported: The file has unknown keys: apiKey."
+    },
+    {
+      "size": "pc",
+      "what": "unknown-key.json asks nothing and changes nothing",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "size": "pc",
+      "what": "not-json.json is refused with its reason",
+      "ok": true,
+      "detail": "Not imported: The file is not JSON."
+    },
+    {
+      "size": "pc",
+      "what": "not-json.json asks nothing and changes nothing",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "size": "pc",
+      "what": "Import shows what it changes",
+      "ok": true,
+      "detail": "7 rows"
+    },
+    {
+      "size": "pc",
+      "what": "signed out, the notification settings wait for a sign-in",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "size": "pc",
+      "what": "no sideways scroll",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "size": "pc",
+      "what": "Apply stores the choices",
+      "ok": true,
+      "detail": "{\"prefs\":{\"shown\":{\"f1\":true,\"f2\":true,\"f3\":false,\"f1academy\":true,\"wec\":true,\"fe\":false},\"wecClass\":\"lmgt3\",\"hideWinners\":true,\"view\":\"list\",\"menuOpen\":false,\"theme\":\"light\"},\"calApp\":\"outlook\",\"theme\":\"light\"}"
+    },
+    {
+      "size": "pc",
+      "what": "Apply turns the light theme on at once",
+      "ok": true,
+      "detail": "light"
+    },
+    {
+      "size": "pc",
+      "what": "Apply says the notification settings were left for a sign-in",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "size": "pc",
+      "what": "a reload keeps the imported choices",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "size": "phone",
+      "what": "Export on the phone is a download named by the day",
+      "ok": true,
+      "detail": "rawe-ceek-settings-2026-12-12.json"
+    },
+    {
+      "size": "phone",
+      "what": "the exported file reads back whole",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "size": "phone",
+      "what": "the exported file holds no key, token or credential",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "size": "phone",
+      "what": "Export says the file was saved",
+      "ok": true,
+      "detail": "Saved rawe-ceek-settings-2026-12-12.json (sign in under Series to include the notification settings)."
+    },
+    {
+      "size": "phone",
+      "what": "bad-value.json is refused with its reason",
+      "ok": true,
+      "detail": "Not imported: device.prefs.view is not auto, month, weekend or list."
+    },
+    {
+      "size": "phone",
+      "what": "bad-value.json asks nothing and changes nothing",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "size": "phone",
+      "what": "unknown-key.json is refused with its reason",
+      "ok": true,
+      "detail": "Not imported: The file has unknown keys: apiKey."
+    },
+    {
+      "size": "phone",
+      "what": "unknown-key.json asks nothing and changes nothing",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "size": "phone",
+      "what": "not-json.json is refused with its reason",
+      "ok": true,
+      "detail": "Not imported: The file is not JSON."
+    },
+    {
+      "size": "phone",
+      "what": "not-json.json asks nothing and changes nothing",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "size": "phone",
+      "what": "Import shows what it changes",
+      "ok": true,
+      "detail": "7 rows"
+    },
+    {
+      "size": "phone",
+      "what": "signed out, the notification settings wait for a sign-in",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "size": "phone",
+      "what": "no sideways scroll",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "size": "phone",
+      "what": "Apply stores the choices",
+      "ok": true,
+      "detail": "{\"prefs\":{\"shown\":{\"f1\":true,\"f2\":true,\"f3\":false,\"f1academy\":true,\"wec\":true,\"fe\":false},\"wecClass\":\"lmgt3\",\"hideWinners\":true,\"view\":\"list\",\"menuOpen\":false,\"theme\":\"light\"},\"calApp\":\"outlook\",\"theme\":\"light\"}"
+    },
+    {
+      "size": "phone",
+      "what": "Apply turns the light theme on at once",
+      "ok": true,
+      "detail": "light"
+    },
+    {
+      "size": "phone",
+      "what": "Apply says the notification settings were left for a sign-in",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "size": "phone",
+      "what": "a reload keeps the imported choices",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "size": "both",
+      "what": "no page or console errors",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "shots": [
+    {
+      "file": "pc-export.jpg",
+      "what": "pc: Your settings on the About page, after Export"
+    },
+    {
+      "file": "pc-refused.jpg",
+      "what": "pc: a file that is not one, refused with its reason"
+    },
+    {
+      "file": "pc-confirm.jpg",
+      "what": "pc: Import settings with good.json: what it changes, before Apply"
+    },
+    {
+      "file": "pc-applied.jpg",
+      "what": "pc: after Apply, in the light theme the file chose"
+    },
+    {
+      "file": "phone-export.jpg",
+      "what": "phone: Your settings on the About page, after Export"
+    },
+    {
+      "file": "phone-refused.jpg",
+      "what": "phone: a file that is not one, refused with its reason"
+    },
+    {
+      "file": "phone-confirm.jpg",
+      "what": "phone: Import settings with good.json: what it changes, before Apply"
+    },
+    {
+      "file": "phone-applied.jpg",
+      "what": "phone: after Apply, in the light theme the file chose"
+    }
+  ],
+  "errors": []
+}

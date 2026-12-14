@@ -279,6 +279,67 @@ describe('F2 and F3 results', () => {
     expect(doc?.rows[0]).toMatchObject({ position: 1, carNumber: '8', driverName: 'Tuukka Taponen', team: 'MP Motorsport', points: 26 });
   });
 
+  // RW.SYNC.F2-RESULT-NO-NAME: one result row with no driver name stopped F2's whole calendar (12 Dec 2026). The page
+  // holds its rows as JSON inside a script's string, so each quote in it is written \" (in a TS string: \\").
+  const TSOLOV = 'driverFirstName\\":\\"Nikola\\",\\"driverLastName\\":\\"Tsolov\\",\\"driverShortName\\":\\"N. Tsolov\\"';
+  const CAMARA =
+    'racingNumber\\":\\"1\\",\\"constructorSeasonName\\":null,\\"driverId\\":1206,\\"driverFirstName\\":\\"Rafael\\",\\"driverLastName\\":\\"Camara\\",\\"driverShortName\\":\\"R. Camara\\"';
+  const MONACO = `${F2}/en/racing/2026/monte-carlo`;
+
+  /** The fixtures with Monaco's page edited, and the warnings the source says. */
+  const withMonaco = (text: string) => {
+    const warnings: string[] = [];
+    const deps = { ...fake({ [MONACO]: { status: 200, text } }).deps, warn: (m: string) => warnings.push(m) };
+    return { deps, warnings };
+  };
+
+  it('keeps a winner with no driver name as "Unknown driver": the calendar, the other rows and one warning', async () => {
+    const page = fixture('f2/monte-carlo.html');
+    expect(page).toContain(TSOLOV);
+    const { deps, warnings } = withMonaco(page.replace(TSOLOV, 'driverFirstName\\":\\"\\",\\"driverLastName\\":null,\\"driverShortName\\":\\"\\"'));
+
+    const rounds = (await f2Source.calendar(2026, deps)) ?? [];
+    expect(rounds.map((r) => r.round)).toEqual([4, 13, 14]);
+    expect(warnings).toEqual(['round 4, session r4-feature, row 1 has no driver name: kept as "Unknown driver"']);
+
+    warnings.length = 0;
+    const doc = await f2Source.results(2026, rounds[0], sessionOf(rounds[0], 'r4-feature'), deps);
+    expect(doc?.rows).toHaveLength(6);
+    expect(doc?.rows[0]).toEqual({
+      position: 1,
+      carNumber: '6',
+      driverCode: 'TSO',
+      driverName: 'Unknown driver',
+      team: 'Campos Racing',
+      timeOrGap: '1:0:19.442',
+      points: 26,
+      laps: 42,
+    });
+    expect(doc?.rows[1]).toMatchObject({ position: 2, driverName: 'Alexander Dunne' });
+    expect(warnings).toHaveLength(1);
+  });
+
+  it('leaves out a car with no driver name, position or car number, and says so', async () => {
+    const page = fixture('f2/monte-carlo.html');
+    expect(page).toContain(CAMARA);
+    const { deps, warnings } = withMonaco(page.replace(CAMARA, 'racingNumber\\":\\"\\",\\"driverFirstName\\":\\"\\",\\"driverLastName\\":\\"\\"'));
+    const monaco = ((await f2Source.calendar(2026, deps)) ?? [])[0];
+    warnings.length = 0;
+    const doc = await f2Source.results(2026, monaco, sessionOf(monaco, 'r4-feature'), deps);
+    expect(doc?.rows).toHaveLength(5);
+    expect(doc?.rows.map((r) => r.driverName)).not.toContain('Rafael Camara');
+    expect(warnings).toEqual(['round 4, session r4-feature, row 6 has no driver name, position or car number: left out']);
+  });
+
+  it('still throws a ShapeError for a result row that is not an object', async () => {
+    const page = fixture('f2/monte-carlo.html');
+    const list = '\\"results\\":[';
+    const at = page.indexOf(list) + list.length;
+    expect(page.slice(at, at + 1)).toBe('{');
+    const { deps } = withMonaco(`${page.slice(0, at)}7,${page.slice(at)}`);
+    await expect(f2Source.calendar(2026, deps)).rejects.toBeInstanceOf(ShapeError);
+  });
+
   it('answers null when the round page is gone', async () => {
     const { deps } = fake();
     const lusail = ((await f2Source.calendar(2026, deps)) ?? [])[1];

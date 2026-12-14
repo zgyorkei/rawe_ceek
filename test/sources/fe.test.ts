@@ -359,6 +359,26 @@ describe('Formula E results', () => {
     await expect(source.results(2027, miami, asSession(miami, 'r3-q', 'qualifying'), deps)).rejects.toBeInstanceOf(ShapeError);
   });
 
+  it('keeps a car with an empty name cell as "Unknown driver": the calendar, the other rows and one warning (RW.SYNC.F2-RESULT-NO-NAME)', async () => {
+    const blank = (t: string) => {
+      const at = t.indexOf('Taylor Barnard');
+      const start = t.lastIndexOf('<th', at);
+      const end = t.indexOf('</th>', at);
+      expect(start).toBeGreaterThan(0);
+      return `${t.slice(0, start)}<th scope="row"></th>${t.slice(end + '</th>'.length)}`;
+    };
+    const warnings: string[] = [];
+    const deps = { ...fake({ [SEASON_URL]: page('results-race-london.html', blank) }).deps, warn: (m: string) => warnings.push(m) };
+    const rounds = (await source.calendar(2027, deps)) ?? [];
+    expect(rounds).toHaveLength(21);
+    const madrid = rounds[16];
+    const doc = await source.results(2027, madrid, sessionOf(madrid, 'r17-race'), deps);
+    expect(doc?.rows).toHaveLength(8);
+    expect(doc?.rows[0]).toEqual({ position: 1, driverName: 'Unknown driver', team: 'DS PENSKE', timeOrGap: '42:19.363', points: 25 });
+    expect(doc?.rows[1]).toMatchObject({ position: 2, driverName: 'Nyck De Vries' });
+    expect(warnings).toEqual(['round 17, session r17-race, result row 1 has no driver name: kept as "Unknown driver"']);
+  });
+
   it('throws a ShapeError for a result row that is too short', () => {
     const full = fixture('results-race-london.html');
     const tail = '<td>6</td><td>42:19.363</td><td>25</td><td>25</td></tr>';

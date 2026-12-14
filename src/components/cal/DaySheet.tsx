@@ -37,7 +37,7 @@ export function DaySheet({ day, items, weekend, meta, onClose, onDay }: { day: s
       <div className="pbody">
         <section className="prog">
           <h3>Program</h3>
-          <p className="clk">Your time ({zoneName(viewerZone)}) big, the track's time small.</p>
+          <p className="clk">Your time ({zoneName(viewerZone)}) big, the track&rsquo;s time small.</p>
           {items.length === 0 && <p className="empty">No session of the shown series on this day.</p>}
           {items.map((item) => (
             <div key={`${item.series}-${item.round.round}`} className={`ps ser-${item.series}`} style={seriesStyle(item.series)}>

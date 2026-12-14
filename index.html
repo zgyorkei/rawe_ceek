@@ -5,6 +5,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
     <title>Rawe Ceek</title>
+    <script>
+      // The theme before the first paint (RW.THEME.LIGHT.MAKE): the choice kept on this device (src/lib/prefs.ts,
+      // rw.prefs.v1), else the system's setting; dark without one. src/lib/theme.ts keeps it in step after the load.
+      (function () {
+        var choice = 'system';
+        try {
+          var p = JSON.parse(localStorage.getItem('rw.prefs.v1') || '{}');
+          if (p && (p.theme === 'light' || p.theme === 'dark')) choice = p.theme;
+        } catch (e) {}
+        var light = choice === 'system' ? !!(window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches) : choice === 'light';
+        document.documentElement.dataset.theme = light ? 'light' : 'dark';
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

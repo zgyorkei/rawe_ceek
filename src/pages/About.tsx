@@ -1,11 +1,13 @@
 import ExternalLink from '../components/ExternalLink';
 import { InstallButton } from '../components/StatusLines';
+import SettingsBackup from '../components/SettingsBackup';
 import { allCredits, pictureCredit } from '../lib/circuitArt';
 import { CREDIT_URL } from '../lib/weather';
 import { APP } from '../../app.config';
 
 // About: what the app is, the install, and the notices for what it shows (RW.RESEARCH 4.10): the outlines, the flags,
-// the corner pictures (one line each, from the record scripts/circuit-art.mjs stored), the weather.
+// the corner pictures (one line each, from the record scripts/circuit-art.mjs stored), the weather. RW.BACKUP: the user's own
+// settings, exported to a file and imported from one (components/SettingsBackup.tsx).
 
 export default function About() {
   const credits = allCredits();
@@ -20,8 +22,9 @@ export default function About() {
       <InstallButton />
       <h2>Notifications</h2>
       <p>
-        The week ahead on Monday at 09:00, a reminder 1 day and 1 hour before each session, and a finished session&rsquo;s results. Turn them on under
-        Series, on each device that should get them; which series and kinds go is chosen there too, for every device at once.
+        The week ahead on Monday at 09:00, a reminder 1 day and 1 hour before each session, and a finished session&rsquo;s results (with no winner
+        named unless you turn that on, as the calendar hides winners by default). Turn them on under Series, on each device that should get them;
+        which series and kinds go is chosen there too, for every device at once.
       </p>
       <ul className="install-steps">
         <li>Android and a PC: open the app in Chrome, go to Series and tap Turn on on this device; Chrome asks once.</li>
@@ -35,6 +38,7 @@ export default function About() {
         Unofficial private fan app, not affiliated with or endorsed by Formula 1, the FIA, Ferrari, the LEGO Group, any
         circuit, team, driver or series. Their marks belong to their owners; the app shows no logo or wordmark.
       </p>
+      <SettingsBackup />
       <h2>Credits</h2>
       <ul className="credits">
         <li>
@@ -42,7 +46,11 @@ export default function About() {
           <ExternalLink href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</ExternalLink>, SVG assets by Jules Roy; recoloured and resized
           for this app.
         </li>
-        {credits.outlines.filter((o) => !o.startsWith('F1DB')).map((o) => <li key={o}>Le Mans outline (2002 layout): {o}.</li>)}
+        {credits.outlines.map(({ key, name, outline }) => (
+          <li key={key}>
+            {name} outline ({outline.layout}): <ExternalLink href={outline.page}>{outline.source}</ExternalLink>, recoloured.
+          </li>
+        ))}
         <li>
           Flags: <ExternalLink href="https://github.com/lipis/flag-icons">flag-icons</ExternalLink>, Copyright (c) 2013 Panayiotis Lipiridis, MIT License
           (the text ships in /flags/LICENSE.txt).

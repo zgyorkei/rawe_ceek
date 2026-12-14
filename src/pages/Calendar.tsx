@@ -117,9 +117,9 @@ export default function Calendar() {
   const toggleMenu = () => (wide ? prefsStore.set((p) => ({ menuOpen: !p.menuOpen })) : setDrawer((d) => !d));
 
   let body: React.ReactNode;
-  if (data.state === 'no-firebase') body = <Notice title="Firebase is not set up">{data.problem}. The README's "The first setup" names the variables.</Notice>;
+  if (data.state === 'no-firebase') body = <Notice title="Firebase is not set up">{data.problem}. The README&rsquo;s &ldquo;The first setup&rdquo; names the variables.</Notice>;
   else if (data.state === 'signed-out') body = <Notice title="Sign in to read the calendar"><button type="button" className="pbtn" onClick={() => data.signIn?.()}>Sign in with Google</button>{data.problem && <p role="alert">{data.problem}</p>}</Notice>;
-  else if (data.state === 'loading') body = <Notice title="Reading the calendar">The data comes from Firestore; offline, from this device's copy.</Notice>;
+  else if (data.state === 'loading') body = <Notice title="Reading the calendar">The data comes from Firestore; offline, from this device&rsquo;s copy.</Notice>;
   else if (data.state === 'error') body = <Notice title="The calendar could not be read">{data.problem}</Notice>;
   else if (!data.seasons.length) body = <Notice title="No race data yet">The desktop service has not synced yet: This PC has its Fetch now.</Notice>;
   else if (view === 'list') body = <ListView weekends={weekends} today={today} />;

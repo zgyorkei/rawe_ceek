@@ -518,7 +518,7 @@ export function championView(input: ChampionInput): ChampionView {
       state: 'final',
       place: myPlace,
       headline: `${year} final: ${surname(leader.name)} champion; ${meLine.replace(/\.$/, '')}`,
-      lines: [hist.clinchedAt ? `${surname(leader.name)} made it sure at the ${hist.clinchedAt.event} (round ${hist.clinchedAt.round}, ${shortDate(hist.clinchedAt.date)}).` : `${surname(leader.name)} won the title with ${leader.points} points.`, ...(p ? [`Next: ${p.text}`] : [])],
+      lines: [hist.clinchedAt && hist.complete ? `${surname(leader.name)} made it sure at the ${hist.clinchedAt.event} (round ${hist.clinchedAt.round}, ${shortDate(hist.clinchedAt.date)}).` : `${surname(leader.name)} won the title with ${leader.points} points.`, ...(p ? [`Next: ${p.text}`] : [])],
       preview: p,
     };
   }

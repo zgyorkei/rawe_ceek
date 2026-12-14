@@ -20,6 +20,7 @@ import {
   weekendsOf,
 } from '../src/lib/calendar';
 import { CIRCUIT_ART, allCredits, artOf, placeOf } from '../src/lib/circuitArt';
+import { trackOf } from '../scripts/circuit-art.mjs';
 import { parsePrefs } from '../src/lib/prefs';
 import type { SeasonDoc, Session } from '../src/lib/raceData';
 import { addDays, addMonths, clocks, daysBetween, fmtDay, fmtRange, monthGrid, shiftLabel, todayIn, weekdayOf, zoneName, zoned } from '../src/lib/time';
@@ -222,6 +223,9 @@ describe('weather', () => {
     expect(url.searchParams.get('start_date')).toBe('2026-11-29');
     // the next day too: a night session past the circuit's midnight keeps its hours
     expect(url.searchParams.get('end_date')).toBe('2026-11-30');
+    // but not past the forecast's last day, which Open-Meteo refuses with a 400
+    expect(new URL(weatherUrl(25.49, 51.4542, '2026-12-12', 'forecast', '2026-12-12')).searchParams.get('end_date')).toBe('2026-12-12');
+    expect(new URL(weatherUrl(25.49, 51.4542, '2026-12-11', 'forecast', '2026-12-12')).searchParams.get('end_date')).toBe('2026-12-12');
     expect(url.searchParams.get('timezone')).toBe('auto');
     expect(url.searchParams.get('timeformat')).toBe('unixtime');
     expect(url.searchParams.get('hourly')).toContain('wind_gusts_10m');
@@ -268,10 +272,10 @@ describe('weather', () => {
     const storage = { getItem: (k: string) => store.get(k) ?? null, setItem: (k: string, v: string) => void store.set(k, v) };
     let calls = 0;
     let fail = false;
-    const fetchFn = (async () => {
+    const fetchFn = (() => {
       calls++;
-      if (fail) throw new Error('offline');
-      return new Response(JSON.stringify(answer), { status: 200 });
+      if (fail) return Promise.reject(new Error('offline'));
+      return Promise.resolve(new Response(JSON.stringify(answer), { status: 200 }));
     }) as typeof fetch;
     let t = Date.parse('2026-11-29T10:00:00Z');
     const deps = { fetch: fetchFn, store: storage, now: () => t };
@@ -297,10 +301,10 @@ describe('weather', () => {
   });
 
   it('says when the day is past the forecast and when the circuit has no point', async () => {
-    const fetchFn = (async () => { throw new Error('not called'); }) as typeof fetch;
+    const fetchFn = (() => Promise.reject(new Error('not called'))) as typeof fetch;
     expect(await loadWeather({ lat: 1, long: 1, day: '2027-01-15', today: '2026-11-27' }, { fetch: fetchFn, store: null })).toEqual({ state: 'far', firstDay: '2026-12-31' });
     expect(await loadWeather({ lat: null, long: null, day: '2026-11-29', today: '2026-11-27' }, { fetch: fetchFn, store: null })).toEqual({ state: 'no-place' });
-    const bad = (async () => new Response(JSON.stringify({ error: true, reason: 'Parameter end_date is out of allowed range' }), { status: 400 })) as typeof fetch;
+    const bad = (() => Promise.resolve(new Response(JSON.stringify({ error: true, reason: 'Parameter end_date is out of allowed range' }), { status: 400 }))) as typeof fetch;
     const r = await loadWeather({ lat: 1, long: 1, day: '2026-11-29', today: '2026-11-27' }, { fetch: bad, store: null });
     expect(r).toMatchObject({ state: 'failed', weather: null });
     expect(r.state === 'failed' && r.message).toMatch(/400: Parameter end_date/);
@@ -337,7 +341,7 @@ describe('circuit art', () => {
       expect(a.outline.source, k).toMatch(/F1DB|Commons/);
       expect(a.outline.page, k).toMatch(/^https:\/\//);
     }
-    expect(Object.values(CIRCUIT_ART).filter((a) => a.outline)).toHaveLength(30);
+    expect(Object.values(CIRCUIT_ART).filter((a) => a.outline)).toHaveLength(36);
   });
 
   it('shows a picture only for an approved corner, under a free licence, with its file and credit', () => {
@@ -352,7 +356,7 @@ describe('circuit art', () => {
       expect(a.picture.src, k).toBe(`/corners/${k}.jpg`);
       expect(fs.existsSync(path.join(root, 'public', a.picture.src)), k).toBe(true);
     }
-    expect(allCredits().pictures).toHaveLength(12);
+    expect(allCredits().pictures).toHaveLength(19);
   });
 
   it('names the Hungaroring corner as the user answered it, and no corner waits on an answer any more', () => {
@@ -363,6 +367,36 @@ describe('circuit art', () => {
     // No Commons file shows Turn 14 clear of cars, boards and faces: the outline stands alone
     expect(hungaroring.picture).toBeNull();
     for (const [k, a] of Object.entries(CIRCUIT_ART)) expect(a.corner ?? '', k).not.toMatch(/to be confirmed/);
+  });
+
+  it('draws Formula E\'s venues of their own as the user picked them on RW.VIEWS.FE-ART', () => {
+    // The user\'s answers, 12 Dec 2026: an outline for six venues (Tokyo none), a corner picture for three
+    const outlines = { anhembi: 'Anhembi.svg', sanya: 'Sanya_Street_Circuit_2019.svg', tempelhof: 'Berlin_Tempelhof_2020_circuit.svg', jarama: 'Circuito_Permanente_del_Jarama.svg', brands_hatch: 'Brands_Hatch_2003.svg', miami_ia: 'Homestead-Miami_Speedway_track_map--Main_Road_Course.svg' };
+    for (const [k, file] of Object.entries(outlines)) {
+      const o = CIRCUIT_ART[k].outline;
+      expect(decodeURIComponent(o?.page ?? ''), k).toContain(file);
+      expect(o?.source, k).toMatch(/^".+" by .+, (CC0|Public domain|CC BY(-SA)? [\d.]+), via Wikimedia Commons; the track line only$/i);
+    }
+    // Formula E races Brands Hatch\'s full Grand Prix circuit, not the Indy one
+    expect(CIRCUIT_ART.brands_hatch.outline?.layout).toMatch(/Grand Prix circuit/);
+    expect(CIRCUIT_ART.odaiba.outline).toBeNull();
+    const pictures = { tempelhof: ['The airfield with the radar tower', /Radarturm/], odaiba: ['Past Tokyo Big Sight', /Tokyo International Exhibition Center 20221216/], brands_hatch: ['Graham Hill Bend', /Graham Hill Bend/] } as const;
+    for (const [k, [corner, title]] of Object.entries(pictures)) {
+      expect(CIRCUIT_ART[k].corner, k).toBe(corner);
+      expect(CIRCUIT_ART[k].picture?.title, k).toMatch(title);
+    }
+    // "None: the outline only"
+    for (const k of ['anhembi', 'sanya', 'jarama', 'miami_ia']) expect([CIRCUIT_ART[k].corner, CIRCUIT_ART[k].picture], k).toEqual([null, null]);
+    // The About page credits each Commons outline by its own file
+    expect(allCredits().outlines.map((o) => o.key).sort()).toEqual(['anhembi', 'brands_hatch', 'jarama', 'le_mans', 'miami_ia', 'sanya', 'tempelhof']);
+  });
+
+  it('takes a Commons track line with the transforms of the groups round it, by id or by place', () => {
+    const svg = '<?xml version="1.0"?><svg width="10" height="10"><g transform="translate(1,2)"><g><path id="a" d="M0 0 L1 1"/></g><g transform="scale(2)"><path d="M 2 2\n L 3 3" transform="rotate(90)"/></g></g><path id="c" d="M5 5"/></svg>';
+    expect(trackOf(svg, 'a')).toEqual({ d: 'M0 0 L1 1', transform: 'translate(1,2)' });
+    expect(trackOf(svg, 1)).toEqual({ d: 'M 2 2 L 3 3', transform: 'translate(1,2) scale(2) rotate(90)' });
+    expect(trackOf(svg, 'c')).toEqual({ d: 'M5 5', transform: null });
+    expect(trackOf(svg, 'nope')).toBeNull();
   });
 
   it('finds a round its circuit and its point', () => {

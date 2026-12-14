@@ -30,16 +30,18 @@ export function sourceFor(day: string, today: string): WeatherSource | null {
 
 /**
  * The request for one circuit and one day (the circuit's own date; the hours come back as Unix seconds). It reaches
- * into the next day, so a night session that ends after the circuit's midnight (Las Vegas, Lusail) keeps its hours.
+ * into the next day, so a night session that ends after the circuit's midnight (Las Vegas, Lusail) keeps its hours,
+ * except on the forecast's last day (`lastDay`), where Open-Meteo answers 400 to a day past its reach.
  */
-export function weatherUrl(lat: number, long: number, day: string, source: WeatherSource): string {
+export function weatherUrl(lat: number, long: number, day: string, source: WeatherSource, lastDay?: string): string {
+  const next = addDays(day, 1);
   const q = new URLSearchParams({
     latitude: lat.toFixed(4),
     longitude: long.toFixed(4),
     timezone: 'auto',
     timeformat: 'unixtime',
     start_date: day,
-    end_date: addDays(day, 1),
+    end_date: lastDay && next > lastDay ? day : next,
     wind_speed_unit: 'kmh',
     hourly: (source === 'archive' ? ARCHIVE_HOURLY : HOURLY).join(','),
   });
@@ -69,12 +71,14 @@ export interface Weather {
 }
 
 const arr = (v: unknown): unknown[] => (Array.isArray(v) ? v : []);
-const numAt = (v: unknown[], i: number): number | null => (typeof v[i] === 'number' && Number.isFinite(v[i]) ? (v[i] as number) : null);
+/** The API's reason as text: only from a string or a number, never an object's "[object Object]". */
+const reasonText = (v: unknown): string | null => (typeof v === 'string' || typeof v === 'number' ? String(v) : null);
+const numAt = (v: unknown[], i: number): number | null => (typeof v[i] === 'number' && Number.isFinite(v[i]) ? v[i] : null);
 
 /** An Open-Meteo answer as the popup reads it; throws on an error answer or a shape it does not know. */
 export function parseWeather(json: unknown, source: WeatherSource, fetchedAt: number): Weather {
   const o = (json ?? {}) as Record<string, unknown>;
-  if (o.error) throw new Error(`Open-Meteo: ${String(o.reason ?? 'error')}`);
+  if (o.error) throw new Error(`Open-Meteo: ${reasonText(o.reason) ?? 'error'}`);
   const h = (o.hourly ?? null) as Record<string, unknown> | null;
   if (!h || !Array.isArray(h.time)) throw new Error('Open-Meteo: no hourly block');
   const time = arr(h.time);
@@ -208,9 +212,13 @@ export async function loadWeather(
     return cached ? { state: 'ok', weather: cached, stale: true } : { state: 'failed', weather: null, message: 'waiting before the next try' };
   }
   try {
-    const r = await (deps.fetch ?? fetch)(weatherUrl(o.lat, o.long, o.day, source), { signal: AbortSignal.timeout(15_000) });
+    const r = await (deps.fetch ?? fetch)(weatherUrl(o.lat, o.long, o.day, source, addDays(o.today, HORIZON_DAYS)), { signal: AbortSignal.timeout(15_000) });
     const json: unknown = await r.json().catch(() => null);
-    if (!r.ok) throw new Error(`Open-Meteo answered ${r.status}${json && typeof json === 'object' && 'reason' in json ? `: ${String((json as { reason: unknown }).reason)}` : ''}`);
+    if (!r.ok) {
+      const reason = json && typeof json === 'object' && 'reason' in json ? reasonText(json.reason) : null;
+      const why = reason === null ? '' : `: ${reason}`;
+      throw new Error(`Open-Meteo answered ${r.status}${why}`);
+    }
     const weather = parseWeather(json, source, now);
     memory.set(key, weather);
     failedAt.delete(key);
