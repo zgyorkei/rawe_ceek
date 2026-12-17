@@ -96,12 +96,18 @@ A leased service's routes answer only on the machine holding the lease. The page
 **The tray (RW.TRAY.FETCH-NOW).** On the PC that runs the sync, the app's tray menu has **Fetch now** (the same run as the This PC button, greyed while a run is under way) and below it the last fetch on a greyed line; a balloon says how the run ended (the documents written, the errors to read on This PC, or why it failed), and the icon's tooltip shows a run under way. The menu is desktop-kit's tray (its README, "A service's own entries on the tray menu"), from the desktop-kit that runs the service; desktop-kit 0.1.0, vendored here, has no tray, and with it the menu stays as it was. The tray shows the app once it is named on the PC, with the app id from `chrome://apps`, in desktop-kit's folder:
 
 ```powershell
-node bin/desktop-kit-service.mjs tray app rawe-ceek <chrome app id> --name "Rawe Ceek"
+node bin/desktop-kit-service.mjs tray app rawe-ceek <chrome app id> --name "Rawe Ceek" --icon <this repository>\public\favicon.ico
 ```
+
+`--icon` gives the tray the app's own icon (`public/favicon.ico`, the same drawing as the Chrome app); without it desktop-kit draws a tile with the name's first letter. Run the line again on a PC that has the tray without `--icon`.
 
 ## Your settings: export and import (RW.BACKUP)
 
 The About page's **Your settings** saves the user's own settings as one JSON file, and reads one back: this device's choices (the series shown, the WEC class, Hide winners, the view, the menu, the theme, the calendar app) and, while signed in, the notification settings. The file (`rawe-ceek-settings-<day>.json`) is `{ "format": "rawe-ceek-settings", "version": 1, "exportedAt", "device": { "prefs", "calApp" }, "notifications"? }`: settings only, never a key, token, push subscription or credential. Import shows what it would change and applies it on Apply; a file of another format, a newer version, an unknown key or a value the app cannot use is refused whole, with the reason (`src/lib/backup.ts`). The notification settings' **Name the winners** (`resultNames`) came after the format was set: a version 1 file may leave it out, and is then read with it off, which the list of changes shows. On a PC Chrome asks where to save; a phone downloads the file.
+
+## The icon (RW.ICON.MAKE)
+
+The icon is the calendar on `#1f2a24`, drawn once as vector: `public/icon.svg` (rounded), `public/icon-maskable.svg` (full bleed, the motif inside the safe zone) and `public/icon-series.svg` (the Series shortcut). The user's pick on 17 Dec 2026 was to keep this drawing, so nothing redraws it. Windows, Android and the iPhone need PNGs, so `npm run icons` (`scripts/icons.mjs`, with `@resvg/resvg-js`) renders them into `public/`: `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, `apple-touch-icon.png` (180 x 180, no alpha channel), `favicon-32.png`, `favicon.ico` (16, 32 and 48 px) and `icon-series-96.png`. Run it after a change to an SVG and commit the PNGs: Vercel serves `public/` as it is. `pwa.config.ts` lists them in the manifest (the PNGs, then the SVG), `index.html` links the ICO, the SVG and the touch icon, and `vercel.json` lets each icon path through ahead of the rewrite that answers `index.html` for every other path. The installed Chrome app takes its icon from the manifest, so after a deploy, uninstall the app and install it again (or refresh the shortcut) to see a new icon; the tray (desktop-kit's service, outside this repository) is given `public/favicon.ico` with `--icon` (see The sync). There is no Electron shell, `.desktop` file or other `.ico` in this repository. `test/icons.test.ts` checks the files, the manifest, the links and the rewrites.
 
 ## The kits
 
