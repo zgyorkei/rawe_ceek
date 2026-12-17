@@ -233,6 +233,35 @@ describe('syncRunner', () => {
   });
 });
 
+// RW.CAL-SYNC.GOOGLE-API: the Google Calendar write follows each calendar run, and never fails it.
+describe('after a calendar run', () => {
+  it('calls afterCalendar with the record of a daily run and of fetch now, not of a results run', async () => {
+    const store = memoryStore();
+    const seen: string[] = [];
+    const r = syncRunner({
+      store: () => store, get: noNetwork, now: () => NOW, repair: () => null, sources: [heldSource().source], env: {},
+      afterCalendar: (record) => seen.push(`${record.kind} ${record.trigger}`),
+    });
+    await r.daily(signal());
+    await r.results(signal());
+    await r.fetchNow(signal());
+    expect(seen).toEqual(['calendar schedule', 'calendar fetch-now']);
+  });
+
+  it('keeps the run ok when the write after it throws, and logs it', async () => {
+    const warned: string[] = [];
+    const r = syncRunner({
+      store: () => memoryStore(), get: noNetwork, now: () => NOW, repair: () => null, sources: [heldSource().source], env: {},
+      log: { info() {}, warn: (m) => warned.push(m) },
+      afterCalendar: () => {
+        throw new Error('no Google today');
+      },
+    });
+    expect((await r.daily(signal()))!.ok).toBe(true);
+    expect(warned).toEqual(['the write after the calendar run failed: no Google today']);
+  });
+});
+
 describe('the status', () => {
   it('says whether the keys are set, never what they are or where', async () => {
     const keyFile = 'C:\\Users\\someone\\keys\\rawe-ceek-service.json';
@@ -418,5 +447,24 @@ describe("the tray's Fetch now", () => {
     expect(running?.http).toBeTypeOf('function');
     expect(t.entries.map((e) => ('id' in e ? e.id : 'sep'))).toEqual([TRAY_FETCH_NOW, TRAY_LAST]);
     expect(service.start(ctx() as never)?.http).toBeTypeOf('function');
+  });
+
+  it('writes to Google Calendar every 15 minutes, and serves its routes beside the sync\'s (RW.CAL-SYNC.GOOGLE-API)', async () => {
+    const every: Array<[number, string | undefined]> = [];
+    const logged: string[] = [];
+    const ctx = {
+      name: 'rawe-ceek-daily', app: 'rawe-ceek', kind: 'leased', machine: { id: 'pc', name: 'PC' },
+      log: { info: (m: string) => logged.push(m), warn() {}, error() {} }, signal: signal(), dataDir: '.', daily() {},
+      every: (ms: number, _fn: unknown, o?: { name?: string }) => every.push([ms, o?.name]),
+    };
+    const http = service.start(ctx as never)!.http!;
+    expect(every).toContainEqual([15 * 60_000, 'google-calendar']);
+    // on or off, it says which at the start (off names the variables missing, never a value)
+    expect(logged.some((m) => /^Google Calendar is (on|off)/.test(m))).toBe(true);
+    const status = await call(http, 'GET', '/google/status');
+    expect(status.status).toBe(200);
+    expect(status.body).toHaveProperty('everyMinutes', 15);
+    expect(await call(http, 'GET', '/last')).toMatchObject({ status: 200 });
+    expect((await call(http, 'GET', '/other')).next).toBe(true);
   });
 });

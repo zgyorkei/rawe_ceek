@@ -12,10 +12,15 @@
 // way, with the last fetch on a greyed line below it, a balloon when the run ends or fails, and the run under way in
 // the icon's tooltip. desktop-kit's tray gives a service its part of the menu (ctx.tray, desktop-kit's README "A
 // service's own entries on the tray menu"); a kit without it (0.1.0, vendored here) leaves the menu as it is.
+//
+// RW.CAL-SYNC.GOOGLE-API: the same service writes the sessions into the user's own Google Calendar (sync/google.mjs):
+// after each calendar run, every 15 minutes, and on the page's Write now; off, and saying why, until the user sets its
+// variables. A failed write is the writer's own status, never the sync's.
 
 import { defineService, publicMessage } from 'desktop-kit/service';
 import { GEMINI_KEY_VARIABLE, geminiRepair } from './sync/ai.mjs';
 import { FIREBASE_KEY_FILE_VARIABLE, writerFromEnv } from './sync/firestore.mjs';
+import { GOOGLE_EVERY_MS, googleRoutes, googleWriter } from './sync/google.mjs';
 import { politeGet } from './sync/http.mjs';
 import { source as f1 } from './sync/sources/f1.mjs';
 import { source as f1academy } from './sync/sources/f1academy.mjs';
@@ -76,9 +81,11 @@ export const RESULTS_EVERY_MS = 5 * 60_000;
  * The sync as the service runs it, apart from the kit, so the tests can drive it: the run lock, the results' try
  * times kept between runs, and the status the routes answer.
  * @param {{ store: () => DocStore | null, get: Get, now?: () => Date, repair?: () => Repair | null, sources?: Source[],
- *   log?: { info(m: string): void, warn(m: string): void }, env?: NodeJS.ProcessEnv, onChange?: () => void }} o
+ *   log?: { info(m: string): void, warn(m: string): void }, env?: NodeJS.ProcessEnv, onChange?: () => void,
+ *   afterCalendar?: (record: RunRecord) => void }} o
  *   `store`: the writer, or null when no key file is set (it is asked again at each run until it gives one).
  *   `onChange`: called when a run starts and when it ends (the tray's entries follow it).
+ *   `afterCalendar`: called when a calendar run (daily or fetch now) has ended, not awaited (the Google Calendar write).
  */
 export function syncRunner(o) {
   const now = o.now ?? (() => new Date());
@@ -135,7 +142,14 @@ export function syncRunner(o) {
     /** @type {RunRecord} */
     const record = { kind, trigger, startedAt, endedAt: now().toISOString(), ok: failures.length === 0, written, errors, warnings };
     last = record;
-    if (kind === 'calendar') lastCalendar = record;
+    if (kind === 'calendar') {
+      lastCalendar = record;
+      try {
+        o.afterCalendar?.(record);
+      } catch (e) {
+        o.log?.warn(`the write after the calendar run failed: ${publicMessage(e)}`);
+      }
+    }
     o.log?.info(`the ${kind} run wrote ${written} document(s)${errors.length ? `, ${errors.length} error(s)` : ''}${warnings.length ? `, ${warnings.length} warning(s)` : ''}`);
     return record;
   };
@@ -297,7 +311,7 @@ export default defineService({
   name: 'rawe-ceek-daily',
   app: 'rawe-ceek',
   kind: 'leased',
-  description: 'the data sync of Rawe Ceek: calendars, results and standings into Firestore',
+  description: 'the data sync of Rawe Ceek: calendars, results and standings into Firestore, and the sessions into Google Calendar',
   start(ctx) {
     if (!firebaseKeyFile()) ctx.log.warn(`${FIREBASE_KEY_FILE_VARIABLE} is not set: the sync cannot write to Firestore`);
     /** @type {DocStore | null} */
@@ -305,13 +319,23 @@ export default defineService({
     // the tray's Fetch now (desktop-kit's ctx.tray; absent in desktop-kit 0.1.0, the vendored kit's types)
     const tray = /** @type {{ tray?: TrayMenu }} */ (/** @type {unknown} */ (ctx)).tray;
     let menu = { refresh() {} };
+    const sharedStore = () => (store ??= writerFromEnv(process.env, { signal: ctx.signal }));
+    // the Google Calendar writer (off until its variables are set; the status says which is missing)
+    const google = googleWriter({ store: sharedStore, log: ctx.log });
+    const googleNow = google.status();
+    ctx.log.info(googleNow.on ? `Google Calendar is on: ${googleNow.series.join(', ')}` : `Google Calendar is off: ${googleNow.why}`);
+    const googleWrite = (/** @type {import('./sync/google.mjs').GoogleTrigger} */ trigger, /** @type {AbortSignal} */ signal) => {
+      const started = google.write(trigger, signal);
+      return started ? started.then(() => undefined, (e) => ctx.log.warn(`Google Calendar: ${publicMessage(e)}`)) : Promise.resolve();
+    };
     const runner = syncRunner({
       // made at the first run that needs it, and again after a failure (a key file fixed or set later)
-      store: () => (store ??= writerFromEnv(process.env, { signal: ctx.signal })),
+      store: sharedStore,
       get: politeGet({ signal: ctx.signal }),
       repair: () => geminiRepair({ signal: ctx.signal }),
       log: ctx.log,
       onChange: () => menu.refresh(),
+      afterCalendar: () => void googleWrite('after-sync', ctx.signal),
     });
     menu = trayFetchNow(tray, runner, ctx.signal, ctx.log);
     ctx.daily(DAILY_AT, async (signal) => {
@@ -320,6 +344,9 @@ export default defineService({
       if (record && !record.ok) throw new Error(record.errors.map((e) => e.message).join('; '));
     }, { name: 'calendar' });
     ctx.every(RESULTS_EVERY_MS, (signal) => runner.results(signal), { name: 'results' });
-    return { http: syncRoutes(runner, ctx.signal) };
+    ctx.every(GOOGLE_EVERY_MS, (signal) => googleWrite('schedule', signal), { name: 'google-calendar' });
+    const sync = syncRoutes(runner, ctx.signal);
+    const calendar = googleRoutes(google, ctx.signal);
+    return { http: (req, res, next) => sync(req, res, () => calendar(req, res, next)) };
   },
 });
