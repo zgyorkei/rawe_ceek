@@ -36,7 +36,7 @@ import type { ResultDoc, Round, SeasonDoc, Session } from '../src/lib/raceData';
 
 const NOW = new Date('2026-12-01T10:00:00Z');
 // made-up values that only look like the real ones: the tests check none of them leaks into a status, a log or an error
-const ENV = { RAWE_GOOGLE_CLIENT_ID: 'test-client-id.apps.example', RAWE_GOOGLE_CLIENT_SECRET: 'test-secret-value-xyz', RAWE_GOOGLE_REFRESH_TOKEN: 'test-refresh-token-abc' };
+const ENV = { RAWE_CEEK_GOOGLE_CLIENT_ID: 'test-client-id.apps.example', RAWE_CEEK_GOOGLE_CLIENT_SECRET: 'test-secret-value-xyz', RAWE_CEEK_GOOGLE_REFRESH_TOKEN: 'test-refresh-token-abc' };
 const SECRETS = Object.values(ENV);
 
 const session = (id: string, kind: Session['kind'], startUtc: string, more: Partial<Session> = {}): Session => ({
@@ -309,7 +309,7 @@ describe('the writer', () => {
   });
 
   it('writes every series asked for, each in a calendar of its own, the WEC class picked', async () => {
-    const t = setup({ env: { ...ENV, RAWE_GOOGLE_SERIES: 'wec, f1', RAWE_GOOGLE_WEC_CLASS: 'lmgt3' } });
+    const t = setup({ env: { ...ENV, RAWE_CEEK_GOOGLE_SERIES: 'wec, f1', RAWE_CEEK_GOOGLE_WEC_CLASS: 'lmgt3' } });
     await t.put(f1([race]));
     const wec: SeasonDoc = {
       series: 'wec', season: 2026, rounds: [round([
@@ -330,7 +330,7 @@ describe('the writer', () => {
 
   it('records one series failing and goes on with the next', async () => {
     const google = fakeGoogle({ failInsertAt: 0 });
-    const t = setup({ google, env: { ...ENV, RAWE_GOOGLE_SERIES: 'f1,f2' } });
+    const t = setup({ google, env: { ...ENV, RAWE_CEEK_GOOGLE_SERIES: 'f1,f2' } });
     await t.put(f1([race]));
     await t.put({ series: 'f2', season: 2026, rounds: [round([race])] });
     const run = await t.write();
@@ -381,22 +381,22 @@ describe('off without its variables', () => {
     expect(asked).toBe(0);
     expect(t.writer.status()).toMatchObject({
       on: false,
-      why: 'RAWE_GOOGLE_CLIENT_ID, RAWE_GOOGLE_CLIENT_SECRET and RAWE_GOOGLE_REFRESH_TOKEN are not set on this PC',
-      missing: ['RAWE_GOOGLE_CLIENT_ID', 'RAWE_GOOGLE_CLIENT_SECRET', 'RAWE_GOOGLE_REFRESH_TOKEN'],
+      why: 'RAWE_CEEK_GOOGLE_CLIENT_ID, RAWE_CEEK_GOOGLE_CLIENT_SECRET and RAWE_CEEK_GOOGLE_REFRESH_TOKEN are not set on this PC',
+      missing: ['RAWE_CEEK_GOOGLE_CLIENT_ID', 'RAWE_CEEK_GOOGLE_CLIENT_SECRET', 'RAWE_CEEK_GOOGLE_REFRESH_TOKEN'],
       lastWrite: null,
       lastError: null,
     });
   });
 
   it('names only the variable that is missing, and a blank one counts as missing', () => {
-    expect(googleConfig({ ...ENV, RAWE_GOOGLE_REFRESH_TOKEN: '  ' })).toEqual({ on: false, missing: ['RAWE_GOOGLE_REFRESH_TOKEN'], why: 'RAWE_GOOGLE_REFRESH_TOKEN is not set on this PC' });
+    expect(googleConfig({ ...ENV, RAWE_CEEK_GOOGLE_REFRESH_TOKEN: '  ' })).toEqual({ on: false, missing: ['RAWE_CEEK_GOOGLE_REFRESH_TOKEN'], why: 'RAWE_CEEK_GOOGLE_REFRESH_TOKEN is not set on this PC' });
   });
 
   it('reads the optional series and class, and says what it left out', () => {
-    const cfg = googleConfig({ ...ENV, RAWE_GOOGLE_SERIES: 'fe;nascar,F1', RAWE_GOOGLE_WEC_CLASS: 'lmp2' });
+    const cfg = googleConfig({ ...ENV, RAWE_CEEK_GOOGLE_SERIES: 'fe;nascar,F1', RAWE_CEEK_GOOGLE_WEC_CLASS: 'lmp2' });
     expect(cfg).toMatchObject({ on: true, series: ['f1', 'fe'], wecClass: 'hypercar' });
-    expect(cfg.on && cfg.notes).toEqual(['RAWE_GOOGLE_SERIES: nascar left out (no such series)', 'RAWE_GOOGLE_WEC_CLASS: "lmp2" is no class, hypercar is used']);
-    expect(googleConfig({ ...ENV, RAWE_GOOGLE_SERIES: 'nascar' })).toMatchObject({ on: false, missing: [] });
+    expect(cfg.on && cfg.notes).toEqual(['RAWE_CEEK_GOOGLE_SERIES: nascar left out (no such series)', 'RAWE_CEEK_GOOGLE_WEC_CLASS: "lmp2" is no class, hypercar is used']);
+    expect(googleConfig({ ...ENV, RAWE_CEEK_GOOGLE_SERIES: 'nascar' })).toMatchObject({ on: false, missing: [] });
     expect(googleConfig(ENV)).toMatchObject({ on: true, series: Object.keys(SERIES_NAMES) });
   });
 
@@ -405,7 +405,7 @@ describe('off without its variables', () => {
     const status = JSON.stringify(t.writer.status());
     for (const s of SECRETS) expect(status).not.toContain(s);
     const cfg = googleConfig(ENV);
-    const message = scrub(new Error(`Google said no to ${ENV.RAWE_GOOGLE_REFRESH_TOKEN} for ${ENV.RAWE_GOOGLE_CLIENT_ID}`), cfg);
+    const message = scrub(new Error(`Google said no to ${ENV.RAWE_CEEK_GOOGLE_REFRESH_TOKEN} for ${ENV.RAWE_CEEK_GOOGLE_CLIENT_ID}`), cfg);
     for (const s of SECRETS) expect(message).not.toContain(s);
     expect(message).toContain('[hidden]');
   });
@@ -446,7 +446,7 @@ describe('the routes', () => {
   it('answers 503 with the reason while off, and leaves every other route to the next handler', async () => {
     const t = setup({ env: {} });
     const routes = googleRoutes(t.writer, new AbortController().signal);
-    expect(await call(routes, 'POST', '/google/write-now')).toEqual({ status: 503, body: { started: false, why: 'RAWE_GOOGLE_CLIENT_ID, RAWE_GOOGLE_CLIENT_SECRET and RAWE_GOOGLE_REFRESH_TOKEN are not set on this PC' }, next: false });
+    expect(await call(routes, 'POST', '/google/write-now')).toEqual({ status: 503, body: { started: false, why: 'RAWE_CEEK_GOOGLE_CLIENT_ID, RAWE_CEEK_GOOGLE_CLIENT_SECRET and RAWE_CEEK_GOOGLE_REFRESH_TOKEN are not set on this PC' }, next: false });
     expect((await call(routes, 'GET', '/google/write-now')).next).toBe(true);
     expect((await call(routes, 'GET', '/status')).next).toBe(true);
   });
@@ -604,6 +604,6 @@ describe('the one-time consent', () => {
     const answer = (status: number, body: unknown) => (async () => new Response(JSON.stringify(body), { status })) as unknown as typeof fetch;
     const o = { clientId: 'id', clientSecret: 'sec', code: 'c', verifier: 'v', redirectUri: 'http://127.0.0.1:1' };
     await expect(exchangeCode({ ...o, fetch: answer(200, { access_token: 'a' }) })).rejects.toThrow(/myaccount\.google\.com\/connections/);
-    await expect(exchangeCode({ ...o, fetch: answer(401, { error: 'invalid_client' }) })).rejects.toThrow(/RAWE_GOOGLE_CLIENT_ID and RAWE_GOOGLE_CLIENT_SECRET/);
+    await expect(exchangeCode({ ...o, fetch: answer(401, { error: 'invalid_client' }) })).rejects.toThrow(/RAWE_CEEK_GOOGLE_CLIENT_ID and RAWE_CEEK_GOOGLE_CLIENT_SECRET/);
   });
 });

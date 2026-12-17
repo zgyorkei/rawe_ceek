@@ -37,13 +37,13 @@ import { SERIES_NAMES, paths } from './sync.mjs';
  * @typedef {{ series: SeriesId, season: number, rounds: Round[] }} SeasonDoc
  */
 
-export const GOOGLE_CLIENT_ID_VARIABLE = 'RAWE_GOOGLE_CLIENT_ID';
-export const GOOGLE_CLIENT_SECRET_VARIABLE = 'RAWE_GOOGLE_CLIENT_SECRET';
-export const GOOGLE_REFRESH_TOKEN_VARIABLE = 'RAWE_GOOGLE_REFRESH_TOKEN';
+export const GOOGLE_CLIENT_ID_VARIABLE = 'RAWE_CEEK_GOOGLE_CLIENT_ID';
+export const GOOGLE_CLIENT_SECRET_VARIABLE = 'RAWE_CEEK_GOOGLE_CLIENT_SECRET';
+export const GOOGLE_REFRESH_TOKEN_VARIABLE = 'RAWE_CEEK_GOOGLE_REFRESH_TOKEN';
 /** Optional: the series to write, such as "f1,wec" (all six when unset). */
-export const GOOGLE_SERIES_VARIABLE = 'RAWE_GOOGLE_SERIES';
+export const GOOGLE_SERIES_VARIABLE = 'RAWE_CEEK_GOOGLE_SERIES';
 /** Optional: the WEC class whose sessions go in, hypercar (the feed's default) or lmgt3. */
-export const GOOGLE_WEC_CLASS_VARIABLE = 'RAWE_GOOGLE_WEC_CLASS';
+export const GOOGLE_WEC_CLASS_VARIABLE = 'RAWE_CEEK_GOOGLE_WEC_CLASS';
 const SECRET_VARIABLES = [GOOGLE_CLIENT_ID_VARIABLE, GOOGLE_CLIENT_SECRET_VARIABLE, GOOGLE_REFRESH_TOKEN_VARIABLE];
 
 export const GOOGLE_SCOPE = 'https://www.googleapis.com/auth/calendar.app.created';
