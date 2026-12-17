@@ -7,28 +7,45 @@ with the orchestrator, `aao docs find <words>`, then `aao docs get <id>#<section
 
 ## Live documents
 
-- [README.md](../README.md) (4k): Rawe Ceek is a racing calendar PWA for Formula 1, Formula 2, Formula 3, F1 Academy, the FIA WEC and Formula E, for private use.
+- [README.md](../README.md) (5.1k): Rawe Ceek is a racing calendar PWA for Formula 1, Formula 2, Formula 3, F1 Academy, the FIA WEC and Formula E, for private use.
   - [Every day](../README.md#every-day) 140
   - [The data](../README.md#the-data) 480
-  - [The sync](../README.md#the-sync) 830
+  - [The sync](../README.md#the-sync) 1.6k
+  - [Your settings: export and import (RW.BACKUP)](../README.md#your-settings-export-and-import-rwbackup) 250
   - [The kits](../README.md#the-kits) 540
-  - [The first setup, once (your steps)](../README.md#the-first-setup-once-your-steps) 1.3k
+  - [The first setup, once (your steps)](../README.md#the-first-setup-once-your-steps) 1.4k
   - [The rules this app keeps](../README.md#the-rules-this-app-keeps) 200
-- [docs/DECISIONS.md](DECISIONS.md) (490): The user's decisions on rawe_ceek, each with the user's own words verbatim, the decision in one line, where it applies and its status.
+- [docs/DECISIONS.md](DECISIONS.md) (700): The user's decisions on rawe_ceek, each with the user's own words verbatim, the decision in one line, where it applies and its status.
   - [D-RAWECE-0001: RW.CAL-SYNC: each series in the user's own calendar, in one click, kept in step](DECISIONS.md#d-rawece-0001-rwcal-sync-each-series-in-the-users-own-calendar-in-one-click-kept-in-step) 130
   - [D-RAWECE-0002: Hungaroring: the corner is the last one onto the start/finish straight](DECISIONS.md#d-rawece-0002-hungaroring-the-corner-is-the-last-one-onto-the-startfinish-straight) 130
+  - [D-RAWECE-0003: RW.CAL-SYNC.GOOGLE-API: the sessions written into the user's Google Calendar through its API](DECISIONS.md#d-rawece-0003-rwcal-syncgoogle-api-the-sessions-written-into-the-users-google-calendar-through-its-api) 220
   - [Left out](DECISIONS.md#left-out) 40
-- [docs/RW.VIEWS.md](RW.VIEWS.md) (2k): What item RW.VIEWS built on item/RW.VIEWS (base 99b7516, item/RW.ART.FINAL), in the look the user picked on RW.DESIGN:
+- [docs/GOOGLE-CALENDAR-SETUP.md](GOOGLE-CALENDAR-SETUP.md) (3.9k): Rawe Ceek, item RW.CAL-SYNC.GOOGLE-API, written 17 Dec 2026.
+  - [What this sets up](GOOGLE-CALENDAR-SETUP.md#what-this-sets-up) 450
+  - [Why Personal mode (Google's 7-day limit)](GOOGLE-CALENDAR-SETUP.md#why-personal-mode-googles-7-day-limit) 610
+  - [Before you start](GOOGLE-CALENDAR-SETUP.md#before-you-start) 90
+  - [1. Make the project and the client, in Personal mode](GOOGLE-CALENDAR-SETUP.md#1-make-the-project-and-the-client-in-personal-mode) 360
+  - [2. Put the client id and the secret in two user variables](GOOGLE-CALENDAR-SETUP.md#2-put-the-client-id-and-the-secret-in-two-user-variables) 270
+  - [3. Turn on the Google Calendar API in the project](GOOGLE-CALENDAR-SETUP.md#3-turn-on-the-google-calendar-api-in-the-project) 130
+  - [4. Say yes once: the consent command](GOOGLE-CALENDAR-SETUP.md#4-say-yes-once-the-consent-command) 460
+  - [5. Put the refresh token in the third variable](GOOGLE-CALENDAR-SETUP.md#5-put-the-refresh-token-in-the-third-variable) 170
+  - [6. Restart the local service](GOOGLE-CALENDAR-SETUP.md#6-restart-the-local-service) 90
+  - [7. Check it in the app](GOOGLE-CALENDAR-SETUP.md#7-check-it-in-the-app) 490
+  - [What can stop it later](GOOGLE-CALENDAR-SETUP.md#what-can-stop-it-later) 160
+  - [How to turn it off](GOOGLE-CALENDAR-SETUP.md#how-to-turn-it-off) 160
+  - [The fallback: External, In production](GOOGLE-CALENDAR-SETUP.md#the-fallback-external-in-production) 220
+  - [For reference](GOOGLE-CALENDAR-SETUP.md#for-reference) 190
+- [docs/RW.VIEWS.md](RW.VIEWS.md) (2.2k): What item RW.VIEWS built on item/RW.VIEWS (base 99b7516, item/RW.ART.FINAL), in the look the user picked on RW.DESIGN:
   - [What is there](RW.VIEWS.md#what-is-there) 990
   - [Q's follow-up on RW.DESIGN](RW.VIEWS.md#qs-follow-up-on-rwdesign) 230
   - [Looking at it without Firebase](RW.VIEWS.md#looking-at-it-without-firebase) 110
   - [Gates](RW.VIEWS.md#gates) 70
   - [Screens (Edge, launched by Playwright itself; PC 1400 x 900, phone 390 x 844)](RW.VIEWS.md#screens-edge-launched-by-playwright-itself-pc-1400-x-900-phone-390-x-844) 110
-  - [Gaps, for follow-up items](RW.VIEWS.md#gaps-for-follow-up-items) 390
-- [docs/research/RW.CAL-SYNC.md](research/RW.CAL-SYNC.md) (2.3k): The user, 2026-11-26, on RW.DESIGN (verbatim):
+  - [Gaps, for follow-up items](RW.VIEWS.md#gaps-for-follow-up-items) 560
+- [docs/research/RW.CAL-SYNC.md](research/RW.CAL-SYNC.md) (2.6k): The user, 2026-11-26, on RW.DESIGN (verbatim):
   - [1. The way chosen](research/RW.CAL-SYNC.md#1-the-way-chosen) 470
   - [2. How often the calendar apps fetch a subscribed calendar](research/RW.CAL-SYNC.md#2-how-often-the-calendar-apps-fetch-a-subscribed-calendar) 760
-  - [3. A faster route, proposed (not made)](research/RW.CAL-SYNC.md#3-a-faster-route-proposed-not-made) 270
+  - [3. A faster route: route 1 is built (RW.CAL-SYNC.GOOGLE-API)](research/RW.CAL-SYNC.md#3-a-faster-route-route-1-is-built-rwcal-syncgoogle-api) 550
   - [4. The feed](research/RW.CAL-SYNC.md#4-the-feed) 390
   - [5. Settings](research/RW.CAL-SYNC.md#5-settings) 130
   - [6. Desktop app, Chrome app and phone](research/RW.CAL-SYNC.md#6-desktop-app-chrome-app-and-phone) 110
@@ -60,7 +77,7 @@ with the orchestrator, `aao docs find <words>`, then `aao docs get <id>#<section
   - [7. The champion window: how Charles Leclerc can still become World Drivers' Champion](research/RW.RESEARCH.md#7-the-champion-window-how-charles-leclerc-can-still-become-world-drivers-champion) 3.3k
   - [8. Art sources: liveries, F2 and F3 colours, the helmet, and what you may use](research/RW.RESEARCH.md#8-art-sources-liveries-f2-and-f3-colours-the-helmet-and-what-you-may-use) 3.7k
   - [9. The desktop app and the Chrome app (the parity standard)](research/RW.RESEARCH.md#9-the-desktop-app-and-the-chrome-app-the-parity-standard) 2.5k
-- [docs/research/RW.VIEWS.FE-ART.md](research/RW.VIEWS.FE-ART.md) (1.7k): The review page is RW.VIEWS.FE-ART.html (same folder).
+- [docs/research/RW.VIEWS.FE-ART.md](research/RW.VIEWS.FE-ART.md) (2.1k): The review page is RW.VIEWS.FE-ART.html (same folder).
   - [Sao Paulo Street Circuit (Anhembi) (anhembi), Sao Paulo, Brazil, Formula E 2027 round 4](research/RW.VIEWS.FE-ART.md#sao-paulo-street-circuit-anhembi-anhembi-sao-paulo-brazil-formula-e-2027-round-4) 180
   - [Sanya Street Circuit (Haitang Bay) (sanya), Sanya, China, Formula E 2027 round 5](research/RW.VIEWS.FE-ART.md#sanya-street-circuit-haitang-bay-sanya-sanya-china-formula-e-2027-round-5) 140
   - [Tempelhof Airport Street Circuit (tempelhof), Berlin, Germany, Formula E 2027 rounds 10 and 11](research/RW.VIEWS.FE-ART.md#tempelhof-airport-street-circuit-tempelhof-berlin-germany-formula-e-2027-rounds-10-and-11) 350
@@ -68,3 +85,4 @@ with the orchestrator, `aao docs find <words>`, then `aao docs get <id>#<section
   - [Tokyo Street Circuit (Ariake, by Tokyo Big Sight) (odaiba), Tokyo, Japan, Formula E 2027 rounds 20 and 21](research/RW.VIEWS.FE-ART.md#tokyo-street-circuit-ariake-by-tokyo-big-sight-odaiba-tokyo-japan-formula-e-2027-rounds-20-and-21) 180
   - [Brands Hatch (brands_hatch), Kent, United Kingdom, Formula E 2027 rounds 12 and 13](research/RW.VIEWS.FE-ART.md#brands-hatch-brands_hatch-kent-united-kingdom-formula-e-2027-rounds-12-and-13) 310
   - [Homestead-Miami Speedway (miami_ia), Miami, United States, Formula E 2027 round 3](research/RW.VIEWS.FE-ART.md#homestead-miami-speedway-miami_ia-miami-united-states-formula-e-2027-round-3) 260
+  - [The user's picks (12 Dec 2026) and what was made of them](research/RW.VIEWS.FE-ART.md#the-users-picks-12-dec-2026-and-what-was-made-of-them) 460

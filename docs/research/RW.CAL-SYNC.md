@@ -46,19 +46,30 @@ Calendar on a Mac set to a short auto-refresh is fine. The app says so under the
 calendar in the app and its notifications (RW.NOTIFY: the hour-before reminder is planned from the time as it is then)
 always have the latest time.
 
-## 3. A faster route, proposed (not made)
+## 3. A faster route: route 1 is built (RW.CAL-SYNC.GOOGLE-API)
 
 1. **Write the events into the user's Google Calendar** through the Google Calendar API: the PC's sync (or the
    15-minute schedule of RW.NOTIFY) patches the same event when a time moves, and Google shows it within a minute on
-   every device. Cost: an OAuth client and a one-time consent for the `calendar.events` scope; the refresh token is a
-   secret the user keeps in an environment variable. A consent screen left in "Testing" gives refresh tokens that
-   expire after 7 days (Google's OAuth documentation, from memory), so the app would need to be published or
-   re-consented weekly. Microsoft Graph does the same for Outlook.
+   every device. Cost: an OAuth client and a one-time consent; the refresh token is a secret the user keeps in an
+   environment variable. A consent screen left in "Testing" gives refresh tokens that expire after 7 days.
+   Microsoft Graph does the same for Outlook.
+
+   **Built** (the user, 12 Dec 2026, verbatim: "raweceek proposal: Write the events into the user's Google Calendar
+   through the Google Calendar API - okay"): `service/sync/google.mjs`, after each sync and every 15 minutes, in a
+   calendar of the app's own per series, with the narrower scope `calendar.app.created` ("Make secondary Google
+   calendars, and see, create, change, and delete events on them",
+   [Choose Google Calendar API scopes](https://developers.google.com/workspace/calendar/api/auth), updated 3 Sep 2026)
+   instead of `calendar.events`. The 7 days, now read from Google's pages: an External project in Testing "is issued a
+   refresh token expiring in 7 days"
+   ([Using OAuth 2.0 to Access Google APIs](https://developers.google.com/identity/protocols/oauth2#expiration),
+   updated 19 Nov 2026). The way round it is the **Personal** user type: "Personal mode apps do not require OAuth app
+   verification, are not subject to the OAuth user cap or 7-day test user token expiration, and do not display the
+   unverified app screen" ([Manage App Audience](https://support.google.com/cloud/answer/15549945)); the fallback is
+   External in production, unverified. The setup: [docs/GOOGLE-CALENDAR-SETUP.md](../GOOGLE-CALENDAR-SETUP.md).
+   Outlook through Microsoft Graph is not built: a possible follow-up.
 2. **A copy in the user's own Google account**: an Apps Script project such as GAS-ICS-Sync (named by
    [Simon Willison](https://simonwillison.net/2022/Jul/30/gas-ics-sync/)) fetches the feed every few minutes and writes it
-   into a normal calendar. No key in this app; the script runs under his own account.
-
-Both need a decision from the user (a sign-in he makes himself); neither is built.
+   into a normal calendar. No key in this app; the script runs under his own account. Not built.
 
 ## 4. The feed
 

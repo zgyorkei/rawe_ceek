@@ -83,13 +83,15 @@ The desktop service's leased job `rawe-ceek-daily` (`service/rawe-ceek-daily.mjs
   The key is read from the environment at each call and sent only to Google's endpoint, in a header.
 - **What fails** (a source down, a page redesigned) is written to `meta/sync` beside the data, at most 20 entries, and the run goes on with the other series.
 
-The service's routes, at `http://127.0.0.1:47341/services/rawe-ceek-daily/` (the kit checks the page's origin):
+The service's routes, at `http://127.0.0.1:47380/services/rawe-ceek-daily/` (the local service's port; the kit checks the page's origin):
 
 | Route | Answer |
 | --- | --- |
 | `GET /status` | the run under way, the last run and the last daily run (when, written, errors, warnings), whether the key file and the Gemini key are set (never their values or paths), the schedule and the series |
 | `POST /fetch-now` | `202` when a daily run started, `409` while a run is under way |
 | `GET /last` | the last run's time and outcome, or `null` |
+| `GET /google/status` | the Google Calendar writer: on, or off and why (the variables missing, by name), the series and the WEC class, the schedule, the write under way, the last write and the last error, the calendars it made; never a secret |
+| `POST /google/write-now` | `202` when a write started, `409` while one is under way, `503` with `{ started: false, why }` while it is off |
 
 A leased service's routes answer only on the machine holding the lease. The page's This PC view reads them as the sync panel (the last fetch, the last daily run, the schedule, the errors and the warnings, **Fetch now**); on a PC without the lease it says where the sync runs. A warning is a result row its source names no driver for: it is kept as "Unknown driver" while it has a position or a car number, else left out, and the rest of the series is written (RW.SYNC.F2-RESULT-NO-NAME).
 
@@ -98,6 +100,19 @@ A leased service's routes answer only on the machine holding the lease. The page
 ```powershell
 node bin/desktop-kit-service.mjs tray app rawe-ceek <chrome app id> --name "Rawe Ceek"
 ```
+
+### Your Google Calendar (RW.CAL-SYNC.GOOGLE-API)
+
+Beside the iCalendar feed, which stays as it is, the sync can write the sessions straight into your own Google Calendar through the Google Calendar API (`service/sync/google.mjs`):
+
+- **Where:** one calendar of the app's own per series ("Rawe Ceek: Formula 1" and so on), made on the first run, never the primary calendar. The one scope, `calendar.app.created`, reaches only calendars the app made. Their ids are kept at `meta/googleCalendar` in Firestore (not secrets), so a lease that moves finds them.
+- **When:** after each sync on the PC holding the lease, and every 15 minutes; **Write now** in the app starts one. At most 250 writes a run; a first run's rest follows in the next ones.
+- **Kept in step:** each event's id is the feed's stable UID (in base32hex), so a rerun finds it: a moved session patches the same event, a session gone from a season that was read cancels it, nothing is written twice. The content is the feed's: UTC times, the track time in words, never a result.
+- **Secrets:** `RAWE_CEEK_GOOGLE_CLIENT_ID`, `RAWE_CEEK_GOOGLE_CLIENT_SECRET` and `RAWE_CEEK_GOOGLE_REFRESH_TOKEN`, user environment variables on that PC, read at each run; optional `RAWE_CEEK_GOOGLE_SERIES` (such as `f1,wec`) and `RAWE_CEEK_GOOGLE_WEC_CLASS` (`hypercar` or `lmgt3`). Without the three the writer is off, says which are missing, and the sync runs as before; a failed write never fails the sync.
+- **The consent, once:** `npm run google-consent` (`scripts/google-consent.mjs`), the loopback flow with PKCE in your normal browser; it prints the refresh token once and writes it nowhere.
+- **In the app:** the series menu, **Your calendar**, **Google Calendar**: "Google Calendar: on" or "off (why)", the last write, the last error, **Write now** (`src/components/cal/GoogleCal.tsx`; the same page in the installed app and in Chrome).
+
+[docs/GOOGLE-CALENDAR-SETUP.md](docs/GOOGLE-CALENDAR-SETUP.md) (and its HTML copy, with check boxes) is the setup, step by step, with why the Google Cloud project is in Personal mode (no 7-day expiry, no unverified-app page).
 
 ## Your settings: export and import (RW.BACKUP)
 
@@ -192,6 +207,10 @@ The folder is where this repository is on that machine. Pages on `http://127.0.0
   ```
 
   The name is `KEY_VARIABLE` in the module. Restart the service (`stop`, then `start`) so it sees the new variable.
+
+### 7. Optional: the sessions in your Google Calendar
+
+On the PC holding the sync's lease, follow [docs/GOOGLE-CALENDAR-SETUP.md](docs/GOOGLE-CALENDAR-SETUP.md): a Google Cloud project in Personal mode with a Desktop app client, the Calendar API on, two user variables, `npm run google-consent` once, the third variable, a restart of the service. Skipped, the writer stays off and the app says so.
 
 ## The rules this app keeps
 

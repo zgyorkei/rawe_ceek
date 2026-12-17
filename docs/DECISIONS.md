@@ -25,6 +25,14 @@ Each entry holds the user's words verbatim (a quote is the user's own, never an 
 - Applies to: docs/RW.VIEWS.md, Gaps, for follow-up items (item 2); src/art/circuits.json; scripts/circuit-art.mjs
 - Status: live
 
+## D-RAWECE-0003: RW.CAL-SYNC.GOOGLE-API: the sessions written into the user's Google Calendar through its API
+
+- Date: 2026-12-12
+- The user: "raweceek proposal: Write the events into the user's Google Calendar through the Google Calendar API - okay"
+- Decision: Route 1 of RW.CAL-SYNC section 3 is built beside the feed: the local service's sync writes each series into a calendar of the app's own in the user's Google Calendar (scope calendar.app.created), after each sync and every 15 minutes, its secrets only from user environment variables; the Google Cloud project is set up in Personal mode so the access does not expire after 7 days.
+- Applies to: docs/research/RW.CAL-SYNC.md, section 3; docs/GOOGLE-CALENDAR-SETUP.md; service/sync/google.mjs; service/rawe-ceek-daily.mjs; scripts/google-consent.mjs; src/components/cal/GoogleCal.tsx
+- Status: live
+
 ## Left out
 
 Quotes the extractor found that are not the user's own words (a template, an agent's example, a quote of someone else), kept so a re-run does not add them again.
