@@ -14,7 +14,12 @@
     { "name": "RAWE_CEEK_FIREBASE_KEY_FILE", "kind": "keyfile", "note": "the data sync's key file: the lease key's copy in the profile" },
     { "name": "RAWE_CEEK_FIRESTORE_DATABASE", "kind": "plain", "optional": true, "note": "only when the data is not in the (default) database" },
     { "name": "RAWE_CEEK_LOCAL_KEY", "kind": "secret", "note": "rawe-ceek-local answers 503 until it is set" },
-    { "name": "RAWE_CEEK_GEMINI_API_KEY", "kind": "secret", "optional": true }
+    { "name": "RAWE_CEEK_GEMINI_API_KEY", "kind": "secret", "optional": true },
+    { "name": "RAWE_CEEK_GOOGLE_CLIENT_ID", "kind": "secret", "optional": true, "note": "Google Calendar writing: the Desktop OAuth client's id (docs/GOOGLE-CALENDAR-SETUP.md); off until all three are set" },
+    { "name": "RAWE_CEEK_GOOGLE_CLIENT_SECRET", "kind": "secret", "optional": true, "note": "Google Calendar writing: the Desktop OAuth client's secret" },
+    { "name": "RAWE_CEEK_GOOGLE_REFRESH_TOKEN", "kind": "secret", "optional": true, "note": "Google Calendar writing: printed once by npm run google-consent" },
+    { "name": "RAWE_CEEK_GOOGLE_SERIES", "kind": "plain", "optional": true, "note": "Google Calendar writing: series to write, comma separated (f1,f2,f3,f1academy,wec,fe); all when unset" },
+    { "name": "RAWE_CEEK_GOOGLE_WEC_CLASS", "kind": "plain", "optional": true, "note": "Google Calendar writing: the WEC class (hypercar or lmgt3); hypercar when unset" }
   ],
   "lease": { "app": "rawe-ceek" }
 }

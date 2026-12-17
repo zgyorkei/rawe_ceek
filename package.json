@@ -14,7 +14,8 @@
     "test": "vitest run",
     "check": "npm run typecheck && npm test && npm run build",
     "app": "tsx scripts/app.mjs",
-    "kits:refresh": "node scripts/kits-refresh.mjs"
+    "kits:refresh": "node scripts/kits-refresh.mjs",
+    "google-consent": "node scripts/google-consent.mjs"
   },
   "dependencies": {
     "desktop-kit": "file:vendor/desktop-kit-0.1.0.tgz",
