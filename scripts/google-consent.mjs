@@ -51,7 +51,7 @@ const clientId = process.env[GOOGLE_CLIENT_ID_VARIABLE]?.trim() ?? '';
 const clientSecret = process.env[GOOGLE_CLIENT_SECRET_VARIABLE]?.trim() ?? '';
 const missing = [[GOOGLE_CLIENT_ID_VARIABLE, clientId], [GOOGLE_CLIENT_SECRET_VARIABLE, clientSecret]].filter(([, v]) => !v).map(([n]) => n);
 if (missing.length) {
-  console.error(`google-consent: set ${missing.join(' and ')} first (docs/GOOGLE-CALENDAR-SETUP.md, step 3), then open a new terminal and run this again.`);
+  console.error(`google-consent: set ${missing.join(' and ')} first (docs/GOOGLE-CALENDAR-SETUP.md, step 2), then open a new terminal and run this again.`);
   process.exit(1);
 }
 
@@ -128,20 +128,28 @@ console.log(openBrowser ? 'Opening the consent page in your browser. If it does 
 console.log('');
 console.log(url);
 console.log('');
-console.log('Google may first show "Google hasn\'t verified this app": that is your own app, unverified. Choose Advanced,');
-console.log('then "Go to <your app> (unsafe)", and allow "Make secondary Google calendars, and see, create, change, and');
-console.log('delete events on them".');
+console.log('Choose your Google account, then allow "Make secondary Google calendars, and see, create, change, and');
+console.log('delete events on them" (tick its box if it shows one) and press Continue.');
+console.log('With a Personal mode app (the setup page, step 1) no warning shows. With the fallback (an External app in');
+console.log('production) Google first shows "Google hasn\'t verified this app": that is your own app. Choose Advanced, then');
+console.log('"Go to <your app> (unsafe)".');
 if (openBrowser) openInBrowser(url);
 
 let exitCode = 0;
 try {
   const code = await codeArrives;
-  const { refreshToken, scope } = await exchangeCode({ clientId, clientSecret, code, verifier, redirectUri });
+  const { refreshToken, scope, expiresInSeconds } = await exchangeCode({ clientId, clientSecret, code, verifier, redirectUri });
   if (!scope.split(/\s+/).includes(GOOGLE_SCOPE)) {
     console.error('');
     console.error(`google-consent: Google granted ${scope || 'no scope'}, not ${GOOGLE_SCOPE}. Run it again and leave the calendar box ticked.`);
     exitCode = 1;
   } else {
+    if (expiresInSeconds) {
+      const days = Math.max(1, Math.round(expiresInSeconds / 86_400));
+      console.log('');
+      console.log(`Note: this access ends by itself in about ${days} day${days === 1 ? '' : 's'} (access for a limited time was chosen on`);
+      console.log('the consent page). For a writer that keeps working, run this again and grant access without a time limit.');
+    }
     console.log('');
     console.log(`The refresh token (shown this once; it is saved nowhere). Set it as ${GOOGLE_REFRESH_TOKEN_VARIABLE}:`);
     console.log('');

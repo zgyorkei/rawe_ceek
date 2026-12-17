@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rawe Ceek: the sessions in your Google Calendar, the one-time setup</title>
+<style>
+  :root { --ink:#1d2330; --muted:#5b6475; --line:#d9dee8; --bg:#f6f7fa; --card:#ffffff; --accent:#0f7fb5; --rec:#1e7a4c; --warn:#8a5a00; --bad:#a3262a; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--ink); background:var(--bg); }
+  main { max-width: 980px; margin: 0 auto; padding: 32px 20px 90px; }
+  h1 { font-size: 1.8rem; margin: 0 0 6px; }
+  h2 { font-size: 1.3rem; margin: 40px 0 10px; border-bottom: 1px solid var(--line); padding-bottom: 6px; }
+  h3 { font-size: 1.05rem; margin: 22px 0 6px; }
+  p, li { margin: 6px 0; }
+  a { color: var(--accent); }
+  .meta { color: var(--muted); font-size: 0.92rem; }
+  .tw { overflow-x: auto; margin: 10px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.9rem; background: var(--card); }
+  th, td { text-align: left; padding: 6px 8px; border: 1px solid var(--line); vertical-align: top; }
+  th { background: #e8f3f9; }
+  code { background: #eef1f6; padding: 1px 5px; border-radius: 4px; font-size: 0.88em; word-break: break-word; }
+  pre { background: #1d2330; color: #f1f4f9; padding: 10px 14px; border-radius: 6px; overflow-x: auto; font-size: 0.88rem; margin: 8px 0; }
+  pre code { background: none; padding: 0; color: inherit; }
+  .tag { display:inline-block; font-size:0.75rem; font-weight:600; padding:1px 7px; border-radius:10px; }
+  .ok { background:#e3f3ea; color:var(--rec); }
+  .un { background:#fff3d9; color:var(--warn); }
+  .no { background:#fbe5e6; color:var(--bad); }
+  .box { background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 6px; padding: 10px 14px; margin: 12px 0; }
+  .box.warn { border-left-color: var(--warn); }
+  .box.good { border-left-color: var(--rec); }
+  ul.check { list-style: none; padding-left: 0; }
+  ul.check > li { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 8px 12px 8px 40px; margin: 8px 0; position: relative; }
+  ul.check > li > input[type=checkbox] { position: absolute; left: 12px; top: 11px; width: 18px; height: 18px; accent-color: var(--rec); }
+  ul.check > li.done { background: #f1f8f4; border-color: #bfe0cc; }
+  .step-h { display: flex; align-items: baseline; gap: 10px; }
+  .step-n { display:inline-block; min-width: 1.8em; text-align: center; font-weight: 700; color: #fff; background: var(--accent); border-radius: 12px; padding: 0 6px; }
+  .progress { position: sticky; top: 0; background: var(--bg); padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 0.92rem; color: var(--muted); z-index: 1; }
+  .progress b { color: var(--ink); }
+  .progress button { font: inherit; font-size: 0.85rem; margin-left: 12px; padding: 2px 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--ink); cursor: pointer; }
+  .shot { border: 1px solid var(--line); border-radius: 6px; background: #fff; padding: 12px 16px; margin: 8px 0; font-size: 0.92rem; }
+  .shot .t { font-weight: 600; }
+  .shot .btn { display: inline-block; border: 1px solid var(--line); border-radius: 4px; padding: 1px 10px; margin-right: 6px; font-size: 0.85rem; }
+  .shot .btn.p { background: #1a73e8; color: #fff; border-color: #1a73e8; }
+</style>
+</head>
+<body>
+<main>
+<h1>Your race sessions in your Google Calendar: the one-time setup</h1>
+<p class="meta">Rawe Ceek, item RW.CAL-SYNC.GOOGLE-API, written 17 Dec 2026. This page is the HTML copy of <code>docs/GOOGLE-CALENDAR-SETUP.md</code>. The user, 12 Dec 2026 (verbatim): "raweceek proposal: Write the events into the user's Google Calendar through the Google Calendar API - okay". Google's pages were read on 17 Dec 2026; each link below gives the date the page itself shows.</p>
+
+<div class="progress" id="progress"><b><span id="done">0</span> of <span id="all">0</span></b> ticked. The ticks are kept in this browser only. <button type="button" id="reset">Clear the ticks</button></div>
+
+<h2>What this sets up</h2>
+<ul>
+  <li><b>Where:</b> the local service on the PC that runs the data sync (<code>rawe-ceek-daily</code>, the PC holding the lease) writes each series' sessions into a calendar of its own in your Google Calendar: <b>Rawe Ceek: Formula 1</b>, <b>Rawe Ceek: FIA WEC</b> and so on. It never writes to your primary calendar or to any calendar it did not make: the one permission it asks for, <code>calendar.app.created</code>, cannot reach them (Google: "Make secondary Google calendars, and see, create, change, and delete events on them", <a href="https://developers.google.com/workspace/calendar/api/auth">Choose Google Calendar API scopes</a>, updated 3 Sep 2026).</li>
+  <li><b>When:</b> right after each sync on that PC, and every 15 minutes; <b>Write now</b> in the app starts one at once.</li>
+  <li><b>How it keeps in step:</b> a session that moves moves its event (the same event, changed in place); a session gone from the data cancels its event; a second run makes no duplicates. Each event carries the same stable id as the iCalendar feed's UID.</li>
+  <li><b>What goes in:</b> the same as the feed: the times in UTC (Google shows them in your own time zone), the track's own time in words in the description ("Track time: Sun 6 Dec, 17:00 (Asia/Dubai)"), the place. <b>Never a result.</b></li>
+  <li><b>What stays as it was:</b> the iCalendar feed and the calendar buttons in the series menu. This is a second way, for you alone, on top of them.</li>
+  <li><b>Your secrets:</b> three user environment variables on that PC, nothing else (no file, no key store, no git, no Firestore, no log). Without them the feature is off, the app says why, and the sync goes on as before.</li>
+</ul>
+<div class="box">About 15 minutes, once. You need the PC that runs the sync, your normal browser signed in to the Google account whose calendar should get the events, and a terminal in this repository's folder.</div>
+
+<h2>Why Personal mode (Google's 7-day limit)</h2>
+<p>Google issues the long-lived refresh token the writer needs. How long it lives depends on how the Google Cloud project is set up:</p>
+<div class="tw"><table>
+  <tr><th>Setup</th><th>How long the access lasts</th><th>What you see when you say yes</th><th>Here</th></tr>
+  <tr>
+    <td><b>Personal</b> user type (one account: the one that made it)</td>
+    <td>Until you revoke it, or it goes unused for six months. "Personal mode apps do not require OAuth app verification, are not subject to the OAuth user cap or 7-day test user token expiration, and do not display the unverified app screen."</td>
+    <td>Your account, then the access request for the calendar permission, then Continue. No warning page.</td>
+    <td><span class="tag ok">CHOSEN</span></td>
+  </tr>
+  <tr>
+    <td><b>External</b>, publishing status <b>In production</b>, not verified</td>
+    <td>Until you revoke it, or it goes unused for six months.</td>
+    <td>First "Google hasn't verified this app": choose <b>Advanced</b>, then <b>Go to &lt;your app&gt; (unsafe)</b>. Then the access request as above.</td>
+    <td><span class="tag un">FALLBACK</span> only if the Personal mode page is not offered to your account</td>
+  </tr>
+  <tr>
+    <td><b>External</b>, publishing status <b>Testing</b></td>
+    <td><b>7 days.</b> "Authorizations by a test user will expire seven days from the time of consent." You would run the consent every week.</td>
+    <td>As the line above.</td>
+    <td><span class="tag no">NO</span></td>
+  </tr>
+</table></div>
+<p class="meta">Sources: <a href="https://support.google.com/cloud/answer/15549945">Manage App Audience</a> (the Personal user type, the 7 days of Testing, the unverified warning In production); <a href="https://support.google.com/cloud/answer/15544987#personal-mode-onboarding">Get started with the Google Auth Platform, "Quick setup for personal use (Personal mode)"</a>; <a href="https://developers.google.com/identity/protocols/oauth2#expiration">Using OAuth 2.0 to Access Google APIs, "Refresh token expiration"</a> (updated 19 Nov 2026: "a refresh token expiring in 7 days" for External in Testing; a token also stops when "The refresh token has not been used for six months" or the access is revoked); <a href="https://support.google.com/cloud/answer/7454865">Unverified apps</a>.</p>
+<div class="box warn"><b>Personal mode is a one-time choice.</b> Google: a Personal project "cannot be switched to External (Testing or In production) or Internal, and existing External or Internal projects cannot be switched to Personal." That is fine here: the app is for you alone. Only the Google account that made the project can say yes; any other gets the error <code>client_user_mismatch</code>. So make it while signed in as the account whose calendar should get the events.</div>
+
+<h2>Before you start</h2>
+<ul class="check">
+  <li><input type="checkbox" id="c-pre-1"> The local service runs on this PC with <code>rawe-ceek-daily</code> on, and this PC holds the lease (README, step 6). The app's Google Calendar part (step 7) tells you if another PC holds it: then do steps 2 to 6 on that PC.</li>
+  <li><input type="checkbox" id="c-pre-2"> Your normal browser is signed in to the Google account whose calendar should get the events.</li>
+</ul>
+
+<h2 class="step-h"><span class="step-n">1</span> Make the project and the client, in Personal mode</h2>
+<ul class="check">
+  <li><input type="checkbox" id="c-1-1"> Open Google's Personal mode onboarding page: <a href="https://console.cloud.google.com/auth/overview/personal">console.cloud.google.com/auth/overview/personal</a>. If it asks for a project, take <b>Create a new project</b>; with none yet, it makes one by itself (named <code>personal-mode-app</code> by default).</li>
+  <li><input type="checkbox" id="c-1-2"> <b>Application type:</b> <b>Desktop app</b>. A desktop client needs no redirect address: the consent command listens on <code>127.0.0.1</code> on a free port, which Google allows for a desktop client (<a href="https://developers.google.com/identity/protocols/oauth2/native-app">OAuth 2.0 for iOS &amp; Desktop Apps</a>, updated 10 Dec 2026, "Loopback IP address").</li>
+  <li><input type="checkbox" id="c-1-3"> Leave <b>Use this client for an AI-powered agent</b> unticked. Tick the <b>Terms of Service</b> box. <b>Continue</b>.</li>
+  <li><input type="checkbox" id="c-1-4"> The <b>OAuth client created</b> dialog shows the <b>Client ID</b> and the <b>Client secret</b>. <b>Keep the dialog open and go on with step 2 now:</b> Google, "after you close this dialog, the full client secret will not be visible or downloadable again". Copy them from the dialog; do not take <b>Download JSON</b> (a file with the secret, which then has to be kept safe), and never put either value in this repository.</li>
+</ul>
+<div class="box">If the page warns "Some requested APIs could not be auto-enabled", finish it anyway: step 3 enables the Calendar API. If the Personal mode page is not offered to your account, see <a href="#fallback">The fallback</a> at the end, then go on with step 2.</div>
+
+<h2 class="step-h"><span class="step-n">2</span> Put the client id and the secret in two user variables</h2>
+<ul class="check">
+  <li><input type="checkbox" id="c-2-1"> Windows search: <b>Edit environment variables for your account</b>. Under <b>User variables</b>, <b>New...</b>: the name <code>RAWE_CEEK_GOOGLE_CLIENT_ID</code>, the value the <b>Client ID</b> from the dialog. OK.</li>
+  <li><input type="checkbox" id="c-2-2"> <b>New...</b> again: the name <code>RAWE_CEEK_GOOGLE_CLIENT_SECRET</code>, the value the <b>Client secret</b>. OK, then OK to close the window. Now you may close Google's dialog.</li>
+  <li><input type="checkbox" id="c-2-3"> Open a <b>new</b> terminal (a terminal that was open before keeps the old variables; if a new tab does not see them, close the terminal app and start it again). This prints <code>True</code> twice, never the values:
+<pre><code>[bool]$env:RAWE_CEEK_GOOGLE_CLIENT_ID; [bool]$env:RAWE_CEEK_GOOGLE_CLIENT_SECRET</code></pre></li>
+</ul>
+<div class="box">Why the window and not a <code>SetEnvironmentVariable</code> line: a value typed into PowerShell is kept in its history file (PSReadLine), so a secret pasted there stays on disk. The window keeps it out of the history. The names are fixed in <code>service/sync/google.mjs</code>; <code>desktop-kit.app.json</code> lists them as the app's secrets.</div>
+
+<h2 class="step-h"><span class="step-n">3</span> Turn on the Google Calendar API in the project</h2>
+<ul class="check">
+  <li><input type="checkbox" id="c-3-1"> Open <a href="https://console.cloud.google.com/apis/enableflow;apiid=calendar-json.googleapis.com">the Calendar API's enable page</a>, check that the project at the top is the one from step 1, and choose <b>Enable</b>. The same by hand: Menu, <b>APIs &amp; Services</b>, <b>Library</b>, <b>Google Calendar API</b>, <b>Enable</b> (<a href="https://developers.google.com/workspace/guides/enable-apis">Enable Google Workspace APIs</a>, updated 10 Dec 2026). If it already shows <b>Manage</b>, it is on.</li>
+</ul>
+
+<h2 class="step-h"><span class="step-n">4</span> Say yes once: the consent command</h2>
+<ul class="check">
+  <li><input type="checkbox" id="c-4-1"> In the new terminal, in this repository's folder:
+<pre><code>npm run google-consent</code></pre>
+  It listens on <code>127.0.0.1</code>, opens Google's consent page in your normal browser (as a clicked link would: no debugging port, nothing attached to the browser), and prints the address too. If the browser does not open, open the printed address yourself; <code>npm run google-consent -- --no-browser</code> only prints it. It waits 5 minutes (<code>-- --timeout 600</code> for 10).</li>
+  <li><input type="checkbox" id="c-4-2"> In the browser: choose your Google account. Then Google asks for one thing. What you see (the wording is Google's and may differ a little):
+    <div class="shot">
+      <div class="t">&lt;your app&gt; wants access to your Google Account</div>
+      <div>&#9745; Make secondary Google calendars, and see, create, change, and delete events on them</div>
+      <div style="margin-top:8px"><span class="btn">Cancel</span><span class="btn p">Continue</span></div>
+    </div>
+    Leave the box ticked and choose <b>Continue</b>. The app's own name and logo show only for a verified app (<a href="https://support.google.com/cloud/answer/15544987">Get started</a>), so Google may show the project's id or a plain name instead. In Personal mode there is no warning page before it. With <a href="#fallback">the fallback</a>, "Google hasn't verified this app" comes first: <b>Advanced</b>, then <b>Go to &lt;your app&gt; (unsafe)</b>; that is your own app.</li>
+  <li><input type="checkbox" id="c-4-3"> If the page offers access <b>for a limited time</b>, do not take it: the writer would stop when it runs out. Google calls this "time-based access" and sends an end date with the token only then (<a href="https://developers.google.com/identity/protocols/oauth2/native-app">OAuth 2.0 for iOS &amp; Desktop Apps</a>, "refresh_token_expires_in"); the command says so if it happened.</li>
+  <li><input type="checkbox" id="c-4-4"> The browser says the consent is done; the terminal prints the refresh token <b>once</b>. It is written nowhere else. Go on with step 5 while it is on the screen.</li>
+</ul>
+
+<h2 class="step-h"><span class="step-n">5</span> Put the refresh token in the third variable</h2>
+<ul class="check">
+  <li><input type="checkbox" id="c-5-1"> <b>Edit environment variables for your account</b>, <b>User variables</b>, <b>New...</b>: the name <code>RAWE_CEEK_GOOGLE_REFRESH_TOKEN</code>, the value the token the terminal printed. OK, OK.</li>
+  <li><input type="checkbox" id="c-5-2"> Clear the terminal so the token leaves the screen:
+<pre><code>cls</code></pre></li>
+  <li><input type="checkbox" id="c-5-3"> Optional, the same way (plain values, not secrets):
+    <ul>
+      <li><code>RAWE_CEEK_GOOGLE_SERIES</code>: the series to write, such as <code>f1,wec</code>. The ids are <code>f1</code>, <code>f2</code>, <code>f3</code>, <code>f1academy</code>, <code>wec</code>, <code>fe</code>. Unset: all six, each in its own calendar.</li>
+      <li><code>RAWE_CEEK_GOOGLE_WEC_CLASS</code>: <code>hypercar</code> (unset, the same as the feed's default) or <code>lmgt3</code>, the WEC class whose sessions go in.</li>
+    </ul>
+  </li>
+</ul>
+
+<h2 class="step-h"><span class="step-n">6</span> Restart the local service</h2>
+<ul class="check">
+  <li><input type="checkbox" id="c-6-1"> The service reads the variables when it starts. In a <b>new</b> terminal, in the desktop-kit folder of this PC:
+<pre><code>node bin/desktop-kit-service.mjs stop</code></pre>
+<pre><code>node bin/desktop-kit-service.mjs start</code></pre>
+  (Signing out of Windows and in again does the same: the service starts at login.)</li>
+</ul>
+
+<h2 class="step-h"><span class="step-n">7</span> Check it in the app</h2>
+<ul class="check">
+  <li><input type="checkbox" id="c-7-1"> In Rawe Ceek, on this PC (the installed app or the page in Chrome: the same page), open the series menu. Under <b>Your calendar</b>, open <b>Google Calendar</b>. It says <b>Google Calendar: on</b>, which series go in, and every 15 minutes and after each sync.</li>
+  <li><input type="checkbox" id="c-7-2"> Choose <b>Write now</b>. The first run makes the calendars and writes up to 250 events; the rest follow in the next runs, 15 minutes apart. The line under it gives the last write (such as "Last write: 17 Dec, 21:04, 250 added, 0 moved, 0 cancelled, 6 calendars made, more in the next run, by Write now.") and the last error, if any.</li>
+  <li><input type="checkbox" id="c-7-3"> In Google Calendar, under <b>My calendars</b>: <b>Rawe Ceek: Formula 1</b> and the others, with the sessions in them. Their colour and whether they show are yours to set there.</li>
+</ul>
+<p>What the Google Calendar part can say instead, and what to do:</p>
+<div class="tw"><table>
+  <tr><th>It says</th><th>Do</th></tr>
+  <tr><td>off (RAWE_CEEK_GOOGLE_... is not set on this PC)</td><td>Steps 2 and 5, then step 6. A variable set after the service started is not seen until it restarts.</td></tr>
+  <tr><td>It runs with the sync on &lt;another PC&gt; (or: on the PC that holds the lease, and none holds it yet; or: the sync is not added on this PC)</td><td>The writer runs beside the sync. Set the variables on the PC that holds the lease (<code>node bin/desktop-kit-service.mjs lease</code> shows it), or move the lease here.</td></tr>
+  <tr><td>Google refused the refresh token (invalid_grant) ...</td><td>The access was revoked, went unused for six months, or was made in Testing (7 days). Step 4 again, then step 5 (replace the value) and step 6.</td></tr>
+  <tr><td>Google refused the OAuth client (invalid_client) ...</td><td>The id or the secret is wrong, or the client was deleted (see below). Check step 2; a new client needs step 4 again.</td></tr>
+  <tr><td>A 403 naming the Google Calendar API as not used or disabled</td><td>Step 3.</td></tr>
+  <tr><td>Error 400: client_user_mismatch (in the browser, step 4)</td><td>You said yes with another account than the one that made the Personal project. Choose that account.</td></tr>
+</table></div>
+
+<h2>What can stop it later</h2>
+<ul>
+  <li><b>Six months unused.</b> A refresh token unused for six months stops working, and Google deletes an OAuth client unused for six months (with an email 30 days before; <a href="https://support.google.com/cloud/answer/15549257">Manage OAuth Clients</a>). The writer uses both every 15 minutes while the PC runs, so neither happens while you use it.</li>
+  <li><b>Running the consent many times.</b> Google keeps at most 100 live refresh tokens per account and client and silently retires the oldest beyond that. Run step 4 only when the app asks you to.</li>
+  <li><b>You revoke it</b> (below), or change the client's secret in the console (then step 2 again).</li>
+</ul>
+
+<h2>How to turn it off</h2>
+<ul class="check">
+  <li><input type="checkbox" id="c-off-1"> <b>Pause:</b> delete <code>RAWE_CEEK_GOOGLE_REFRESH_TOKEN</code> (or all three variables) in the same window, then step 6. The app says off and why; the calendars stay as they were.</li>
+  <li><input type="checkbox" id="c-off-2"> <b>Withdraw the access:</b> <a href="https://myaccount.google.com/connections">myaccount.google.com/connections</a>, the app, <b>Delete all connections</b> (or remove its access). The writer then reports the refused token and writes nothing.</li>
+  <li><input type="checkbox" id="c-off-3"> <b>Remove the events:</b> in Google Calendar, each <b>Rawe Ceek: ...</b> calendar, Settings, <b>Remove calendar</b>, <b>Delete</b>. While the variables are still set, the writer makes a removed calendar again at its next run, so pause it first.</li>
+</ul>
+
+<h2 id="fallback">The fallback: External, In production</h2>
+<p>Only if the Personal mode page is not offered to your account. In the <a href="https://console.cloud.google.com/auth/overview">Google Auth Platform</a> of a new project (<a href="https://developers.google.com/workspace/guides/configure-oauth-consent">Configure the OAuth consent screen</a>, updated 18 Nov 2026):</p>
+<ul class="check">
+  <li><input type="checkbox" id="c-fb-1"> <b>Get started</b> (or <b>Branding</b>): an app name such as Rawe Ceek, your email as the support and contact email. <b>Audience</b>: <b>External</b>.</li>
+  <li><input type="checkbox" id="c-fb-2"> <b>Audience</b>, Publishing status: <b>Publish app</b>, so it says <b>In production</b>. Not Testing: its tokens last 7 days. Google offers verification for a published app; you need none for yourself, you will only see the warning described in step 4.</li>
+  <li><input type="checkbox" id="c-fb-3"> <b>Clients</b>, <b>Create client</b>, <b>Desktop app</b>, any name. The dialog shows the id and the secret once: step 2 now, then steps 3 to 7.</li>
+</ul>
+
+<h2>For reference</h2>
+<ul>
+  <li>The code: <code>service/sync/google.mjs</code> (the writer, the consent helpers), its hook and schedule in <code>service/rawe-ceek-daily.mjs</code>, the command <code>scripts/google-consent.mjs</code>, the app's part <code>src/components/cal/GoogleCal.tsx</code>.</li>
+  <li>The service's routes, on the PC holding the sync: <code>GET http://127.0.0.1:47380/services/rawe-ceek-daily/google/status</code> (on or off and why, the last write, the last error; never a secret) and <code>POST .../google/write-now</code> (<code>202</code> started, <code>409</code> already running, <code>503</code> off, with why).</li>
+  <li>The calendars' ids (not secrets: an id opens nothing) are kept in Firestore at <code>meta/googleCalendar</code>, so a lease that moves to another PC finds the same calendars.</li>
+  <li>Not built: the same for Outlook through Microsoft Graph, a possible follow-up.</li>
+</ul>
+</main>
+<script>
+  // The ticks are kept in this browser only (localStorage), by each box's id. No outside script, no request.
+  (function () {
+    var KEY = 'rawe-ceek-google-setup-ticks';
+    var boxes = Array.prototype.slice.call(document.querySelectorAll('ul.check input[type=checkbox]'));
+    var saved = {};
+    try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { saved = {}; }
+    function paint() {
+      var done = 0;
+      boxes.forEach(function (b) { b.parentElement.classList.toggle('done', b.checked); if (b.checked) done++; });
+      document.getElementById('done').textContent = String(done);
+      document.getElementById('all').textContent = String(boxes.length);
+    }
+    boxes.forEach(function (b) {
+      b.checked = !!saved[b.id];
+      b.addEventListener('change', function () {
+        saved[b.id] = b.checked;
+        try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) { /* private window: ticks last for this visit */ }
+        paint();
+      });
+    });
+    document.getElementById('reset').addEventListener('click', function () {
+      saved = {};
+      try { localStorage.removeItem(KEY); } catch (e) { /* ignore */ }
+      boxes.forEach(function (b) { b.checked = false; });
+      paint();
+    });
+    paint();
+  })();
+</script>
+</body>
+</html>

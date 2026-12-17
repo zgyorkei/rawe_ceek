@@ -627,15 +627,18 @@ export function consentUrl(o) {
 /**
  * The code's exchange for the tokens (the refresh token among them).
  * @param {{ clientId: string, clientSecret: string, code: string, verifier: string, redirectUri: string, fetch?: typeof fetch }} o
- * @returns {Promise<{ refreshToken: string, scope: string }>}
+ * `expiresInSeconds` is set only when the token runs out by itself: Google sends refresh_token_expires_in "only when the
+ * user grants time-based access" (OAuth 2.0 for iOS & Desktop Apps, the token response).
+ * @returns {Promise<{ refreshToken: string, scope: string, expiresInSeconds?: number }>}
  */
 export async function exchangeCode(o) {
   const body = new URLSearchParams({ client_id: o.clientId, client_secret: o.clientSecret, code: o.code, code_verifier: o.verifier, grant_type: 'authorization_code', redirect_uri: o.redirectUri });
   const r = await (o.fetch ?? fetch)(GOOGLE_TOKEN_URL, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body.toString() });
-  const data = /** @type {{ refresh_token?: string, scope?: string, error?: string }} */ (await r.json().catch(() => ({})));
+  const data = /** @type {{ refresh_token?: string, scope?: string, refresh_token_expires_in?: number, error?: string }} */ (await r.json().catch(() => ({})));
   if (!r.ok) throw new GoogleError(tokenProblem(r.status, data), r.status, 'token');
   if (typeof data.refresh_token !== 'string' || !data.refresh_token) {
     throw new Error('Google gave no refresh token: remove Rawe Ceek at https://myaccount.google.com/connections and run the command again.');
   }
-  return { refreshToken: data.refresh_token, scope: String(data.scope ?? '') };
+  const expires = Number(data.refresh_token_expires_in);
+  return { refreshToken: data.refresh_token, scope: String(data.scope ?? ''), ...(Number.isFinite(expires) && expires > 0 ? { expiresInSeconds: expires } : {}) };
 }

@@ -606,4 +606,13 @@ describe('the one-time consent', () => {
     await expect(exchangeCode({ ...o, fetch: answer(200, { access_token: 'a' }) })).rejects.toThrow(/myaccount\.google\.com\/connections/);
     await expect(exchangeCode({ ...o, fetch: answer(401, { error: 'invalid_client' }) })).rejects.toThrow(/RAWE_CEEK_GOOGLE_CLIENT_ID and RAWE_CEEK_GOOGLE_CLIENT_SECRET/);
   });
+
+  it('names a time-limited grant (refresh_token_expires_in), and only then', async () => {
+    const answer = (body: unknown) => (async () => new Response(JSON.stringify(body), { status: 200 })) as unknown as typeof fetch;
+    const o = { clientId: 'id', clientSecret: 'sec', code: 'c', verifier: 'v', redirectUri: 'http://127.0.0.1:1' };
+    const limited = await exchangeCode({ ...o, fetch: answer({ refresh_token: 'r-made-up', scope: GOOGLE_SCOPE, refresh_token_expires_in: 86_400 }) });
+    expect(limited.expiresInSeconds).toBe(86_400);
+    const lasting = await exchangeCode({ ...o, fetch: answer({ refresh_token: 'r-made-up', scope: GOOGLE_SCOPE, refresh_token_expires_in: 'never' }) });
+    expect('expiresInSeconds' in lasting).toBe(false);
+  });
 });
