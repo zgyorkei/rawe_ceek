@@ -2,6 +2,7 @@ import type { Prefs } from '../../lib/calendar';
 import { CAL_APPS, LATEST_NOTE, REFRESH_NOTE, calAppStore, feedName, feedOrigin, feedPath, subscribeLink, useCalApp, type CalApp } from '../../lib/calSync';
 import { SERIES_IDS, SERIES_NAMES, type SeriesId } from '../../lib/ids';
 import ExternalLink from '../ExternalLink';
+import GoogleCal from './GoogleCal';
 
 // RW.CAL-SYNC: one click puts a series (or all the series shown) into the user's own calendar as a subscription, which
 // the calendar app fetches again by itself, so a moved session moves there too. Google's and Outlook.com's pages open
@@ -79,6 +80,7 @@ export function CalSyncPanel({ prefs }: { prefs: Prefs }) {
         One click per series (the calendar button beside each), or all shown at once. The calendar fetches it again by itself, so a moved session moves there too; no results go in. {REFRESH_NOTE[app]} {LATEST_NOTE}
         {!base && ' The buttons need the site\'s public address: open the deployed site, or set VITE_PUBLIC_ORIGIN.'}
       </p>
+      <GoogleCal />
     </section>
   );
 }

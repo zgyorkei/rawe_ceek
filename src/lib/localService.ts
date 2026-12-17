@@ -89,3 +89,69 @@ export async function fetchNow(fetcher: typeof fetch = fetch, timeoutMs = 5000):
     return 'unreachable';
   }
 }
+
+// RW.CAL-SYNC.GOOGLE-API: the sync's service also writes the sessions into the user's Google Calendar
+// (service/sync/google.mjs), at /services/rawe-ceek-daily/google/.
+
+/** What put a Google Calendar write in motion. */
+export type GoogleCalTrigger = 'schedule' | 'after-sync' | 'write-now';
+
+/** How one Google Calendar write ended. */
+export interface GoogleCalRun {
+  trigger: GoogleCalTrigger;
+  startedAt: string;
+  endedAt: string;
+  ok: boolean;
+  added: number;
+  moved: number;
+  cancelled: number;
+  unchanged: number;
+  /** More was due than one run writes (250): the rest goes in the next run. */
+  more: boolean;
+  calendarsMade: string[];
+  errors: { series: string | null; message: string }[];
+}
+
+/** The writer's status as GET /services/rawe-ceek-daily/google/status answers it: variable names only, never a value. */
+export interface GoogleCalStatus {
+  on: boolean;
+  /** Why it is off (its variables not set on this PC), or null. */
+  why: string | null;
+  missing: string[];
+  series: string[];
+  wecClass: 'hypercar' | 'lmgt3';
+  notes: string[];
+  everyMinutes: number;
+  running: { trigger: GoogleCalTrigger; startedAt: string } | null;
+  lastWrite: GoogleCalRun | null;
+  /** The last error of any write, kept until a later one. */
+  lastError: { at: string; message: string } | null;
+  calendars: { series: string; title: string }[];
+}
+
+/** The Google Calendar writer's status on this PC, or null when it does not answer here (no sync, or a service older than it). */
+export async function googleCalStatus(fetcher: typeof fetch = fetch, timeoutMs = 1500): Promise<GoogleCalStatus | null> {
+  try {
+    const r = await fetcher(serviceRoute(SYNC_SERVICE, 'google/status'), { signal: AbortSignal.timeout(timeoutMs) });
+    if (!r.ok) return null;
+    return (await r.json()) as GoogleCalStatus;
+  } catch {
+    return null;
+  }
+}
+
+/** What "Write now" got: started, already running, off (its variables not set), or no answer. */
+export type GoogleWriteNowResult = 'started' | 'running' | 'off' | 'unreachable';
+
+/** Asks the writer on this PC to write the sessions into Google Calendar now. */
+export async function googleWriteNow(fetcher: typeof fetch = fetch, timeoutMs = 5000): Promise<GoogleWriteNowResult> {
+  try {
+    const r = await fetcher(serviceRoute(SYNC_SERVICE, 'google/write-now'), { method: 'POST', signal: AbortSignal.timeout(timeoutMs) });
+    if (r.status === 202) return 'started';
+    if (r.status === 409) return 'running';
+    if (r.status === 503) return 'off';
+    return 'unreachable';
+  } catch {
+    return 'unreachable';
+  }
+}

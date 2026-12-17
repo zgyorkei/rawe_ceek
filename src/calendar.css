@@ -125,6 +125,18 @@
   border: 1px solid var(--cy); border-radius: 3px; font: 700 11.5px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--cy); text-decoration: none; }
 .rw .cal-all:hover { background: color-mix(in srgb, var(--cy) 20%, transparent); }
 .rw .cal-note { padding: 0 14px; font-size: 10.5px; line-height: 1.45; color: var(--mut); }
+/* RW.CAL-SYNC.GOOGLE-API: the Google Calendar part, asked of the local service only once opened */
+.rw .gcal { margin: 0 14px; border: 1px solid var(--ln2); border-radius: 3px; }
+.rw .gcal summary { min-height: 34px; display: flex; align-items: center; padding: 0 10px; cursor: pointer; font: 600 10.5px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--mut); }
+.rw .gcal summary:hover { color: var(--fg); background: var(--pn2); }
+.rw .gcal[open] summary { border-bottom: 1px solid var(--ln); }
+.rw .gcal-line { margin: 0; padding: 6px 10px 0; font-size: 11px; line-height: 1.45; color: var(--mut); overflow-wrap: anywhere; }
+.rw .gcal-head { font-weight: 700; color: var(--fg); }
+.rw .gcal-head.on { color: var(--cy); }
+.rw .gcal-act { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; padding: 8px 10px 10px; font-size: 11px; color: var(--mut); }
+.rw .gcal-act button { min-height: 32px; padding: 0 10px; background: transparent; border: 1px solid var(--cy); border-radius: 3px; font: 700 10.5px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--cy); }
+.rw .gcal-act button:hover:not(:disabled) { background: color-mix(in srgb, var(--cy) 14%, transparent); }
+.rw .gcal-act button:disabled { opacity: .45; cursor: not-allowed; }
 .rw .cls { display: flex; gap: 4px; padding: 0 12px 8px 87px; }
 .rw .cls button { min-height: 32px; padding: 0 9px; background: transparent; border: 1px solid var(--ln2); border-radius: 3px; font: 600 10.5px var(--mono); letter-spacing: .05em; text-transform: uppercase; color: var(--mut); }
 .rw .cls button.on { border-color: var(--cy); color: var(--cy); background: color-mix(in srgb, var(--cy) 14%, transparent); }
