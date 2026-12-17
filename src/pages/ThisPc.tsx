@@ -135,7 +135,7 @@ function SyncPanel({ health }: { health: ServiceHealth }) {
       {warnings.length > 0 && (
         <>
           <h3>Warnings of the last fetch</h3>
-          <p>The rest was written; these rows were kept as &quot;Unknown driver&quot; or left out.</p>
+          <p>The rest was written; these rows were kept as &quot;Unknown driver&quot; (or &quot;Unknown team&quot;) or left out.</p>
           <ul>
             {warnings.map((e, i) => <li key={i}>{seriesName(e.series)}, {e.what}: {e.message}</li>)}
           </ul>

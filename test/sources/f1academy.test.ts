@@ -239,6 +239,61 @@ describe('F1 Academy standings', () => {
     expect(other.calls).toEqual([`${BASE}/Racing-Series/Standings/Driver`, `${BASE}/Racing-Series/Standings/Driver?seasonId=3`]);
   });
 
+  // RW.SYNC.NO-NAME-PARSERS: a row with no name is kept while it has points, else left out; the table is still written
+  type Standing = { FullName?: string | null; DisplayName?: string | null; TotalPoints: number | null };
+  function pageWith(file: string, edit: (rows: Standing[]) => void): string {
+    const html = fixture(file);
+    const tag = /(<script id="__NEXT_DATA__"[^>]*>)([\s\S]*?)(<\/script>)/;
+    const found = tag.exec(html);
+    if (!found) throw new Error(`no page data in ${file}`);
+    const data = JSON.parse(found[2]);
+    edit(data.props.pageProps.pageData.Standings);
+    return html.replace(tag, (_all, open: string, _json: string, close: string) => open + JSON.stringify(data) + close);
+  }
+  const noName = (r: Standing) => {
+    r.FullName = '';
+    r.DisplayName = null;
+  };
+
+  it('keeps a driver with no name as "Unknown driver" while she has points, else leaves her out: the table and the warnings', async () => {
+    const page = pageWith('standings-driver.html', (rows) => {
+      noName(rows[1]);
+      noName(rows[4]);
+      rows[4].TotalPoints = null;
+    });
+    const warnings: string[] = [];
+    const deps = { ...fake({ [`${BASE}/Racing-Series/Standings/Driver`]: { status: 200, text: page } }).deps, warn: (m: string) => warnings.push(m) };
+    const { drivers, teams } = await source.standings(2026, deps);
+    expect(drivers).toMatchObject({ kind: 'drivers', afterRound: 6 });
+    expect(drivers?.rows.map((r) => [r.position, r.name, r.team, r.points])).toEqual([
+      [1, 'Alisha Palmowski', 'Campos Racing', 209],
+      [2, 'Unknown driver', 'MP Motorsport', 134],
+      [3, 'Emma Felbermayr', 'Rodin Motorsport', 125],
+      [4, 'Alba Larsen', 'MP Motorsport', 104],
+    ]);
+    expect(teams?.rows).toHaveLength(5);
+    expect(warnings).toEqual([
+      'drivers standings row 2 has no driver name: kept as "Unknown driver"',
+      'drivers standings row 5 has no driver name or points: left out',
+    ]);
+  });
+
+  it('keeps a team with no name as "Unknown team" while it has points', () => {
+    const warnings: string[] = [];
+    const page = pageWith('standings-team.html', (rows) => noName(rows[0]));
+    const teams = parseStandings(page, 'teams', (m) => warnings.push(m));
+    expect(teams?.rows[0]).toEqual({ position: 1, name: 'Unknown team', points: 298 });
+    expect(teams?.rows[1]).toEqual({ position: 2, name: 'MP Motorsport', points: 250 });
+    expect(warnings).toEqual(['teams standings row 1 has no team name: kept as "Unknown team"']);
+  });
+
+  it('still throws a ShapeError for a named row with no points', () => {
+    const page = pageWith('standings-driver.html', (rows) => {
+      rows[2].TotalPoints = null;
+    });
+    expect(() => parseStandings(page, 'drivers')).toThrow(ShapeError);
+  });
+
   it('answers null for a table nobody has points in yet', () => {
     const none = fixture('standings-team.html').replace(/"TotalPoints":\d+,"RacePoints":\[[^"]*?\]\]/g, '"TotalPoints":0,"RacePoints":[]');
     expect(parseStandings(none, 'teams')).toBeNull();

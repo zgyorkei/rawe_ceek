@@ -262,6 +262,42 @@ describe('the results of a finished session', () => {
     expect(s.notices[0].body).toBe('Abu Dhabi Grand Prix. Leclerc wins from Norris');
   });
 
+  describe('a winner the source gave no name (RW.SYNC.NO-NAME-PARSERS)', () => {
+    const now = race + 2 * HOUR;
+    const names = settings((d) => ({ ...d, resultNames: true }));
+    const withWinner = (winner: string, second: string, summary?: string): ResultDoc => ({
+      ...result('2026-12-20T15:00:00Z', summary),
+      rows: [
+        { position: 1, driverName: winner, team: 'Ferrari', timeOrGap: '1:26:00' },
+        { position: 2, driverName: second, team: 'McLaren', timeOrGap: '+1.2' },
+        { position: 3, driverName: 'Oscar Piastri', team: 'McLaren', timeOrGap: '+3.4' },
+      ],
+    });
+    const body = (doc: ResultDoc, shown: boolean) =>
+      plan(input(now, { ...(shown ? { settings: names } : {}), seasons: [done], results: { 'f1/2026/r24-race': doc } })).notices[0].body;
+
+    it('names nobody while the winners are hidden, the default, whatever the rows and the summary hold', () => {
+      const hidden = `Abu Dhabi Grand Prix. ${RESULT_NO_NAMES}`;
+      expect(body(withWinner('Unknown driver', 'Lando Norris'), false)).toBe(hidden);
+      expect(body(withWinner('Unknown driver', 'Lando Norris', 'Unknown driver (Ferrari) won the Race'), false)).toBe(hidden);
+    });
+
+    it('says only that the results are in when the winner has no name and the winners are shown', () => {
+      expect(body(withWinner('Unknown driver', 'Lando Norris'), true)).toBe('Abu Dhabi Grand Prix. The results are in.');
+      expect(body(withWinner('', 'Lando Norris'), true)).toBe('Abu Dhabi Grand Prix. The results are in.');
+    });
+
+    it('does not tell a stored summary that names "Unknown driver"', () => {
+      const old = withWinner('Unknown driver', 'Lando Norris', 'Unknown driver (Ferrari) won the Race, ahead of Lando Norris and Oscar Piastri.');
+      expect(body(old, true)).toBe('Abu Dhabi Grand Prix. The results are in.');
+      expect(body(old, true)).not.toContain('Unknown driver');
+    });
+
+    it('leaves a runner-up with no name out of the top three', () => {
+      expect(body(withWinner('Charles Leclerc', 'Unknown driver'), true)).toBe('Abu Dhabi Grand Prix. 1. Charles Leclerc (Ferrari), 3. Oscar Piastri (McLaren)');
+    });
+  });
+
   it('sends no old result (a first run, or a sync after days away)', () => {
     const p = plan(input(race + 2 * DAY, { seasons: [done], results: { 'f1/2026/r24-race': result('2026-12-20T15:00:00Z') } }));
     expect(p.notices).toEqual([]);

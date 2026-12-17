@@ -98,6 +98,8 @@ const sourceDeps = (source, deps, report, what) => ({
   now: deps.now,
   ...(source.series === 'wec' && deps.repair ? { repair: deps.repair } : {}),
   warn: (message) => {
+    // once per row per run: a source that reads a page again for each session says the same row again (RW.SYNC.NO-NAME-PARSERS)
+    if (report.warnings.some((w) => w.series === source.series && w.message === message)) return;
     report.warnings.push({ series: source.series, at: report.at, what, message });
     deps.log?.warn(`${source.series} ${what}: ${message}`);
   },
