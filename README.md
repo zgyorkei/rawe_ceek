@@ -35,6 +35,12 @@ npm run check
 
 The type check, the tests and the web build (`dist/`). `npm run preview` serves the build on the same port.
 
+```powershell
+npm run lint
+```
+
+ESLint with typescript-eslint's type-aware rules (`eslint.config.mjs`). It fails on an error. The plain `.mjs` code (the sync service, the scripts) has no types, so its `any` findings show as warnings until that code gets JSDoc types.
+
 ## The data
 
 The race data is in Firestore, so the phone and every PC see the same calendar and the same results (`src/lib/raceData.ts` has the types and the paths; RW.RESEARCH 6.2 has the reasons):
