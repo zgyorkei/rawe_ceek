@@ -3,11 +3,11 @@
 import type { Server } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import express from 'express';
-import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import demo from './fixtures/demo/race-data.json';
 import { buildFeed, escapeText, feedTitle, feedYears, fold, parseFeedRequest, trackTime, type FeedRequest } from '../lib/cal/feed';
 import { FEED_CACHE, registerCalendarRoute, type SeasonReader } from '../lib/cal/route';
-import { defaultCalApp, feedOrigin, feedPath, subscribeLink } from '../src/lib/calSync';
+import { defaultCalApp, feedOrigin, feedPath, isLocalHost, subscribeLink } from '../src/lib/calSync';
 import type { ResultDoc, Round, SeasonDoc, Session } from '../src/lib/raceData';
 
 const NOW = Date.parse('2026-12-01T10:00:00Z');
@@ -55,15 +55,56 @@ describe('the feed of a series', () => {
     expect(text.replace(/\r\n/g, '')).not.toMatch(/\n/);
   });
 
-  it('keeps the UID when the session moves, and the moved event carries a higher SEQUENCE', () => {
+  it('keeps the UID when the session moves, and the moved event carries another SEQUENCE', () => {
     const before = events(buildFeed({ req: ask('f1.ics'), seasons: [f1([race])], now: NOW, origin: null }))[0];
     const moved = events(buildFeed({ req: ask('f1.ics'), seasons: [f1([{ ...race, startUtc: '2026-12-06T14:00:00Z' }], '2026-12-02T08:00:00Z')], now: NOW + 86_400_000, origin: null }))[0];
     expect(before.UID).toBe('f1-2026-r24-race@rawe-ceek');
     expect(moved.UID).toBe(before.UID);
     expect([before.DTSTART, moved.DTSTART]).toEqual(['20261206T130000Z', '20261206T140000Z']);
-    expect(Number(moved.SEQUENCE)).toBeGreaterThan(Number(before.SEQUENCE));
+    expect(moved.SEQUENCE).not.toBe(before.SEQUENCE);
     expect(moved['LAST-MODIFIED']).toBe('20261202T080000Z');
     expect(moved.DTSTAMP).toBe('20261202T100000Z');
+  });
+
+  it('changes an event\'s SEQUENCE only when that event\'s own fields change, not when the season is written again', () => {
+    const q = session('r24-q', 'qualifying', '2026-12-05T14:00:00Z');
+    const bySession = (text: string) => Object.fromEntries(events(text).map((e) => [e.UID.split('@')[0], e]));
+    const first = bySession(buildFeed({ req: ask('f1.ics'), seasons: [f1([q, race])], now: NOW, origin: 'https://rawe.example' }));
+    // a later fetch of the same round (a new fetchedAt, a later DTSTAMP) with the race moved and the qualifying untouched
+    const next = bySession(buildFeed({ req: ask('f1.ics'), seasons: [f1([q, { ...race, startUtc: '2026-12-06T14:00:00Z' }], '2026-12-02T08:00:00Z')], now: NOW + 86_400_000, origin: 'https://rawe.example' }));
+    expect(next['f1-2026-r24-q'].SEQUENCE).toBe(first['f1-2026-r24-q'].SEQUENCE);
+    expect(next['f1-2026-r24-q']['LAST-MODIFIED']).toBe('20261202T080000Z');
+    expect(next['f1-2026-r24-race'].SEQUENCE).not.toBe(first['f1-2026-r24-race'].SEQUENCE);
+    // the same event read again after a rebuild, even of another season document object, gives the same number
+    const again = bySession(buildFeed({ req: ask('f1.ics'), seasons: [JSON.parse(JSON.stringify(f1([q, race]))) as SeasonDoc], now: NOW + 5, origin: 'https://rawe.example' }));
+    expect(again['f1-2026-r24-race'].SEQUENCE).toBe(first['f1-2026-r24-race'].SEQUENCE);
+    for (const e of Object.values(first)) expect(e.SEQUENCE).toMatch(/^\d{1,10}$/);
+    // a status change (cancelled) is the event's own field too
+    const cancelled = bySession(buildFeed({ req: ask('f1.ics'), seasons: [f1([q, { ...race, status: 'cancelled' }])], now: NOW, origin: 'https://rawe.example' }));
+    expect(cancelled['f1-2026-r24-race'].SEQUENCE).not.toBe(first['f1-2026-r24-race'].SEQUENCE);
+  });
+
+  it('leaves out a session whose date is no date and logs it, and keeps the rest of the feed', () => {
+    const logged: string[] = [];
+    const bad = session('r24-bad', 'practice', 'not a date');
+    const badDay = session('r24-bad-day', 'practice', '2026-12-04T09:30:00Z', { timeConfidence: 'placeholder', localDate: '2026-13-45' });
+    const text = buildFeed({ req: ask('f1.ics'), seasons: [f1([bad, race, badDay])], now: NOW, origin: null, log: (m) => logged.push(m) });
+    expect(events(text).map((e) => e.UID)).toEqual(['f1-2026-r24-race@rawe-ceek']);
+    expect(logged).toHaveLength(2);
+    expect(logged[0]).toContain('f1 2026 round 24 session r24-bad');
+    expect(logged[1]).toContain('session r24-bad-day');
+    // a bad end is no reason to leave a session out: its length comes from its kind
+    const badEnd = events(buildFeed({ req: ask('f1.ics'), seasons: [f1([{ ...race, endUtc: 'soon' }])], now: NOW, origin: null, log: (m) => logged.push(m) }));
+    expect(badEnd[0].DTEND).toBe('20261206T150000Z');
+    expect(logged).toHaveLength(2);
+  });
+
+  it('is an error, not an empty feed, when every session is left out', () => {
+    const logged: string[] = [];
+    expect(() => buildFeed({ req: ask('f1.ics'), seasons: [f1([session('a', 'race', 'nope'), session('b', 'practice', 'never')])], now: NOW, origin: null, log: (m) => logged.push(m) })).toThrow(/unreadable date/);
+    expect(logged).toHaveLength(2);
+    // no session at all is still a feed (a season with nothing yet), not an error
+    expect(events(buildFeed({ req: ask('f1.ics'), seasons: [f1([])], now: NOW, origin: null, log: (m) => logged.push(m) }))).toEqual([]);
   });
 
   it('gives the times in UTC and the track time with its zone in words', () => {
@@ -168,10 +209,19 @@ describe('the one-click links', () => {
     expect(subscribeLink('outlook', url, 'Rawe Ceek: my series')).toBe(`https://outlook.live.com/calendar/0/addfromweb?url=${encodeURIComponent(url)}&name=Rawe%20Ceek%3A%20my%20series`);
   });
 
+  it('takes loopback and the private LAN ranges as local, and nothing public', () => {
+    for (const h of ['localhost', '127.0.0.1', '127.1.2.3', '[::1]', '192.168.0.1', '192.168.255.254', '10.0.0.1', '10.200.1.9', '172.16.0.1', '172.31.255.1', '172.20.5.5']) expect(isLocalHost(h), h).toBe(true);
+    for (const h of ['rawe.example', '8.8.8.8', '172.15.0.1', '172.32.0.1', '192.169.0.1', '11.0.0.1', '1192.168.0.1', '10.0.0.1.example.com', '192.168.0.1.nip.io', 'rawe-ceek.vercel.app']) expect(isLocalHost(h), h).toBe(false);
+  });
+
   it('uses the site address, or VITE_PUBLIC_ORIGIN when the page runs from this PC', () => {
     expect(feedOrigin({ origin: 'https://rawe.example', hostname: 'rawe.example' }, undefined)).toBe('https://rawe.example');
     expect(feedOrigin({ origin: 'http://127.0.0.1:5173', hostname: '127.0.0.1' }, undefined)).toBeNull();
     expect(feedOrigin({ origin: 'http://127.0.0.1:5173', hostname: '127.0.0.1' }, 'https://rawe.example/')).toBe('https://rawe.example');
+    // a LAN address is no public address either: the dev server opened from a phone on the home Wi-Fi
+    expect(feedOrigin({ origin: 'http://192.168.1.20:47341', hostname: '192.168.1.20' }, undefined)).toBeNull();
+    expect(feedOrigin({ origin: 'http://10.0.0.5:47341', hostname: '10.0.0.5' }, undefined)).toBeNull();
+    expect(feedOrigin({ origin: 'http://172.20.3.4:47341', hostname: '172.20.3.4' }, 'https://rawe.example')).toBe('https://rawe.example');
     expect(defaultCalApp({ userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X)' })).toBe('apple');
     expect(defaultCalApp({ userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Edg/140' })).toBe('google');
   });
@@ -214,6 +264,29 @@ describe('the endpoint', () => {
     const text = await r.text();
     expect(events(text).map((e) => e.URL)).toEqual([`${base}/?day=2026-12-06`]);
     expect(asked).toEqual(['f1/2026', 'f1/2027']);
+  });
+
+  it('serves the other sessions, and logs, when one session has a date that is no date', async () => {
+    const logged = vi.spyOn(console, 'error').mockImplementation(() => undefined);
+    try {
+      reader = () => (_series, year) => Promise.resolve(year === 2026 ? f1([session('r24-bad', 'practice', 'not a date'), session('r24-race', 'race', '2026-12-06T13:00:00Z')]) : null);
+      const r = await fetch(`${base}/api/cal/f1.ics`);
+      expect(r.status).toBe(200);
+      expect(events(await r.text()).map((e) => e.UID)).toEqual(['f1-2026-r24-race@rawe-ceek']);
+      expect(logged.mock.calls.some((c) => String(c[0]).includes('session r24-bad'))).toBe(true);
+    } finally {
+      logged.mockRestore();
+    }
+  });
+
+  it('answers 503 when no session of the feed has a readable date', async () => {
+    const logged = vi.spyOn(console, 'error').mockImplementation(() => undefined);
+    try {
+      reader = () => () => Promise.resolve(f1([session('r24-bad', 'race', 'not a date')]));
+      expect((await fetch(`${base}/api/cal/f1.ics`)).status).toBe(503);
+    } finally {
+      logged.mockRestore();
+    }
   });
 
   it('answers 503, never a short feed, when a season cannot be read', async () => {
