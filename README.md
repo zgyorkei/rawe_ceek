@@ -103,6 +103,23 @@ node bin/desktop-kit-service.mjs tray app rawe-ceek <chrome app id> --name "Rawe
 
 The About page's **Your settings** saves the user's own settings as one JSON file, and reads one back: this device's choices (the series shown, the WEC class, Hide winners, the view, the menu, the theme, the calendar app) and, while signed in, the notification settings. The file (`rawe-ceek-settings-<day>.json`) is `{ "format": "rawe-ceek-settings", "version": 1, "exportedAt", "device": { "prefs", "calApp" }, "notifications"? }`: settings only, never a key, token, push subscription or credential. Import shows what it would change and applies it on Apply; a file of another format, a newer version, an unknown key or a value the app cannot use is refused whole, with the reason (`src/lib/backup.ts`). The notification settings' **Name the winners** (`resultNames`) came after the format was set: a version 1 file may leave it out, and is then read with it off, which the list of changes shows. On a PC Chrome asks where to save; a phone downloads the file.
 
+## The calendar feed is private (RW.CAL-SYNC.FEED-PRIVATE)
+
+**The feed is private by the user's decision** (12 Dec 2026: "I recommend keeping the feed private, behind a secret link. - ok"; `docs/DECISIONS.md`, D-RAWECE-0004). The subscribed calendar (RW.CAL-SYNC, `lib/cal/route.ts`) republishes the race schedule, and the sources' terms limit redistribution (the note in `firestore.rules`), so the feed is the owner's own copy for the owner's own calendar, not a public page.
+
+- **The link:** `https://<the site>/api/cal/<secret>/<series>.ics` and `/api/cal/<secret>/all.ics?series=f1,wec&wec=lmgt3`. The old public links (`/api/cal/f1.ics`) no longer answer: add the calendar again.
+- **The answer:** without the secret, with a wrong one, with a secret that is too short, or with no secret set on the server, the answer is `404` (never `401`, so the feed's existence is not told), the same bytes as any `/api` route that does not exist, and never cached. The secret is compared in constant time (both sides are hashed with SHA-256, then `crypto.timingSafeEqual`).
+- **The cache:** the right secret gets `Cache-Control: private, max-age=900` (no shared cache or CDN keeps it, and the secret in the path makes every URL its own cache key), `Referrer-Policy: no-referrer` and `X-Robots-Tag: noindex, nofollow`. A wrong secret gets `no-store`, so a `404` is never kept for the right link.
+- **Making the secret:** at least 32 characters of `A-Z a-z 0-9 - _` (128 bits or more). It is set only as the environment variable `RAWE_FEED_SECRET`: in Vercel's Environment Variables (Production and Preview) and in the local `.env` for `npm run dev`. Never in a file of the repository, never a `VITE_` variable (it would be baked into the public page), never in an OS key store.
+
+  ```powershell
+  node -e "console.log(require('crypto').randomBytes(32).toString('base64url'))"
+  ```
+
+- **On each device:** under **Your calendar** the buttons stay off until the secret is pasted once on that device. It is kept in that device's own storage (the same in the desktop app and in the Chrome app), builds the link there, and is never sent to the site's server, never part of **Your settings**'s export and never in the page's code. The calendar app you then choose (Google, Apple, Outlook) necessarily sees the link, and so does Vercel's request log: treat the secret as a password for the schedule, not for anything else.
+- **Rotation:** set the new value of `RAWE_FEED_SECRET` in Vercel (and in `.env`), redeploy, paste the new secret on each device (**Forget** the old one first), add the calendar again, and remove the old subscription from the calendar app. The old link answers `404` from the redeploy on.
+- **Not needed for writing into a calendar directly:** RW.CAL-SYNC.GOOGLE-API writes into the user's own Google calendar and needs no public or private feed.
+
 ## The kits
 
 `desktop-kit` and `pwa-kit` are in `vendor/` as tarballs, pinned by `file:vendor/...` in `package.json`, because Vercel clones only this repository. **This is temporary:** once the kits have release tags (DK.RELEASE), `package.json` pins the tags instead, and `vendor/` and `scripts/kits-refresh.mjs` go. Until then, a newer kit is taken in by:
@@ -139,7 +156,7 @@ Nothing below is done by the code: you create the projects and set the variables
 ### 2. The Vercel project
 
 1. In Vercel, **Add New** > Project, and import this repository (GitHub, `origin`). The framework is Vite; `vercel.json` sends `/api/*` to `api/index.ts` and every other path to the page.
-2. **Settings** > Environment Variables: the same `VITE_FIREBASE_*` values as in `.env`, and each server key the app adds (`EXAMPLE_API_KEY` is the template's example; RW.NOTIFY replaces it) for Production and Preview. A server key is read at run time by `lib/api.ts`: it is never a `VITE_` variable, never in `src/` and never in the page.
+2. **Settings** > Environment Variables: the same `VITE_FIREBASE_*` values as in `.env`, and each server key the app adds (`EXAMPLE_API_KEY` is the template's example; RW.NOTIFY replaces it) for Production and Preview. A server key is read at run time by `lib/api.ts`: it is never a `VITE_` variable, never in `src/` and never in the page. The calendar feed's secret `RAWE_FEED_SECRET` is one of them (see "The calendar feed is private"); without it the feed answers 404.
 3. Deploy. The site's address (such as `https://rawe-ceek.vercel.app`) is the app's address from now on.
 
 ### 3. Google sign-in: the authorized domains and the OAuth client

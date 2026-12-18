@@ -1,10 +1,13 @@
 import { useSyncExternalStore } from 'react';
+import { feedSecretStore } from './feedSecret';
 import { SERIES_IDS, SERIES_NAMES, type SeriesId } from './ids';
 import { viteEnv } from './viteEnv';
 
 // RW.CAL-SYNC, the page's side: the one-click links that subscribe the user's own calendar to a series' feed (or to
 // all the series he shows), and the calendar app they open, picked once per device. The feeds are lib/cal/feed.ts;
-// how often each calendar app fetches them is docs/research/RW.CAL-SYNC.md.
+// how often each calendar app fetches them is docs/research/RW.CAL-SYNC.md. RW.CAL-SYNC.FEED-PRIVATE: the feed is behind
+// a secret link, so each link is built here, on this device, from the secret kept on it (src/lib/feedSecret.ts); the
+// secret is never in the page's code or sent to the site.
 
 export type CalApp = 'google' | 'apple' | 'outlook';
 
@@ -22,8 +25,8 @@ export const REFRESH_NOTE: Record<CalApp, string> = {
 };
 export const LATEST_NOTE = 'The calendar here and its notifications always have the latest time.';
 
-/** The feed's path: `/api/cal/f1.ics`, `/api/cal/wec.ics?wec=lmgt3`, `/api/cal/all.ics?series=f1,f2`. */
-export function feedPath(name: SeriesId | 'all', opts: { series?: readonly SeriesId[]; wecClass: 'hypercar' | 'lmgt3' }): string {
+/** The feed's path: `/api/cal/<secret>/f1.ics`, `/api/cal/<secret>/wec.ics?wec=lmgt3`, `/api/cal/<secret>/all.ics?series=f1,f2`. */
+export function feedPath(name: SeriesId | 'all', opts: { series?: readonly SeriesId[]; wecClass: 'hypercar' | 'lmgt3'; secret: string }): string {
   const q = new URLSearchParams();
   if (name === 'all') {
     const series = SERIES_IDS.filter((id) => (opts.series ?? SERIES_IDS).includes(id));
@@ -31,7 +34,7 @@ export function feedPath(name: SeriesId | 'all', opts: { series?: readonly Serie
   }
   if ((name === 'wec' || (name === 'all' && (opts.series ?? SERIES_IDS).includes('wec'))) && opts.wecClass === 'lmgt3') q.set('wec', 'lmgt3');
   const query = q.toString().replace(/%2C/g, ',');
-  return `/api/cal/${name}.ics${query ? `?${query}` : ''}`;
+  return `/api/cal/${opts.secret}/${name}.ics${query ? `?${query}` : ''}`;
 }
 
 const LOCAL = /^(localhost|127\.\d+\.\d+\.\d+|\[::1\])$/;
@@ -101,3 +104,6 @@ export const calAppStore = {
 };
 
 export const useCalApp = (): CalApp => useSyncExternalStore(calAppStore.subscribe, calAppStore.now, () => 'google');
+
+/** The feed's secret kept on this device, or null when none is (the buttons then ask for it). */
+export const useFeedSecret = (): string | null => useSyncExternalStore(feedSecretStore.subscribe, feedSecretStore.now, () => null);

@@ -25,6 +25,14 @@ Each entry holds the user's words verbatim (a quote is the user's own, never an 
 - Applies to: docs/RW.VIEWS.md, Gaps, for follow-up items (item 2); src/art/circuits.json; scripts/circuit-art.mjs
 - Status: live
 
+## D-RAWECE-0004: RW.CAL-SYNC.FEED-PRIVATE: the calendar feed only behind a secret link
+
+- Date: 2026-12-12
+- The user: "I recommend keeping the feed private, behind a secret link. - ok"
+- Decision: The iCalendar feed is private: it answers only on /api/cal/<secret>/<series>.ics, where the secret is RAWE_FEED_SECRET (an environment variable, at least 128 bits, compared in constant time), and with no secret or a wrong one it answers 404, never 401. Why: the feed republishes the race schedule publicly, and the sources' terms limit redistribution (firestore.rules); a private feed is the user's own copy for the user's own calendar.
+- Applies to: README.md, The calendar feed is private; lib/cal/route.ts; lib/cal/secret.ts; src/lib/feedSecret.ts; src/lib/calSync.ts
+- Status: live
+
 ## Left out
 
 Quotes the extractor found that are not the user's own words (a template, an agent's example, a quote of someone else), kept so a re-run does not add them again.

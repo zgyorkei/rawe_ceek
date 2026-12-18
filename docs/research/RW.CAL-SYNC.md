@@ -74,15 +74,21 @@ Both need a decision from the user (a sign-in he makes himself); neither is buil
   session stays in the feed as `STATUS:CANCELLED`, so the apps mark or drop it.
 - **No result, ever**: the builder is never handed a result document, and the specs check every feed against every
   driver name and summary in the demo data (winners are hidden by default, the user's answer to RW.DESIGN Q2).
-- The CDN keeps each answer 15 minutes (`s-maxage=900`), so many apps polling cost few Firestore reads. If a season
+- **Superseded by RW.CAL-SYNC.FEED-PRIVATE (the user, 12 Dec 2026): the feed is private**, on `/api/cal/<secret>/<series>.ics`
+  only, and the answer is `Cache-Control: private, max-age=900` (no shared cache), not `s-maxage=900`; see the README,
+  "The calendar feed is private", and docs/DECISIONS.md D-RAWECE-0004.
+- A calendar app polls it, and each answer is built from Firestore reads. If a season
   cannot be read the answer is 503 with `Retry-After`, never a shorter feed: an app would delete what a short feed
   leaves out, and on an error it keeps its copy.
-- No sign-in: a calendar app cannot sign in. The feeds hold only what the public race calendars hold.
+- No sign-in: a calendar app cannot sign in, so the secret in the link is the only gate (RW.CAL-SYNC.FEED-PRIVATE). The
+  feeds hold only what the public race calendars hold; they are private because the sources' terms limit redistribution.
 
 ## 5. Settings
 
 - `FIREBASE_SERVICE_ACCOUNT` (and the optional `FIREBASE_PROJECT_ID`, `FIREBASE_DATABASE_ID`): already set for
   RW.NOTIFY; the feeds read with it. Without it a feed answers 503 naming it.
+- `RAWE_FEED_SECRET`, server only, an environment variable (RW.CAL-SYNC.FEED-PRIVATE): at least 32 characters of A-Z a-z
+  0-9 - _. Without it every feed answers 404.
 - `PUBLIC_ORIGIN`, optional, server: the site's address for each event's link back to its day.
 - `VITE_PUBLIC_ORIGIN`, optional, page: only for the page run from this PC (127.0.0.1, the dev server the desktop app
   opens by default), since Google cannot fetch a feed from this PC. The deployed site needs nothing.
