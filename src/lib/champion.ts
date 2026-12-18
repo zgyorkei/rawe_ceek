@@ -241,6 +241,72 @@ function spreads(left: readonly LeftSession[], free: number, caps: readonly numb
   return true;
 }
 
+/** One row of the standings with its gaps: both signed as the row's points minus the other driver's. */
+export interface Gap {
+  name: string;
+  points: number;
+  /** Points minus the leader's: 0 for the leader, below 0 for everyone behind him. */
+  toLeader: number;
+  /** Points minus Charles's: above 0 when the driver is ahead of Charles, below 0 when behind him, 0 on a tie or on his own row. */
+  toMe: number;
+  me: boolean;
+}
+
+/** The gap of every driver in a ranked table to the leader and to Charles; none when Charles is not in the table. */
+export function gapsToMe(table: readonly Contender[], meName: string): Gap[] {
+  const me = table.find((c) => sameDriver(c.name, meName));
+  if (!me || table.length === 0) return [];
+  const top = table[0].points;
+  return table.map((c) => ({ name: c.name, points: c.points, toLeader: c.points - top, toMe: c.points - me.points, me: c === me }));
+}
+
+/** A gap as the column shows it: "+17" for a driver ahead of the one asked about, "-83" for one behind, "0" for a tie. */
+export const gapLabel = (n: number): string => (n > 0 ? `+${n}` : n < 0 ? `-${-n}` : '0');
+
+/** A gap to Charles in words, for the cell's title and the screen reader. */
+export function gapWords(toMe: number): string {
+  if (toMe === 0) return 'level with Charles';
+  return `${plural(Math.abs(toMe), 'point')} ${toMe > 0 ? 'ahead of' : 'behind'} Charles`;
+}
+
+export interface Reach {
+  /**
+   * `clinched`: no rival can catch Charles with every point left. `open`: one can. `undecided`: no rival can pass him,
+   * but one could tie him, and a tie goes to the countback, which a missing race result leaves unknown.
+   */
+  verdict: 'clinched' | 'open' | 'undecided';
+  /** The rival nearest to catching him: his points, and the most he can reach with every point left. */
+  closest: { name: string; points: number; most: number } | null;
+}
+
+/**
+ * Whether Charles has clinched the title before the last race: every rival, given every race and sprint left won
+ * (`left` counts the remaining rounds with their sprints) while Charles scores nothing, still ends behind him. A rival who
+ * only ties him is settled on the countback, and not called when a finished race has no result here (`complete`).
+ */
+export function titleReach(cs: readonly Contender[], meName: string, left: Left, complete: boolean): Reach {
+  const me = cs.find((c) => sameDriver(c.name, meName));
+  if (!me) return { verdict: 'open', closest: null };
+  const wins = left.sessions.map(() => 1);
+  let closest: Reach['closest'] = null;
+  let passes = false;
+  let ties = false;
+  let tieLost = false;
+  for (const r of ranked(cs)) {
+    if (r === me) continue;
+    const most = r.points + left.maxPoints;
+    if (!closest || most > closest.most) closest = { name: r.name, points: r.points, most };
+    if (most > me.points) passes = true;
+    else if (most === me.points) {
+      ties = true;
+      if (countback(placesAfter(r.places, left.sessions, wins), me.places) >= 0) tieLost = true;
+    }
+  }
+  if (passes || (ties && tieLost && complete)) return { verdict: 'open', closest };
+  if (ties && !complete) return { verdict: 'undecided', closest };
+  return { verdict: 'clinched', closest };
+}
+
 export interface Margin {
   name: string;
   /** The points he is behind (or ahead, negative) now. */
@@ -416,7 +482,11 @@ export function leftWords(left: Left): string {
   return parts.join(' and ');
 }
 
-export type ChampionState = 'alive' | 'countback' | 'out' | 'final' | 'preseason' | 'waiting' | 'absent';
+/**
+ * `clinched`: no rival can catch Charles before the last race. `out`: the title is out of his reach. `hidden`: Hide winners
+ * is on, so the window shows nothing that would give a result away.
+ */
+export type ChampionState = 'alive' | 'countback' | 'clinched' | 'out' | 'final' | 'preseason' | 'waiting' | 'absent' | 'hidden';
 
 export interface Preview {
   year: number;
@@ -440,6 +510,8 @@ export interface ChampionView {
   /** The one-line sum, such as `250 + 50 = 300 < 304`, and what it means. */
   sum: { formula: string; words: string } | null;
   table: Contender[];
+  /** The table's gaps to the leader and to Charles, row for row (empty when Charles is not in the table). */
+  gaps: Gap[];
   /** The round the standings hold after. */
   after: { round: number; event: string } | null;
   me: Contender | null;
@@ -484,14 +556,25 @@ export interface ChampionInput {
   results: Readonly<Record<string, ResultDoc | null | undefined>>;
   next: SeasonDoc | null;
   me?: string;
+  /** The "Hide winners" setting: on, the window gives no standings, gap, leader or title state (the user, 12 Dec 2026). */
+  hideWinners?: boolean;
+}
+
+/** What the window says while winners are hidden, and why. It reads no standings or result. */
+export function hiddenView(): ChampionView {
+  return {
+    state: 'hidden', year: 0, headline: 'Winners are hidden', goal: null, sum: null, table: [], gaps: [], after: null, me: null, left: sessionsLeft(null, 0), place: null, margins: [], scenarios: [], fight: [], history: null, preview: null, complete: true,
+    lines: ['Hide winners is on, and the standings, the gaps, who leads and whether the title is decided would each give a result away. Turn Hide winners off to see how Charles can become champion.'],
+  };
 }
 
 /** Everything the window shows, in every state (RW.RESEARCH 7.7), computed from the data: never typed in. */
 export function championView(input: ChampionInput): ChampionView {
   const meName = input.me ?? ME;
   const year = input.season?.season ?? input.next?.season ?? 0;
+  if (input.hideWinners) return { ...hiddenView(), year };
   const empty: Omit<ChampionView, 'state' | 'headline' | 'lines'> = {
-    year, goal: null, sum: null, table: [], after: null, me: null, left: sessionsLeft(input.season, input.standings?.afterRound ?? 0), place: null, margins: [], scenarios: [], fight: [], history: null, preview: null, complete: true,
+    year, goal: null, sum: null, table: [], gaps: [], after: null, me: null, left: sessionsLeft(input.season, input.standings?.afterRound ?? 0), place: null, margins: [], scenarios: [], fight: [], history: null, preview: null, complete: true,
   };
   if (!input.standings || input.standings.rows.length === 0) {
     const upcoming = input.season ?? input.next;
@@ -506,7 +589,7 @@ export function championView(input: ChampionInput): ChampionView {
   const hist = history(input.season, input.results, meName);
   const afterRound = input.standings.afterRound;
   const after = { round: afterRound, event: input.season?.rounds.find((r) => r.round === afterRound)?.name ?? `Round ${afterRound}` };
-  const base = { ...empty, table: list, after, me, left, complete, history: hist.complete && hist.lines.length ? hist : null };
+  const base = { ...empty, table: list, gaps: gapsToMe(list, meName), after, me, left, complete, history: hist.complete && hist.lines.length ? hist : null };
   const leader = list[0];
   const myPlace = me ? list.indexOf(me) + 1 : null;
 
@@ -533,18 +616,41 @@ export function championView(input: ChampionInput): ChampionView {
   const fight = (ms.length ? ms.map((m) => m.name) : list.filter((c) => c !== me && c.points + left.maxPoints >= me.points).map((c) => c.name)).slice(0, 3);
   const examples = scenarios(list, meName, left, fight);
   const marginWords = ms.map((m) => `at least ${m.more} more points than ${surname(m.name)} (${m.gap} more on a better countback)`);
+  // a tie on points is settled on the countback, which a race result missing here leaves open
+  const unsure = ' Some race results are not on this device yet, so this tie on points may go the other way.';
+
+  const reach = titleReach(list, meName, left, complete);
+  if (reach.verdict === 'clinched' && reach.closest && me === leader) {
+    const { closest } = reach;
+    const tie = closest.most === me.points;
+    const when = hist.clinchedAt && hist.complete && sameDriver(hist.clinchedAt.leader, meName) ? ` He made it sure at the ${hist.clinchedAt.event} (round ${hist.clinchedAt.round}, ${shortDate(hist.clinchedAt.date)}).` : '';
+    return {
+      ...base,
+      state: 'clinched',
+      place: 1,
+      headline: 'Charles has clinched the title',
+      lines: [`He leads with ${me.points} points, ${me.points - (list[1]?.points ?? 0)} ahead of ${surname(list[1]?.name ?? 'the field')}. ${leftLine}${when}`],
+      sum: {
+        formula: `${closest.points} + ${left.maxPoints} = ${closest.most} ${tie ? '=' : '<'} ${me.points}`,
+        words: tie
+          ? `Even with every point left, ${surname(closest.name)} only ties Charles's ${me.points}, and Charles wins the countback, so no one can catch him.`
+          : `${surname(closest.name)} can reach ${closest.most} at most, below Charles's ${me.points}, so no one can catch him.`,
+      },
+    };
+  }
 
   if (best.place === 1) {
     const onCountback = leader !== me && leader.points === final;
     const lines = me === leader
       ? [`He leads with ${me.points} points, ${me.points - (list[1]?.points ?? 0)} ahead of ${surname(list[1]?.name ?? 'the field')}. ${leftLine}`]
       : [`He is ${ordinal(myPlace ?? 0)} with ${me.points} points, ${leader.points - me.points} behind ${surname(leader.name)}. ${leftLine}`];
+    if (reach.verdict === 'undecided') lines.push(`Only a tie on points can still stop him, and the countback is not called: some race results are not on this device yet.`);
     return {
       ...base,
       state: onCountback ? 'countback' : 'alive',
       place: 1,
       headline: onCountback ? `Only if he wins every ${left.sprints ? 'race and sprint' : 'race'} left and ${surname(leader.name)} scores nothing` : 'Charles can still be champion',
-      lines: onCountback ? [...lines, 'Level on points, the countback decides: the most wins, then the most 2nd places.'] : lines,
+      lines: onCountback ? [...lines, `Level on points, the countback decides: the most wins, then the most 2nd places.${complete ? '' : unsure}`] : lines,
       sum: { formula: `${me.points} + ${left.maxPoints} = ${final} ${onCountback ? '=' : '>'} ${leader.points}`, words: onCountback ? `His best total only ties ${surname(leader.name)}'s ${leader.points}.` : `His best total is above ${surname(leader.name)}'s ${leader.points}.` },
       goal: ms.length ? `Over what is left he must score ${joinWords(marginWords)}.` : null,
       margins: ms,
@@ -559,6 +665,7 @@ export function championView(input: ChampionInput): ChampionView {
   const champ = hist.clinchedAt && hist.complete ? `${surname(leader.name)} is champion since the ${hist.clinchedAt.event} (round ${hist.clinchedAt.round}).` : `${surname(leader.name)} leads with ${leader.points}.`;
   const open = best.place < (myPlace ?? 0) ? `What is still open for Charles: ${ordinal(best.place)} place in the standings.` : `He is ${ordinal(myPlace ?? 0)}, the best place still open to him.`;
   const lines = [outWords, `${champ} ${open}`, `He is ${ordinal(myPlace ?? 0)} with ${me.points} points. ${leftLine}`];
+  if (!complete && blocker && blocker.points === final) lines.push(unsure.trim());
   const lost = best.place === 2 ? 'the title is' : best.place === 3 ? '2nd place and the title are' : `${ordinal(best.place - 1)} place and above are`;
   const sum = blocker
     ? blocker.points > final

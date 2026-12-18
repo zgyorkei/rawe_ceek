@@ -2,7 +2,7 @@
 // (RW.RESEARCH 7.1, recomputed from Jolpica on 2026-11-26), whose answers the research checked by enumeration (7.6).
 import { describe, expect, it } from 'vitest';
 import {
-  ME, bestPlace, pickSeasons, championView, contenders, countback, history, leftWords, margins, maxPointsLeft, ordinal, pointsFor, preview, ranked, scenarios, sessionsLeft, shortDate, whatIf,
+  ME, bestPlace, pickSeasons, championView, contenders, countback, gapLabel, gapWords, gapsToMe, hiddenView, history, leftWords, margins, maxPointsLeft, ordinal, pointsFor, preview, ranked, scenarios, sessionsLeft, shortDate, titleReach, whatIf,
   type Contender,
 } from '../src/lib/champion';
 import type { ResultDoc, Round, SeasonDoc, Session, StandingsDoc } from '../src/lib/raceData';
@@ -221,6 +221,208 @@ describe('no longer possible: the round it was decided', () => {
     expect(v.lines[0]).toBe('Antonelli won the title with 100 points.');
     const whole = championView({ season: ended, standings: final, results: { ...partial, 'r1-race': results['r1-race'] }, next: null });
     expect(whole.lines[0]).toBe('Antonelli made it sure at the Japanese Grand Prix (round 3, 29 Mar 2026).');
+  });
+});
+
+// RW.CHAMPION.RIVALS: the gap to each rival, the clinched state, the mirror out-of-reach state, and Hide winners.
+describe('the gap to each rival', () => {
+  const real = standings(21, today.map((x) => [x.name, x.points, x.places[0] ?? 0]));
+
+  it('gives every row its gap to the leader and to Charles, signed as the driver minus the other', () => {
+    const gaps = gapsToMe(today, ME);
+    expect(gaps.map((g) => [g.name, g.toLeader, g.toMe, g.me])).toEqual([
+      [ANT, 0, 152, false],
+      [VER, -98, 54, false],
+      [HAM, -135, 17, false],
+      [RUS, -138, 14, false],
+      [NOR, -138, 14, false],
+      [LEC, -152, 0, true],
+      [PIA, -235, -83, false],
+      ['Isack Hadjar', -280, -128, false],
+    ]);
+  });
+
+  it('has none when Charles is not in the table', () => {
+    expect(gapsToMe(today.filter((x) => x.name !== LEC), ME)).toEqual([]);
+    expect(gapsToMe([], ME)).toEqual([]);
+  });
+
+  it('writes a gap as +17, -83 or 0, and in words for the screen reader', () => {
+    expect([152, 17, 1, 0, -1, -83].map(gapLabel)).toEqual(['+152', '+17', '+1', '0', '-1', '-83']);
+    expect(gapWords(17)).toBe('17 points ahead of Charles');
+    expect(gapWords(-1)).toBe('1 point behind Charles');
+    expect(gapWords(0)).toBe('level with Charles');
+  });
+
+  it('comes with the view, row for row, in every state with a table', () => {
+    const v = championView({ season: s2026, standings: real, results: {}, next: null });
+    expect(v.gaps).toHaveLength(v.table.length);
+    expect(v.gaps.map((g) => g.name)).toEqual(v.table.map((x) => x.name));
+    expect(v.gaps.find((g) => g.name === HAM)).toMatchObject({ toMe: 17, toLeader: -135 });
+    expect(v.gaps.filter((g) => g.me).map((g) => g.name)).toEqual([LEC]);
+    // the final table after the last race too
+    const done = season(2026, [rnd(23, 'Abu Dhabi Grand Prix', [sess('r23-race', 'race', '2026-12-06', true)])]);
+    const fin = championView({ season: done, standings: standings(23, [[ANT, 427, 10], [LEC, 262, 1]]), results: { 'r23-race': result([ANT, LEC]) }, next: null });
+    expect(fin.state).toBe('final');
+    expect(fin.gaps.map((g) => g.toMe)).toEqual([165, 0]);
+  });
+});
+
+describe('Charles has clinched the title', () => {
+  // after round 21: a sprint and a race at Qatar, a race at Abu Dhabi left, 58 points at most
+  const run = season(2026, [
+    rnd(21, 'Las Vegas Grand Prix', [sess('r21-race', 'race', '2026-11-21', true)]),
+    rnd(22, 'Qatar Grand Prix', [sess('r22-sprint', 'sprint', '2026-11-28'), sess('r22-race', 'race', '2026-11-29')]),
+    rnd(23, 'Abu Dhabi Grand Prix', [sess('r23-race', 'race', '2026-12-06')]),
+  ]);
+  const left = sessionsLeft(run, 21);
+  const here = { 'r21-race': result([LEC, VER, HAM]) };
+  const view = (rows: [string, number, number?][], results: Record<string, ResultDoc | null> = here) => championView({ season: run, standings: standings(21, rows), results, next: null });
+
+  it('counts the sprint round: 2 races and 1 sprint, 58 points at most', () => {
+    expect([left.races, left.sprints, left.maxPoints]).toEqual([2, 1, 58]);
+  });
+
+  it('is clinched when no rival can reach his points, sprint included', () => {
+    expect(titleReach([c(LEC, 400, [6]), c(VER, 340, [4]), c(HAM, 300)], ME, left, true)).toEqual({ verdict: 'clinched', closest: { name: VER, points: 340, most: 398 } });
+    const v = view([[LEC, 400, 6], [VER, 340, 4], [HAM, 300, 1]]);
+    expect(v.state).toBe('clinched');
+    expect(v.place).toBe(1);
+    expect(v.headline).toBe('Charles has clinched the title');
+    expect(v.lines).toEqual(['He leads with 400 points, 60 ahead of Verstappen. 2 races and 1 sprint left: 58 points at most.']);
+    expect(v.sum).toEqual({ formula: '340 + 58 = 398 < 400', words: "Verstappen can reach 398 at most, below Charles's 400, so no one can catch him." });
+    expect([v.goal, v.scenarios, v.margins, v.fight]).toEqual([null, [], [], []]);
+    expect(v.gaps.map((g) => g.toMe)).toEqual([0, -60, -100]);
+  });
+
+  it('is not clinched while a rival can still pass him: the sprint counts, the race alone would not', () => {
+    expect(view([[LEC, 400, 6], [VER, 348, 4]]).state).toBe('alive'); // 348 + 58 = 406
+    const noSprint = season(2026, [run.rounds[0], rnd(22, 'Qatar Grand Prix', [sess('r22-race', 'race', '2026-11-29')]), run.rounds[2]]);
+    expect(championView({ season: noSprint, standings: standings(21, [[LEC, 400, 6], [VER, 348, 4]]), results: here, next: null }).state).toBe('clinched'); // 348 + 50 = 398
+    const v = view([[LEC, 400, 6], [VER, 343, 4]]); // 343 + 58 = 401
+    expect(v.state).toBe('alive');
+    expect(v.headline).toBe('Charles can still be champion');
+  });
+
+  it('is not clinched when he is not the leader', () => {
+    expect(view([[VER, 420, 6], [LEC, 400, 4]]).state).not.toBe('clinched');
+  });
+
+  it('settles a tie on points on the countback when every result is here', () => {
+    // 342 + 58 = 400: Verstappen ties with all wins, on 4 + 2 = 6 wins against Charles's 7
+    const won = view([[LEC, 400, 7], [VER, 342, 4]]);
+    expect(won.complete).toBe(true);
+    expect(won.state).toBe('clinched');
+    expect(won.sum?.formula).toBe('342 + 58 = 400 = 400');
+    expect(won.sum?.words).toBe("Even with every point left, Verstappen only ties Charles's 400, and Charles wins the countback, so no one can catch him.");
+    // on 6 wins each, Verstappen's 2nd place from round 21 decides it for him
+    expect(view([[LEC, 400, 6], [VER, 342, 4]]).state).toBe('alive');
+  });
+
+  it('does not call a tie on points while an earlier result is missing', () => {
+    const missing = view([[LEC, 400, 7], [VER, 342, 4]], {});
+    expect(missing.complete).toBe(false);
+    expect(titleReach(missing.table, ME, left, false).verdict).toBe('undecided');
+    expect(missing.state).toBe('alive');
+    expect(missing.headline).toBe('Charles can still be champion');
+    expect(missing.lines).toContain('Only a tie on points can still stop him, and the countback is not called: some race results are not on this device yet.');
+    // more points than any rival can reach does not depend on the countback: still clinched
+    const sure = view([[LEC, 400, 7], [VER, 340, 4]], {});
+    expect(sure.complete).toBe(false);
+    expect(sure.state).toBe('clinched');
+  });
+
+  it('names the round he made it sure when every result is here', () => {
+    const D = (n: number) => `Driver ${n}`;
+    const order = (p2: string, p3: string, p4: string) => [LEC, p2, p3, p4, RUS, D(5), D(6), D(7), D(8), ANT];
+    const s = season(2026, [
+      rnd(1, 'Australian Grand Prix', [sess('r1-race', 'race', '2026-03-08', true)], 'Australia'),
+      rnd(2, 'Chinese Grand Prix', [sess('r2-race', 'race', '2026-03-15', true)], 'China'),
+      rnd(3, 'Japanese Grand Prix', [sess('r3-race', 'race', '2026-03-29', true)], 'Japan'),
+      rnd(4, 'Bahrain Grand Prix', [sess('r4-race', 'race', '2026-04-12')], 'Bahrain'),
+    ]);
+    const results = { 'r1-race': result(order(D(2), D(3), D(4))), 'r2-race': result(order(D(3), D(4), D(2))), 'r3-race': result(order(D(4), D(2), D(3))) };
+    const table = standings(3, [[LEC, 75, 3], [D(2), 45, 0], [D(3), 45, 0], [D(4), 45, 0], [RUS, 30, 0], [D(5), 24, 0], [D(6), 18, 0], [D(7), 12, 0], [D(8), 6, 0], [ANT, 3, 0]]);
+    const v = championView({ season: s, standings: table, results, next: null });
+    expect(v.state).toBe('clinched');
+    expect(v.sum?.formula).toBe('45 + 25 = 70 < 75');
+    expect(v.lines[0]).toMatch(/^He leads with 75 points, 30 ahead of \d\. 1 race left: 25 points at most\. He made it sure at the Japanese Grand Prix \(round 3, 29 Mar 2026\)\.$/);
+    // without the results the round is not named, the state stands on the points alone
+    const bare = championView({ season: s, standings: table, results: {}, next: null });
+    expect(bare.state).toBe('clinched');
+    expect(bare.lines[0]).not.toContain('made it sure');
+  });
+});
+
+describe('out of reach, with an earlier result missing', () => {
+  // Qatar is done and has no result here; Abu Dhabi is the last race: 25 points at most
+  const partial = season(2026, [
+    rnd(22, 'Qatar Grand Prix', [sess('r22-race', 'race', '2026-11-29', true)]),
+    rnd(23, 'Abu Dhabi Grand Prix', [sess('r23-race', 'race', '2026-12-06')]),
+  ]);
+  const view = (rows: [string, number, number?][], results: Record<string, ResultDoc | null> = {}) => championView({ season: partial, standings: standings(22, rows), results, next: null });
+
+  it('is out when the leader is more than the points left ahead, whatever the missing result says', () => {
+    const v = view([[VER, 340, 5], [LEC, 300, 2]]);
+    expect(v.complete).toBe(false);
+    expect(v.state).toBe('out');
+    expect(v.headline).toBe('Not this season.');
+    expect(v.sum?.formula).toBe('300 + 25 = 325 < 340');
+    expect(v.lines.join(' ')).not.toContain('not on this device');
+  });
+
+  it('says a tie on points may go the other way when the result that decides it is missing', () => {
+    const v = view([[VER, 325, 3], [LEC, 300, 2]]);
+    expect(v.complete).toBe(false);
+    expect(v.state).toBe('out');
+    expect(v.sum?.formula).toBe('300 + 25 = 325 = 325');
+    expect(v.lines).toContain('Some race results are not on this device yet, so this tie on points may go the other way.');
+    // with the result here the caveat goes
+    const whole = view([[VER, 325, 3], [LEC, 300, 2]], { 'r22-race': result([VER, HAM]) });
+    expect(whole.complete).toBe(true);
+    expect(whole.state).toBe('out');
+    expect(whole.lines.join(' ')).not.toContain('not on this device');
+  });
+
+  it('says on a countback that his tie is not sure while a result is missing', () => {
+    const v = view([[VER, 325, 2], [LEC, 300, 2]]);
+    expect(v.state).toBe('countback');
+    expect(v.complete).toBe(false);
+    expect(v.lines.join(' ')).toContain('Some race results are not on this device yet, so this tie on points may go the other way.');
+  });
+});
+
+describe('Hide winners (RW.CHAMPION.RIVALS, the user, 12 Dec 2026: "3. Leclerc window - yes")', () => {
+  const real = standings(21, today.map((x) => [x.name, x.points, x.places[0] ?? 0]));
+
+  it('shows no standings, gap, leader, place or title state, and says why', () => {
+    const v = championView({ season: s2026, standings: real, results: {}, next: null, hideWinners: true });
+    expect(v.state).toBe('hidden');
+    expect(v.headline).toBe('Winners are hidden');
+    expect(v.lines).toHaveLength(1);
+    expect(v.lines[0]).toContain('Hide winners is on');
+    expect(v.lines[0]).toContain('Turn Hide winners off');
+    expect([v.table, v.gaps, v.scenarios, v.margins, v.fight]).toEqual([[], [], [], [], []]);
+    expect([v.me, v.place, v.sum, v.goal, v.after, v.history, v.preview]).toEqual([null, null, null, null, null, null, null]);
+    expect(v.left.sessions).toEqual([]);
+    expect(JSON.stringify(v)).not.toMatch(/Antonelli|Verstappen|Hamilton|Russell|Norris|Leclerc|Piastri|Hadjar|clinched|402|304/);
+  });
+
+  it('gives the same view for a decided title, a finished season and no standings', () => {
+    const decided = season(2026, [rnd(21, 'Las Vegas Grand Prix', [sess('r21-race', 'race', '2026-11-21', true)]), rnd(22, 'Qatar Grand Prix', [sess('r22-race', 'race', '2026-11-29')])]);
+    const clinched = championView({ season: decided, standings: standings(21, [[LEC, 400, 7], [VER, 300, 3]]), results: {}, next: null, hideWinners: true });
+    expect(clinched).toEqual({ ...hiddenView(), year: 2026 });
+    const done = season(2026, [rnd(23, 'Abu Dhabi Grand Prix', [sess('r23-race', 'race', '2026-12-06', true)])]);
+    expect(championView({ season: done, standings: standings(23, [[ANT, 427, 10], [LEC, 262, 1]]), results: {}, next: null, hideWinners: true })).toEqual({ ...hiddenView(), year: 2026 });
+    expect(championView({ season: null, standings: null, results: {}, next: null, hideWinners: true }).state).toBe('hidden');
+  });
+
+  it('shows everything again with Hide winners off', () => {
+    const on = championView({ season: s2026, standings: real, results: {}, next: null, hideWinners: false });
+    const unset = championView({ season: s2026, standings: real, results: {}, next: null });
+    expect(on).toEqual(unset);
+    expect(on.state).toBe('out');
+    expect(on.table).toHaveLength(8);
   });
 });
 

@@ -3,9 +3,10 @@ import head1 from '../../art/final/head/3d/head-3d@1x.webp?url';
 import head2 from '../../art/final/head/3d/head-3d@2x.webp?url';
 import head3 from '../../art/final/head/3d/head-3d@3x.webp?url';
 import {
-  CALC_MAX_SESSIONS, ME, RACE_POINTS, SPRINT_POINTS, championView, leftWords, ordinal, pickSeasons, pointsFor, sameDriver, sessionLabel, shortDate, surname, whatIf,
+  CALC_MAX_SESSIONS, ME, RACE_POINTS, SPRINT_POINTS, championView, gapLabel, gapWords, leftWords, ordinal, pickSeasons, pointsFor, sameDriver, sessionLabel, shortDate, surname, whatIf,
   type ChampionView, type Picks, type Scenario,
 } from '../lib/champion';
+import { prefsStore, usePrefs } from '../lib/prefs';
 import type { ResultDoc, StandingsDoc } from '../lib/raceData';
 import type { RaceData } from '../lib/useRaceData';
 import { CloseButton } from './cal/Sheet';
@@ -16,13 +17,18 @@ import { CloseButton } from './cal/Sheet';
 // window is the form the user kept on RW.DESIGN (Q8, "This form as it is"): a centred panel on a PC-sized window, the
 // whole screen on a phone, with the sum, the standings and gap table, worked examples and a calculator made of selects.
 // One component for the desktop app, the Chrome app and the phone. It follows the standings table and the season
-// document while it is open, so a new result changes it without a reload.
+// document while it is open, so a new result changes it without a reload. It obeys Hide winners (RW.CHAMPION.RIVALS, the
+// user, 12 Dec 2026: "3. Leclerc window - yes"): while winners are hidden it reads no standings or result and shows only
+// why, with a button that turns Hide winners off.
 
 const HOUR = 3_600_000;
 const scoredDone = (s: { kind: string; status: string; resultsState: string }) => (s.kind === 'race' || s.kind === 'sprint') && s.status !== 'cancelled' && (s.status === 'completed' || s.resultsState !== 'none');
 
-/** The window's data: the standings (listened to) and the race and sprint results of the season, read once each. */
-function useChampion(data: RaceData): ChampionView | null {
+/**
+ * The window's data: the standings (listened to) and the race and sprint results of the season, read once each. With
+ * `hidden` (Hide winners on) nothing is read and the view is the one that says why.
+ */
+function useChampion(data: RaceData, hidden: boolean): ChampionView | null {
   const hour = Math.floor(data.now() / HOUR);
   const { current, next } = useMemo(() => pickSeasons(data.seasons, hour * HOUR + HOUR - 1), [data.seasons, hour]);
   const year = current?.season ?? null;
@@ -31,15 +37,15 @@ function useChampion(data: RaceData): ChampionView | null {
   const read = useRef(new Map<string, string>());
 
   useEffect(() => {
-    if (year === null) return undefined;
+    if (year === null || hidden) return undefined;
     return data.watchStandings('f1', year, (table) => setStandings({ year, table }));
-  }, [data.watchStandings, year]);
+  }, [data.watchStandings, year, hidden]);
 
   // each finished race and sprint once, and again when its result moves from provisional to final
   const wanted = useMemo(() => (current?.rounds ?? []).flatMap((r) => r.sessions.filter(scoredDone).map((s) => `${s.id}|${s.resultsState}`)), [current]);
   const afterRound = standings?.table?.afterRound ?? 0;
   useEffect(() => {
-    if (year === null) return undefined;
+    if (year === null || hidden) return undefined;
     let live = true;
     const todo = wanted.filter((k) => read.current.get(`${year}/${k.split('|')[0]}`) !== k);
     if (todo.length === 0) return undefined;
@@ -55,15 +61,16 @@ function useChampion(data: RaceData): ChampionView | null {
       setResults((m) => ({ ...m, ...Object.fromEntries(pairs.map(([id, doc]) => [`${year}/${id}`, doc])) }));
     });
     return () => { live = false; };
-  }, [data.readResult, year, wanted, afterRound]);
+  }, [data.readResult, year, wanted, afterRound, hidden]);
 
   return useMemo(() => {
+    if (hidden) return championView({ season: null, standings: null, results: {}, next: null, hideWinners: true });
     if (year === null) return championView({ season: null, standings: null, results: {}, next: null });
     if (!standings || standings.year !== year) return null;
     const mine: Record<string, ResultDoc | null> = {};
     for (const [k, v] of Object.entries(results)) if (k.startsWith(`${year}/`)) mine[k.slice(String(year).length + 1)] = v;
     return championView({ season: current, standings: standings.table, results: mine, next });
-  }, [year, standings, results, current, next]);
+  }, [hidden, year, standings, results, current, next]);
 }
 
 export function ChampionButton({ data }: { data: RaceData }) {
@@ -80,7 +87,8 @@ export function ChampionButton({ data }: { data: RaceData }) {
 }
 
 function ChampionWindow({ data, onClose }: { data: RaceData; onClose: () => void }) {
-  const view = useChampion(data);
+  const { hideWinners } = usePrefs();
+  const view = useChampion(data, hideWinners);
   const ref = useRef<HTMLDivElement>(null);
   const close = useRef(onClose);
   close.current = onClose;
@@ -112,7 +120,16 @@ function ChampionWindow({ data, onClose }: { data: RaceData; onClose: () => void
 
 function ChampionBody({ view }: { view: ChampionView }) {
   const [picks, setPicks] = useState<Picks>([]);
-  const calc = view.left.sessions.length > 0 && view.left.sessions.length <= CALC_MAX_SESSIONS && !!view.me && view.state !== 'final';
+  if (view.state === 'hidden') {
+    return (
+      <>
+        <p className="ch-head hidden"><b>{view.headline}</b></p>
+        {view.lines.map((l) => <p key={l} className="ch-sub">{l}</p>)}
+        <button type="button" className="pbtn show" onClick={() => prefsStore.set({ hideWinners: false })}>Turn off Hide winners</button>
+      </>
+    );
+  }
+  const calc = view.left.sessions.length > 0 && view.left.sessions.length <= CALC_MAX_SESSIONS && !!view.me && view.state !== 'final' && view.state !== 'clinched';
   const tryIt = (s: Scenario) => {
     setPicks(view.left.sessions.map((_, i) => ({ [view.me?.name ?? ME]: s.finishes[i] })));
     requestAnimationFrame(() => document.querySelector('.rw .calc')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }));
@@ -168,27 +185,47 @@ function limitWords(s: Scenario): string {
 }
 
 function Ladder({ view }: { view: ChampionView }) {
-  const top = view.table[0]?.points ?? 0;
   const mePlace = view.me ? view.table.indexOf(view.me) : -1;
   const shown = view.table.filter((_, i) => i < Math.max(8, mePlace + 2));
   const caption = view.state === 'final' ? `Final standings ${view.year}` : `Standings ${view.year}${view.after ? ` after round ${view.after.round}, ${view.after.event}` : ''}`;
+  // gaps[i] is row i: points to the leader and to Charles. The "Gap to Charles" column shows on every screen, phones too:
+  // on a phone the wins column folds into the driver cell, so the two gap columns fit 390 px (RW.CHAMPION.RIVALS).
+  const vs = view.gaps.length > 0;
   return (
     <>
-      <table className="ladder">
+      <table className={`ladder${vs ? ' has-vs' : ''}`}>
         <caption>{caption}</caption>
         <thead>
-          <tr><th>#</th><th>Driver</th><th>Pts</th><th>Gap to leader</th><th>Wins / 2nd / 3rd</th></tr>
+          <tr>
+            <th>#</th><th>Driver</th><th>Pts</th>
+            <th className="lead">Gap to<br />leader</th>
+            {vs && <th className="vs">Gap to<br />Charles</th>}
+            <th className="wdc">Wins / 2nd / 3rd</th>
+          </tr>
         </thead>
         <tbody>
-          {shown.map((d, i) => (
-            <tr key={d.name} className={d === view.me ? 'me' : undefined}>
-              <td>{i + 1}</td>
-              <td>{d.name}{d.team ? <small> {d.team}</small> : null}</td>
-              <td>{d.points}</td>
-              <td>{i ? `-${top - d.points}` : ''}</td>
-              <td>{d.places[0] ?? 0} / {d.places[1] ?? 0} / {d.places[2] ?? 0}</td>
-            </tr>
-          ))}
+          {shown.map((d, i) => {
+            const g = view.gaps[i];
+            const wins = `${d.places[0] ?? 0} / ${d.places[1] ?? 0} / ${d.places[2] ?? 0}`;
+            return (
+              <tr key={d.name} className={d === view.me ? 'me' : undefined}>
+                <td>{i + 1}</td>
+                <td>
+                  {d.name}
+                  {d.team ? <small className="tm"> {d.team}</small> : null}
+                  <small className="wd">Wins / 2nd / 3rd: {wins}</small>
+                </td>
+                <td>{d.points}</td>
+                <td className="lead">{g && i ? gapLabel(g.toLeader) : ''}</td>
+                {vs && (
+                  <td className={`vs${g && !g.me ? (g.toMe > 0 ? ' ahead' : g.toMe < 0 ? ' behind' : '') : ''}`} title={g && !g.me ? gapWords(g.toMe) : undefined} aria-label={g && !g.me ? gapWords(g.toMe) : undefined}>
+                    {g && !g.me ? gapLabel(g.toMe) : ''}
+                  </td>
+                )}
+                <td className="wdc">{wins}</td>
+              </tr>
+            );
+          })}
         </tbody>
       </table>
       {view.left.sessions.length > 0 && (

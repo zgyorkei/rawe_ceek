@@ -82,6 +82,14 @@ Each entry holds the user's words verbatim (a quote is the user's own, never an 
 - Applies to: README.md, The tray's Exit, and the way back; src/lib/trayService.ts; src/App.tsx; test/trayService.test.ts
 - Status: live
 
+## D-RAWECE-0010: The Leclerc window obeys Hide winners
+
+- Date: 2026-12-12
+- The user: "3. Leclerc window - yes"
+- Decision: The floating Leclerc (champion) window obeys the Hide winners setting: while winners are hidden it shows no standings, gaps, leader or clinched / out-of-reach state, says in one line why, and offers a button that turns Hide winners off.
+- Applies to: src/lib/champion.ts (hiddenView, championView with hideWinners); src/components/Champion.tsx (ChampionWindow, ChampionBody); test/champion.test.ts (Hide winners)
+- Status: live
+
 ## Left out
 
 Quotes the extractor found that are not the user's own words (a template, an agent's example, a quote of someone else), kept so a re-run does not add them again.
