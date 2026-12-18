@@ -243,6 +243,16 @@ describe('contrast in both themes', () => {
     });
   }
 
+  // the photo credit's "i" while its credit is open: --cy on a 6 percent wash of --cy over its row (src/calendar.css, .pc.on .pci);
+  // at 14 percent the light theme's teal read 4.2:1, under the 4.5:1 a glyph this small needs
+  for (const [name, t, page] of [['dark', dark, '#0b0f1c'], ['light', light, '#d8dde2']] as const) {
+    it(`${name}: the open photo credit mark reads at 4.5:1 or more`, () => {
+      const row = over(colour(t['--row'])!, over(colour(t['--cell-ev'])!, colour(page)!));
+      expect(css).toContain('background: color-mix(in srgb, var(--cy) 6%, var(--row))');
+      expect(ratio(colour(t['--cy'])!, mix(colour(t['--cy'])!, row, 0.06))).toBeGreaterThanOrEqual(4.5);
+    });
+  }
+
   it('the pages outside the calendar: the ink and the links on the paper, in both themes', () => {
     const styles = read('src/styles.css');
     const d = tokens(styles, ':root');

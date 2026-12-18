@@ -2,6 +2,7 @@ import { leadOf, sessionShown, weekendDays, weekendsNow, nextWeekend, type Weeke
 import { SERIES } from '../../lib/series';
 import { fmtDay, fmtRange } from '../../lib/time';
 import { Flag, Place, SessionRow, ThreeQuarterCar, TrackBg, seriesStyle, useCal } from './Bits';
+import { PhotoCredit } from './PhotoCredit';
 
 // The weekend card (RW.RESEARCH 2.4 layout C, the user's pick on RW.DESIGN: the summary card on race weekends, two
 // cards side by side on a PC when a second venue races, stacked on a phone; the header shows each series' car in the
@@ -21,6 +22,7 @@ function WeekendCard({ w }: { w: Weekend }) {
         </div>
         <h2 className="rn">{lead.round.name}</h2>
         <span className="wd">{fmtRange(w.startDate, w.endDate)}</span>
+        <PhotoCredit round={lead.round} variant="line" />
       </header>
       <div className="wser">
         {w.entries.map((e) => {
