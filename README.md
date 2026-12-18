@@ -125,7 +125,7 @@ It builds and packs the sibling checkouts `..\desktop-kit` and `..\pwa-kit` (`--
 
 ## The first setup, once (your steps)
 
-Nothing below is done by the code: you create the projects and set the variables. RW.LIVE waits for these.
+Nothing below is done by the code: you create the projects and set the variables. For the live site they are done (17 Dec 2026): the Vercel project is `rawe-ceek`, the Firebase project `rawe-ceek-8e9f3`; the steps stay here for a second install.
 
 ### 1. The Firebase project
 
@@ -140,7 +140,7 @@ Nothing below is done by the code: you create the projects and set the variables
 
 1. In Vercel, **Add New** > Project, and import this repository (GitHub, `origin`). The framework is Vite; `vercel.json` sends `/api/*` to `api/index.ts` and every other path to the page.
 2. **Settings** > Environment Variables: the same `VITE_FIREBASE_*` values as in `.env`, and each server key the app adds (`EXAMPLE_API_KEY` is the template's example; RW.NOTIFY replaces it) for Production and Preview. A server key is read at run time by `lib/api.ts`: it is never a `VITE_` variable, never in `src/` and never in the page.
-3. Deploy. The site's address (such as `https://rawe-ceek.vercel.app`) is the app's address from now on.
+3. Deploy. The site's address is the app's address from now on: `https://raweceek.gykovacszoltan.hu` (the domain added in the project's Settings > Domains), and `https://rawe-ceek.vercel.app`, which Vercel keeps answering.
 
 ### 3. Google sign-in: the authorized domains and the OAuth client
 
@@ -177,6 +177,7 @@ desktop-kit's README, "The local service", sets the service itself up once per m
 ```powershell
 node bin/desktop-kit-service.mjs services add C:\git_personal\rawe_ceek\service\rawe-ceek-daily.mjs
 node bin/desktop-kit-service.mjs services add C:\git_personal\rawe_ceek\service\rawe-ceek-local.mjs
+node bin/desktop-kit-service.mjs origins add https://raweceek.gykovacszoltan.hu
 node bin/desktop-kit-service.mjs origins add https://rawe-ceek.vercel.app
 node bin/desktop-kit-service.mjs services on rawe-ceek-daily
 node bin/desktop-kit-service.mjs services on rawe-ceek-local
