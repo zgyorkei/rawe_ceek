@@ -1,9 +1,12 @@
-// RW.NOTIFY: the endpoint the schedule calls, POST /api/notify/run with 'Authorization: Bearer <CRON_SECRET>': Vercel's
-// schedule every 15 minutes (vercel.json, schedules.notify; the user's pick D8), and any other caller that has the
-// secret. It answers what the run did, never a secret or a key; a setting that is missing is named (503).
+// RW.NOTIFY: the endpoint the schedule calls, POST /api/notify/run with 'Authorization: Bearer <CRON_SECRET>', every 15
+// minutes (the user's pick D8), and any other caller that has the secret. Since RW.SCHEDULE.VERCEL-LIMIT the caller is
+// SmakMal's one schedule (its vercel.json, its lib/schedule/route.ts), which runs SmakMal's reminders and then calls this
+// route: Vercel allows a team 5,000 scheduled runs a billing period (https://vercel.com/docs/schedules/limits, read
+// 2026-12-18) and two 15-minute schedules (2 x 2,976 in a 31-day period) went over it. This app declares no schedule of
+// its own (a spec keeps it so). It answers what the run did, never a secret or a key; a setting that is missing is named (503).
 //
 // The settings, all Vercel environment variables the user sets (never a file of the repository):
-//   CRON_SECRET                       at least 16 random characters; Vercel sends it to the schedule's path
+//   CRON_SECRET                       at least 16 random characters; SmakMal's schedule sends it (as its RAWE_CEEK_CRON_SECRET)
 //   VAPID_PRIVATE_KEY                 the private half of the site's VAPID key pair
 //   VAPID_PUBLIC_KEY                  its public half (or VITE_VAPID_PUBLIC_KEY, the page's own copy of it)
 //   VAPID_SUBJECT                     mailto: or https: (Apple refuses any other)
