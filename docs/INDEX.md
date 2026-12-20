@@ -7,24 +7,28 @@ with the orchestrator, `aao docs find <words>`, then `aao docs get <id>#<section
 
 ## Live documents
 
-- [README.md](../README.md) (4k): Rawe Ceek is a racing calendar PWA for Formula 1, Formula 2, Formula 3, F1 Academy, the FIA WEC and Formula E, for private use.
+- [README.md](../README.md) (5.5k): Rawe Ceek is a racing calendar PWA for Formula 1, Formula 2, Formula 3, F1 Academy, the FIA WEC and Formula E, for private use.
   - [Every day](../README.md#every-day) 140
   - [The data](../README.md#the-data) 480
-  - [The sync](../README.md#the-sync) 830
+  - [The sync](../README.md#the-sync) 1.1k
+  - [Your settings: export and import (RW.BACKUP)](../README.md#your-settings-export-and-import-rwbackup) 250
+  - [The icon (RW.ICON.MAKE)](../README.md#the-icon-rwiconmake) 350
   - [The kits](../README.md#the-kits) 540
-  - [The first setup, once (your steps)](../README.md#the-first-setup-once-your-steps) 1.3k
+  - [The first setup, once (your steps)](../README.md#the-first-setup-once-your-steps) 1.9k
   - [The rules this app keeps](../README.md#the-rules-this-app-keeps) 200
-- [docs/DECISIONS.md](DECISIONS.md) (490): The user's decisions on rawe_ceek, each with the user's own words verbatim, the decision in one line, where it applies and its status.
+- [docs/DECISIONS.md](DECISIONS.md) (720): The user's decisions on rawe_ceek, each with the user's own words verbatim, the decision in one line, where it applies and its status.
   - [D-RAWECE-0001: RW.CAL-SYNC: each series in the user's own calendar, in one click, kept in step](DECISIONS.md#d-rawece-0001-rwcal-sync-each-series-in-the-users-own-calendar-in-one-click-kept-in-step) 130
   - [D-RAWECE-0002: Hungaroring: the corner is the last one onto the start/finish straight](DECISIONS.md#d-rawece-0002-hungaroring-the-corner-is-the-last-one-onto-the-startfinish-straight) 130
+  - [D-RAWECE-0003: RW.SCHEDULE.VERCEL-LIMIT: one schedule calls both apps' job routes](DECISIONS.md#d-rawece-0003-rwschedulevercel-limit-one-schedule-calls-both-apps-job-routes) 230
   - [Left out](DECISIONS.md#left-out) 40
-- [docs/RW.VIEWS.md](RW.VIEWS.md) (2k): What item RW.VIEWS built on item/RW.VIEWS (base 99b7516, item/RW.ART.FINAL), in the look the user picked on RW.DESIGN:
+- [docs/RW.VIEWS.md](RW.VIEWS.md) (2.8k): What item RW.VIEWS built on item/RW.VIEWS (base 99b7516, item/RW.ART.FINAL), in the look the user picked on RW.DESIGN:
   - [What is there](RW.VIEWS.md#what-is-there) 990
+  - [The photo credit (RW.VIEWS.PHOTO-CREDITS.MAKE)](RW.VIEWS.md#the-photo-credit-rwviewsphoto-creditsmake) 660
   - [Q's follow-up on RW.DESIGN](RW.VIEWS.md#qs-follow-up-on-rwdesign) 230
   - [Looking at it without Firebase](RW.VIEWS.md#looking-at-it-without-firebase) 110
   - [Gates](RW.VIEWS.md#gates) 70
   - [Screens (Edge, launched by Playwright itself; PC 1400 x 900, phone 390 x 844)](RW.VIEWS.md#screens-edge-launched-by-playwright-itself-pc-1400-x-900-phone-390-x-844) 110
-  - [Gaps, for follow-up items](RW.VIEWS.md#gaps-for-follow-up-items) 390
+  - [Gaps, for follow-up items](RW.VIEWS.md#gaps-for-follow-up-items) 560
 - [docs/research/RW.CAL-SYNC.md](research/RW.CAL-SYNC.md) (2.3k): The user, 2026-11-26, on RW.DESIGN (verbatim):
   - [1. The way chosen](research/RW.CAL-SYNC.md#1-the-way-chosen) 470
   - [2. How often the calendar apps fetch a subscribed calendar](research/RW.CAL-SYNC.md#2-how-often-the-calendar-apps-fetch-a-subscribed-calendar) 760
@@ -60,7 +64,7 @@ with the orchestrator, `aao docs find <words>`, then `aao docs get <id>#<section
   - [7. The champion window: how Charles Leclerc can still become World Drivers' Champion](research/RW.RESEARCH.md#7-the-champion-window-how-charles-leclerc-can-still-become-world-drivers-champion) 3.3k
   - [8. Art sources: liveries, F2 and F3 colours, the helmet, and what you may use](research/RW.RESEARCH.md#8-art-sources-liveries-f2-and-f3-colours-the-helmet-and-what-you-may-use) 3.7k
   - [9. The desktop app and the Chrome app (the parity standard)](research/RW.RESEARCH.md#9-the-desktop-app-and-the-chrome-app-the-parity-standard) 2.5k
-- [docs/research/RW.VIEWS.FE-ART.md](research/RW.VIEWS.FE-ART.md) (1.7k): The review page is RW.VIEWS.FE-ART.html (same folder).
+- [docs/research/RW.VIEWS.FE-ART.md](research/RW.VIEWS.FE-ART.md) (2.1k): The review page is RW.VIEWS.FE-ART.html (same folder).
   - [Sao Paulo Street Circuit (Anhembi) (anhembi), Sao Paulo, Brazil, Formula E 2027 round 4](research/RW.VIEWS.FE-ART.md#sao-paulo-street-circuit-anhembi-anhembi-sao-paulo-brazil-formula-e-2027-round-4) 180
   - [Sanya Street Circuit (Haitang Bay) (sanya), Sanya, China, Formula E 2027 round 5](research/RW.VIEWS.FE-ART.md#sanya-street-circuit-haitang-bay-sanya-sanya-china-formula-e-2027-round-5) 140
   - [Tempelhof Airport Street Circuit (tempelhof), Berlin, Germany, Formula E 2027 rounds 10 and 11](research/RW.VIEWS.FE-ART.md#tempelhof-airport-street-circuit-tempelhof-berlin-germany-formula-e-2027-rounds-10-and-11) 350
@@ -68,3 +72,4 @@ with the orchestrator, `aao docs find <words>`, then `aao docs get <id>#<section
   - [Tokyo Street Circuit (Ariake, by Tokyo Big Sight) (odaiba), Tokyo, Japan, Formula E 2027 rounds 20 and 21](research/RW.VIEWS.FE-ART.md#tokyo-street-circuit-ariake-by-tokyo-big-sight-odaiba-tokyo-japan-formula-e-2027-rounds-20-and-21) 180
   - [Brands Hatch (brands_hatch), Kent, United Kingdom, Formula E 2027 rounds 12 and 13](research/RW.VIEWS.FE-ART.md#brands-hatch-brands_hatch-kent-united-kingdom-formula-e-2027-rounds-12-and-13) 310
   - [Homestead-Miami Speedway (miami_ia), Miami, United States, Formula E 2027 round 3](research/RW.VIEWS.FE-ART.md#homestead-miami-speedway-miami_ia-miami-united-states-formula-e-2027-round-3) 260
+  - [The user's picks (12 Dec 2026) and what was made of them](research/RW.VIEWS.FE-ART.md#the-users-picks-12-dec-2026-and-what-was-made-of-them) 460

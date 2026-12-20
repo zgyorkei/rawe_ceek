@@ -59,6 +59,35 @@ export const flagSrc = (countryCode: string) => `/flags/${countryCode.toLowerCas
 /** One credit line for a picture: the file, its author, the licence and the change (CC BY's three duties). */
 export const pictureCredit = (p: Picture) => `"${p.title}" by ${p.author}, ${p.licence}, via Wikimedia Commons; ${p.change}.`;
 
+/** An address the credit may link to: only http and https (a file's page and its licence), never anything else. */
+export const webAddress = (u: string | null): string | null => (u && /^https?:\/\/\S+$/i.test(u) ? u : null);
+
+/**
+ * A picture's credit split into what the info mark shows (RW.VIEWS.PHOTO-CREDITS.MAKE, the user's pick A): `short` is
+ * the line the list banner and the weekend card show at first, the rest is the full credit a tap opens (the file, its
+ * author, the licence with its link, the file's page and the change made; CC BY's duties). A public domain file has
+ * no licence link (`licenceUrl` null) and still gets the same credit.
+ */
+export interface CreditParts {
+  title: string;
+  author: string;
+  licence: string;
+  licenceUrl: string | null;
+  page: string | null;
+  short: string;
+  via: string;
+}
+
+export const creditParts = (p: Picture): CreditParts => ({
+  title: p.title,
+  author: p.author,
+  licence: p.licence,
+  licenceUrl: webAddress(p.licenceUrl),
+  page: webAddress(p.page),
+  short: `Photo: ${p.author}, ${p.licence}`,
+  via: `Via Wikimedia Commons; ${p.change}.`,
+});
+
 /**
  * The credits the About page lists (RW.RESEARCH 4.10): F1DB's outlines share one line there, so `outlines` holds the
  * others, each from its own Commons file with its author and licence.

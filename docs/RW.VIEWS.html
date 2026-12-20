@@ -43,6 +43,12 @@
 <tr><th>7. PC window and phone</th><td>Wide and narrow layouts by the calendar's width; the app's navigation is a slim top bar from 1200 px. <code>src/calendar.css</code>, <code>src/lib/nav.ts</code></td></tr>
 </table>
 
+<h2>The photo credit (RW.VIEWS.PHOTO-CREDITS.MAKE)</h2>
+<div class="box">
+<p>The user's pick A, the small info mark: a round "i" beside the day number in a month cell (<code>src/components/cal/Month.tsx:48</code>), and a short line "Photo: author, licence" with the same mark on the list banner and the weekend card (<code>src/components/cal/ListView.tsx:34</code>, <code>src/components/cal/WeekendView.tsx:25</code>). A tap opens the full credit under it: file name, author, licence and Commons file page as links that open in a new tab (<code>src/components/cal/PhotoCredit.tsx</code>). A real button with a name, <code>aria-expanded</code>, focus into the credit, Escape, a second tap, a tap outside, a scroll or Tab out closes it. Tap target 24 px on a PC, 40 px on a phone.</p>
+<p>Checked in Chrome (PC, a 700 px window, a phone; both themes) by <code>docs/parity/credit-check.mjs</code>: 242 checks, all ok, the credit reads the same in every form. Pictures and results: <code>docs/parity/credit/</code>. Details: <code>docs/RW.VIEWS.md</code>.</p>
+</div>
+
 <h2>Q's follow-up on RW.DESIGN</h2>
 <div class="box">
 <p><b>1. PC month: flag top left, city and country on one row.</b> <code>src/components/cal/Month.tsx:40</code>, <code>src/components/cal/Month.tsx:41</code>, <code>src/components/cal/Bits.tsx:37</code>, <code>src/calendar.css:130</code> to <code>src/calendar.css:135</code>. Screen: pc-2-month.</p>

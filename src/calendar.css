@@ -293,7 +293,7 @@
 /* ---------- the list: a banner per weekend, dense tiles ---------- */
 .rw .list { display: flex; flex-direction: column; gap: 14px; }
 .rw .lh { position: relative; padding: 14px 16px; min-height: 112px; border-bottom: 1px solid var(--ln2); overflow: hidden; }
-.rw .lt { position: relative; z-index: 1; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "flag loc chips" "rn rn chips" "wd wd chips"; gap: 2px 12px; align-items: center; }
+.rw .lt { position: relative; z-index: 1; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "flag loc chips" "rn rn chips" "wd wd chips" "cr cr cr"; gap: 2px 12px; align-items: center; }
 .rw .lt > .flag { grid-area: flag; width: 30px; height: 22px; }
 .rw .lt > .loc { grid-area: loc; gap: 0 10px; }
 .rw .lt > .loc b { font-size: 16px; }
@@ -316,10 +316,51 @@
 .rw .lti .tm { font-size: 12.5px; }
 .rw .lti .rb { margin-left: 0; }
 .rw .lg > .pbtn { border: 0; border-top: 1px solid var(--ln2); border-radius: 0; }
-.rw[data-mode="narrow"] .lt { grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "flag loc" "rn rn" "wd wd" "chips chips"; }
+.rw[data-mode="narrow"] .lt { grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "flag loc" "rn rn" "wd wd" "chips chips" "cr cr"; }
 .rw[data-mode="narrow"] .chips { justify-self: start; justify-content: flex-start; margin-top: 4px; }
 .rw[data-mode="narrow"] .lt > .rn { font-size: 18px; }
 .rw[data-mode="narrow"] .lti { grid-template-columns: 58px 62px minmax(0, 1fr) auto; grid-template-areas: "ld tm nm rb" "sc tm nm win"; gap: 2px 8px; }
+
+/* ---------- the photo credit: a small info mark that opens the picture's credit (RW.VIEWS.PHOTO-CREDITS.MAKE, the user's
+   pick A on docs/proposals/photo-credits/a-info-mark.html) ----------
+   The mark (.pc.mark) sits beside the day number of a month cell and in the corner of the phone's day card; the line
+   (.pc.line) is the mark with "Photo: author, licence" at the foot of a list banner and a weekend card's header. The
+   popover (.pcp) is drawn in the calendar's frame, over what would clip it. A tap target is at least 24 px, 40 px on
+   a phone and on any touch screen (the ::after grows it without moving anything). Tokens only, so both themes work. */
+.rw .pc { position: relative; display: inline-flex; align-items: center; gap: 6px; padding: 0; background: transparent; border: 0; border-radius: 3px; color: var(--fg); }
+.rw .pc::after { content: ""; position: absolute; inset: 0; }
+.rw .pc .pci { flex: 0 0 auto; width: 18px; height: 18px; display: grid; place-items: center; border: 1px solid var(--ln2); border-radius: 50%; background: var(--row); font: normal 700 11px/1 Georgia, "Times New Roman", serif; color: var(--fg); }
+.rw .pc:hover .pci, .rw .pc.on .pci { border-color: var(--cy); color: var(--cy); }
+.rw .pc.on .pci { background: color-mix(in srgb, var(--cy) 6%, var(--row)); }
+.rw .pc.mark { justify-content: center; width: 24px; height: 24px; }
+.rw .cell.ev > .pc.mark { position: absolute; top: 0; right: 19px; z-index: 2; }
+.rw .hd.cr { padding-right: 42px; }
+.rw .cell.ev.card > .pc.mark { top: 8px; right: 8px; width: 40px; height: 40px; }
+.rw .cell.card .hd.cr { padding-right: 44px; }
+.rw .cell.card > .pc.mark .pci { width: 24px; height: 24px; font-size: 14px; }
+.rw .pc.line { max-width: 100%; min-height: 28px; padding-right: 8px; justify-self: start; align-self: start; }
+.rw .pc.line::after { inset: -6px -2px; }
+.rw .pc.line .pcs { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 10.5px var(--mono); letter-spacing: .02em; color: var(--mut); }
+.rw .pc.line:hover .pcs, .rw .pc.line.on .pcs { color: var(--fg); text-decoration: underline; text-underline-offset: 2px; }
+.rw .lt > .pc.line { grid-area: cr; }
+.rw .wh > .pc.line { margin-top: 2px; }
+.rw[data-mode="narrow"] .pc.line .pci { width: 22px; height: 22px; font-size: 13px; }
+.rw[data-mode="narrow"] .pc.line .pcs { font-size: 11px; }
+.rw[data-mode="narrow"] .pc.line { min-height: 32px; }
+.rw[data-mode="narrow"] .pc.line::after { inset: -4px -2px; }
+@media (pointer: coarse) {
+  .rw .cell.ev:not(.card) > .pc.mark { width: 32px; height: 32px; right: 16px; }
+  .rw .hd.cr { padding-right: 50px; }
+  .rw .pc.line { min-height: 32px; }
+  .rw .pc.line::after { inset: -4px -2px; }
+}
+.rw .pcp { position: absolute; z-index: 45; padding: 10px 12px; background: var(--sheet); border: 1px solid var(--ln2); border-radius: 4px; box-shadow: var(--shadow-card);
+  backdrop-filter: var(--glass); -webkit-backdrop-filter: var(--glass); font-size: 11.5px; line-height: 1.4; color: var(--fg); overflow-wrap: anywhere; }
+.rw .pcp strong { display: block; font-weight: 700; color: var(--strong); }
+.rw .pcp p { margin: 3px 0 0; }
+.rw .pcp p:last-child { color: var(--mut); }
+.rw .pcp a { color: var(--cy); text-decoration: underline; text-underline-offset: 2px; }
+.rw[data-mode="narrow"] .pcp a { display: inline-block; padding: 6px 2px; margin: -6px 0; }
 
 /* ---------- the sheets: side sheet on a wide window, bottom sheet (90 percent) on a narrow one ---------- */
 .rw .pop-layer { position: absolute; inset: 0; z-index: 50; background: var(--scrim-pop); display: flex; justify-content: flex-end; }
