@@ -28,14 +28,16 @@ export function createFeedSecretStore(storage: () => Store | null) {
       return null;
     }
   };
+  const readStored = (): string | null => {
+    try {
+      return open()?.getItem(FEED_SECRET_KEY) ?? null;
+    } catch {
+      return null;
+    }
+  };
   function read(): string | null {
     if (current === undefined) {
-      let raw: string | null = null;
-      try {
-        raw = open()?.getItem(FEED_SECRET_KEY) ?? null;
-      } catch {
-        raw = null;
-      }
+      const raw = readStored();
       current = raw !== null && isFeedSecret(raw) ? raw : null;
     }
     return current;
