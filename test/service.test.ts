@@ -151,6 +151,29 @@ describe('syncRunner', () => {
     expect(store.docs.has(paths.season('f1', 2026))).toBe(true);
   });
 
+  it('lists a warning once per run when the calendar and the standings steps both say it (RW.SYNC.NO-NAME-PARSERS)', async () => {
+    const src = heldSource();
+    const calendar = src.source.calendar;
+    const row = 'round 22, session r22-race, row 4 has no driver name: kept as "Unknown driver"';
+    const standing = 'drivers standings row 2 has no driver name: kept as "Unknown driver"';
+    src.source.calendar = async (season, deps) => {
+      if (season === 2026) deps.warn?.(row);
+      return calendar(season, deps);
+    };
+    src.source.standings = (_season, deps) => {
+      deps.warn?.(row);
+      deps.warn?.(standing);
+      return Promise.resolve({ drivers: null, teams: null });
+    };
+    const { r } = runner({ source: src.source });
+    const record = await r.daily(signal());
+    expect(record).toMatchObject({ ok: true, errors: [] });
+    expect(record!.warnings.map((w) => [w.what, w.message])).toEqual([
+      ['calendar 2026', row],
+      ['standings 2026', standing],
+    ]);
+  });
+
   it('says what to set when no key file is set, and writes nothing', async () => {
     const { r, store } = runner({ store: () => null });
     const record = await r.daily(signal());

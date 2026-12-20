@@ -11,6 +11,7 @@ import { localDateOf } from './time.mjs';
 /** @typedef {import('../../src/lib/raceData.ts').ResultDoc} ResultDoc */
 /** @typedef {import('../../src/lib/raceData.ts').ResultRow} ResultRow */
 /** @typedef {import('../../src/lib/raceData.ts').StandingsDoc} StandingsDoc */
+/** @typedef {import('../../src/lib/raceData.ts').StandingsKind} StandingsKind */
 /** @typedef {import('./http.mjs').Get} Get */
 
 /**
@@ -43,6 +44,29 @@ export function namelessRow(row, where, warn) {
     return { ...row, driverName: UNKNOWN_DRIVER };
   }
   warn?.(`${where} has no driver name, position or car number: left out`);
+  return null;
+}
+
+/** The name a standings team row is kept under when its source names no team (RW.SYNC.NO-NAME-PARSERS). */
+export const UNKNOWN_TEAM = 'Unknown team';
+
+/**
+ * The name a standings row is kept under when its source gives it none (a driver's, or a team's in the constructors'
+ * table): the same rule as namelessRow. "Unknown driver" ("Unknown team") while the row has a points total, else null
+ * (the row is left out); either way the sync lists it as a warning, and the rest of the table is written
+ * (RW.SYNC.NO-NAME-PARSERS). A parser still throws for a row with a name and no points: that is a real shape fault.
+ * @param {StandingsKind} kind @param {number | null} points the row's total @param {string} where the table and the row, for the warning
+ * @param {((message: string) => void) | undefined} warn
+ * @returns {string | null}
+ */
+export function namelessStanding(kind, points, where, warn) {
+  const noun = kind === 'teams' ? 'team' : 'driver';
+  if (points !== null) {
+    const unknown = kind === 'teams' ? UNKNOWN_TEAM : UNKNOWN_DRIVER;
+    warn?.(`${where} has no ${noun} name: kept as "${unknown}"`);
+    return unknown;
+  }
+  warn?.(`${where} has no ${noun} name or points: left out`);
   return null;
 }
 

@@ -14,6 +14,7 @@
 //   reminded again at its new time.
 import type { ResultDoc, Round, SeasonDoc, SeriesId, Session } from '../../src/lib/raceData.js';
 import { SERIES_NAMES } from '../../src/lib/ids.js';
+import { namesDriver, UNKNOWN_DRIVER } from '../../src/lib/driverName.js';
 import { dayLink, sends, type NotificationSettings, type NotifyKind } from '../../src/lib/notifySettings.js';
 
 const MINUTE = 60_000;
@@ -257,11 +258,16 @@ function reminderNotices(input: PlanInput, sent: Set<string>): Notice[] {
 /** A result's text while the settings hide the winners (resultNames off, the default): no name before it is opened. */
 export const RESULT_NO_NAMES = 'The results are in: open the day to see them.';
 
-/** The result's text: its one-line summary (a fixed template, never AI written, D3), else the top three. */
+/**
+ * The result's text: its one-line summary (a fixed template, never AI written, D3), else the top three. It never names
+ * "Unknown driver" (a row its source gave no name): a summary that does (one stored before RW.SYNC.NO-NAME-PARSERS) is not
+ * told, and a winner with no name leaves the result incomplete, so the text only says the results are in.
+ */
 function resultText(result: ResultDoc): string {
-  if (result.summary) return result.summary;
+  if (result.summary && !result.summary.includes(UNKNOWN_DRIVER)) return result.summary;
   const top = [...result.rows].filter((r) => r.position !== null).sort((a, b) => (a.position ?? 0) - (b.position ?? 0)).slice(0, 3);
-  return top.length ? top.map((r) => `${r.position}. ${r.driverName} (${r.team})`).join(', ') : 'The results are in.';
+  if (top.length === 0 || !namesDriver(top[0])) return 'The results are in.';
+  return top.filter(namesDriver).map((r) => `${r.position}. ${r.driverName} (${r.team})`).join(', ');
 }
 
 function resultNotices(input: PlanInput, sent: Set<string>): Notice[] {

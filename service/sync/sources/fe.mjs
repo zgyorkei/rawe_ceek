@@ -16,7 +16,7 @@
 
 import { circuitByKey, normalise } from '../circuits.mjs';
 import { ShapeError } from '../http.mjs';
-import { decodeEntities, namelessRow, num, roundSpan, sessionId, statusAt, textOf } from '../source.mjs';
+import { decodeEntities, namelessRow, namelessStanding, num, roundSpan, sessionId, statusAt, textOf } from '../source.mjs';
 import { localToUtc } from '../time.mjs';
 
 /** @typedef {import('../source.mjs').Round} Round */
@@ -501,29 +501,31 @@ export function tabIdsOf(session) {
 
 /**
  * A standings page as a StandingsDoc, or null while the table has no rows. `afterRound` is the highest round in the
- * header's RDnn columns (the page shows the last three rounds and the total).
- * @param {string} html @param {StandingsKind} kind
+ * header's RDnn columns (the page shows the last three rounds and the total). A row with no name is kept under "Unknown
+ * driver" or "Unknown team" while it has points, else left out; either way `warn` says so (namelessStanding).
+ * @param {string} html @param {StandingsKind} kind @param {(message: string) => void} [warn]
  * @returns {StandingsDoc | null}
  */
-export function parseStandings(html, kind) {
+export function parseStandings(html, kind, warn) {
   const testId = kind === 'drivers' ? 'standings-row-driver' : 'standings-row-team';
   const raw = rowsByTestId(html, testId);
   if (raw.length === 0) return null;
   const header = rowsByTestId(html, 'standings-header-row')[0] ?? [];
   const rounds = header.map((c) => num(/^RD(\d+)$/i.exec(c[0] ?? '')?.[1])).filter((n) => n !== null);
   if (rounds.length === 0) throw new ShapeError(SRC, `the ${kind} standings have no RDnn column in the header`);
-  const rows = raw.map((cells, i) => {
+  const rows = raw.flatMap((cells, i) => {
     const at = `${kind} standings row ${i + 1}`;
     const need = kind === 'drivers' ? 4 : 3;
     if (cells.length < need) throw new ShapeError(SRC, `${at} has ${cells.length} cells, not ${need} or more`);
     const position = rankOf(cells[0]);
-    const name = cells[1][0];
     const points = num(cells[cells.length - 1][0]);
-    if (position === null || !name || points === null) throw new ShapeError(SRC, `${at} has no position, name or points`);
+    const name = cells[1][0] || namelessStanding(kind, points, at, warn);
+    if (name === null) return [];
+    if (position === null || points === null) throw new ShapeError(SRC, `${at} has no position, name or points`);
     const team = kind === 'drivers' ? joined(cells[2]) : '';
-    return { position, name, ...(team ? { team } : {}), points };
+    return [{ position, name, ...(team ? { team } : {}), points }];
   });
-  return { kind, afterRound: Math.max(...rounds), rows };
+  return rows.length === 0 ? null : { kind, afterRound: Math.max(...rounds), rows };
 }
 
 // ---------- the source ----------
@@ -608,8 +610,8 @@ export const source = {
     const drivers = await readPage(standingsUrl('drivers', season), deps);
     const teams = await readPage(standingsUrl('teams', season), deps);
     return {
-      drivers: drivers === null ? null : parseStandings(drivers, 'drivers'),
-      teams: teams === null ? null : parseStandings(teams, 'teams'),
+      drivers: drivers === null ? null : parseStandings(drivers, 'drivers', deps.warn),
+      teams: teams === null ? null : parseStandings(teams, 'teams', deps.warn),
     };
   },
 

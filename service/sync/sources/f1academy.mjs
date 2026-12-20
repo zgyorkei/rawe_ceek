@@ -7,7 +7,7 @@
 
 import { findCircuit } from '../circuits.mjs';
 import { ShapeError } from '../http.mjs';
-import { namelessRow, num, roundSpan, sessionId, statusAt } from '../source.mjs';
+import { namelessRow, namelessStanding, num, roundSpan, sessionId, statusAt } from '../source.mjs';
 import { localToUtc } from '../time.mjs';
 
 /** @typedef {import('../source.mjs').Round} Round */
@@ -340,34 +340,37 @@ export function parseResults(html, session, round, timeZone, warn) {
 
 /**
  * A standings page as a StandingsDoc, or null while nobody has points. `afterRound` is the last of the season's races
- * (pageData.SeasonRaces, in order) that gave anyone points.
- * @param {string} html @param {StandingsKind} kind
+ * (pageData.SeasonRaces, in order) that gave anyone points. A row with no name is kept or left out by namelessStanding
+ * (RW.SYNC.NO-NAME-PARSERS).
+ * @param {string} html @param {StandingsKind} kind @param {(message: string) => void} [warn] where a row kept or left out
+ *   for want of a name is said
  * @returns {StandingsDoc | null}
  */
-export const parseStandings = (html, kind) => standingsOf(parseNextData(html), kind);
+export const parseStandings = (html, kind, warn) => standingsOf(parseNextData(html), kind, warn);
 
 /**
  * parseStandings over a page's props.
- * @param {Record<string, unknown>} pageProps @param {StandingsKind} kind
+ * @param {Record<string, unknown>} pageProps @param {StandingsKind} kind @param {((message: string) => void) | undefined} warn
  * @returns {StandingsDoc | null}
  */
-function standingsOf(pageProps, kind) {
+function standingsOf(pageProps, kind, warn) {
   const pageData = pageDataOf(pageProps);
   const raw = list(pageData.Standings, 'pageData.Standings').map((r, i) => rec(r, `Standings[${i}]`));
   let afterRound = 0;
-  const rows = raw.map((r, i) => {
+  const rows = raw.flatMap((r, i) => {
     const at = `${kind} Standings[${i}]`;
     const points = num(r.TotalPoints);
+    const given = kind === 'drivers' ? optText(r.FullName) ?? optText(r.DisplayName) : optText(r.DisplayName) ?? optText(r.FullName);
+    const name = given ?? namelessStanding(kind, points, `${kind} standings row ${i + 1}`, warn);
+    if (name === null) return [];
     if (points === null) throw new ShapeError(SRC, `${at} has no points`);
     const perRace = Array.isArray(r.RacePoints) ? r.RacePoints : [];
     perRace.forEach((p, k) => {
       const values = Array.isArray(p) ? p : [p];
       if (values.some((x) => (num(x) ?? 0) > 0)) afterRound = Math.max(afterRound, k + 1);
     });
-    const name = kind === 'drivers' ? optText(r.FullName) ?? optText(r.DisplayName) : optText(r.DisplayName) ?? optText(r.FullName);
-    if (!name) throw new ShapeError(SRC, `${at} has no name`);
     const team = kind === 'drivers' ? optText(r.TeamName) : null;
-    return { position: num(r.Position) ?? i + 1, name, ...(team ? { team } : {}), points };
+    return [{ position: num(r.Position) ?? i + 1, name, ...(team ? { team } : {}), points }];
   });
   if (rows.length === 0 || afterRound === 0) return null;
   return { kind, afterRound, rows };
@@ -423,9 +426,9 @@ export const source = {
       const props = parseNextData(teamsHtml);
       const got = num(pageDataOf(props).SeasonId);
       if (got !== drivers.seasonId) throw new ShapeError(SRC, `the team standings answered season ${String(got)}, not ${drivers.seasonId}`);
-      teams = standingsOf(props, 'teams');
+      teams = standingsOf(props, 'teams', deps.warn);
     }
-    return { drivers: standingsOf(drivers.pageProps, 'drivers'), teams };
+    return { drivers: standingsOf(drivers.pageProps, 'drivers', deps.warn), teams };
   },
 
   resultsWindowMinutes,
