@@ -3,6 +3,7 @@ import { leadOf, nextWeekend, sessionShown, type Weekend } from '../../lib/calen
 import { SERIES } from '../../lib/series';
 import { fmtRange } from '../../lib/time';
 import { Flag, Place, SessionRow, TrackBg, seriesStyle, useCal } from './Bits';
+import { PhotoCredit } from './PhotoCredit';
 
 // The list (the user's words, 26 Nov 2026): the races one under the other in date order; a weekend's first tile has
 // the track graphic, the flag, the city, the country and the race name, and the tiles after it are its sessions, day
@@ -30,6 +31,7 @@ function WeekendBlock({ w, anchor }: { w: Weekend; anchor: boolean }) {
               </span>
             ))}
           </span>
+          <PhotoCredit round={lead.round} variant="line" />
         </div>
       </div>
       <div className="lts">

@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Photo credits, option B: a caption line on the picture</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:28px 32px 64px;background:#16191e;color:#e6eaee;font:14px/1.5 "Segoe UI",system-ui,sans-serif}
+main{max-width:1200px}
+h1{font-size:22px;margin:0 0 6px}
+h2{font-size:15px;margin:30px 0 10px;padding-bottom:5px;border-bottom:1px solid #353b44}
+p,li{color:#cdd4db;margin:0 0 8px}
+.lead{color:#9aa5b2}
+a{color:#38d6ea}
+table{border-collapse:collapse;width:100%;font-size:12.5px}
+th,td{border:1px solid #353b44;padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#1f242b;color:#cdd4db}
+figure{margin:0 0 22px}
+figcaption{font:600 11.5px ui-monospace,Consolas,monospace;letter-spacing:.06em;text-transform:uppercase;color:#9aa5b2;margin-bottom:6px}
+.phone{flex:0 0 390px;width:390px}
+.frame{position:relative;padding:12px;border:1px solid var(--ln2);border-radius:6px;background:var(--page);color:var(--fg);font:13px/1.35 "Segoe UI",system-ui,sans-serif}
+.frame *{box-sizing:border-box}
+.t-dark{--fg:#e6eaee;--mut:#9aa5b2;--dim:#6c7783;--ln:rgba(255,255,255,.10);--ln2:rgba(255,255,255,.18);--strong:#fff;--rn:#c4ccd5;--cy:#38d6ea;--am:#ffb62e;--sc:#fff;--cell:rgba(13,16,20,.9);--cell-ev:rgba(18,23,28,.92);--pn:rgba(20,24,29,.72);--row:rgba(9,11,14,.74);--page:linear-gradient(170deg,#05070b 0%,#090c14 60%,#0b0f1c 100%);--mono:ui-monospace,"Cascadia Mono",Consolas,monospace;--pic-fade:.32;--pic-filter:grayscale(1) contrast(1.1) brightness(.85);--bd-scrim:linear-gradient(0deg,rgba(7,9,12,.88) 0%,rgba(7,9,12,.55) 48%,rgba(7,9,12,.38) 100%);--tint-o:.55;--shadow:0 10px 30px rgba(0,0,0,.35)}
+.t-light{--fg:#2a3138;--mut:#5a646e;--dim:#5e6872;--ln:rgba(42,49,56,.14);--ln2:rgba(42,49,56,.26);--strong:#161b20;--rn:#3a434c;--cy:#0f6a71;--am:#8a5a00;--sc:#161b20;--cell:#e9ecef;--cell-ev:#f1f3f5;--pn:rgba(238,241,244,.86);--row:rgba(226,230,234,.92);--page:linear-gradient(170deg,#e3e7eb 0%,#dde2e6 60%,#d8dde2 100%);--mono:ui-monospace,"Cascadia Mono",Consolas,monospace;--pic-fade:.32;--pic-filter:grayscale(1) contrast(1.05) brightness(1.05);--bd-scrim:linear-gradient(0deg,rgba(236,239,242,.93) 0%,rgba(236,239,242,.72) 48%,rgba(236,239,242,.55) 100%);--tint-o:.32;--shadow:0 4px 16px rgba(40,50,60,.14)}
+.desk{width:100%}
+.cells{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--ln);border:1px solid var(--ln)}
+.cell{position:relative;min-height:150px;padding:6px 6px 24px;background:var(--cell-ev);display:flex;flex-direction:column;gap:4px;min-width:0}
+.cell.out{background:var(--cell)}
+.dn{font:11px var(--mono);color:var(--mut)}
+.bg{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.bg .pic{position:absolute;inset:0;background-size:cover;background-position:center;opacity:var(--pic-fade);filter:var(--pic-filter)}
+.bg .tint{position:absolute;inset:0;background:var(--c);mix-blend-mode:color;opacity:var(--tint-o)}
+.bg .scrim{position:absolute;inset:0;background:var(--bd-scrim)}
+.up{position:relative;z-index:1}
+.loc{display:block;line-height:1.15}
+.loc b{display:block;font-size:11.5px;font-weight:700}
+.loc em{display:block;font:normal 9.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.rn{font:600 9.5px/1.25 "Segoe UI",system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--rn)}
+.flag{width:24px;height:18px;display:block}
+.sr{display:flex;flex-wrap:wrap;align-items:center;gap:1px 5px;padding:3px 5px 3px 6px;background:var(--row);border-left:2px solid var(--c);font-size:11px;line-height:1.3}
+.sr .sc{font:700 10px var(--mono);color:var(--sc)}
+.sr .tm{font:600 10.5px var(--mono)}
+.sr .nm{flex:1 1 50px;min-width:0}
+.sr .rb{margin-left:auto;font:600 9px var(--mono);padding:1px 4px;border:1px solid var(--ln2);border-radius:2px}
+.lg,.wcard{position:relative;background:var(--pn);border:1px solid var(--ln2);border-radius:6px;overflow:hidden;box-shadow:var(--shadow)}
+.lh{position:relative;overflow:hidden;padding:14px 16px 40px;min-height:124px;border-bottom:1px solid var(--ln2)}
+.big{font:700 20px/1.1 "Segoe UI",system-ui,sans-serif;text-transform:uppercase;color:var(--strong);margin:4px 0 3px}
+.wd{font:11px var(--mono);color:var(--mut)}
+.wh{position:relative;overflow:hidden;padding:14px 16px 40px;min-height:130px;border-bottom:1px solid var(--ln);display:flex;flex-direction:column;gap:4px}
+.wser{padding:8px;display:flex;flex-direction:column;gap:6px}
+.sb{border:1px solid var(--ln);border-radius:4px;padding:6px 8px;display:flex;flex-direction:column;gap:4px;font-size:11.5px}
+.sb b{font-size:12px}
+.card{position:relative;padding:10px 10px 40px;background:var(--pn);border:1px solid var(--ln2);border-radius:4px;display:flex;flex-direction:column;gap:7px;min-height:150px;overflow:hidden}
+.stack{display:flex;flex-direction:column;gap:10px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:10px}
+/* option B: the caption line sits on the picture; in a cell it is cut short and the full line is in the day sheet */
+.cap{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:4px 8px;background:var(--row);font:9.5px/1.35 var(--mono);color:var(--mut);border-top:1px solid var(--ln)}
+.cap a{color:var(--cy)}
+.cap.one{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cell .cap{padding:3px 5px}
+fieldset.q{border:1px solid #353b44;border-radius:4px;padding:10px 12px;margin:0 0 12px}
+fieldset.q legend{font-weight:700;padding:0 4px;color:#e6eaee}
+fieldset.q label{display:block;margin:3px 0;color:#cdd4db}
+fieldset.q textarea,fieldset.extra textarea,#out{display:block;width:100%;min-height:58px;margin-top:8px;background:#0e1115;color:#e6eaee;border:1px solid #353b44;border-radius:3px;padding:6px 8px;font:13px/1.4 "Segoe UI",system-ui,sans-serif}
+fieldset.extra{border:1px solid #353b44;border-radius:4px;padding:10px 12px;margin:0 0 12px}
+fieldset.extra label{display:block;font-weight:700}
+button{margin-top:4px;padding:7px 14px;background:#1f242b;color:#e6eaee;border:1px solid #38d6ea;border-radius:3px;font:600 13px "Segoe UI",system-ui,sans-serif;cursor:pointer}
+</style>
+</head>
+<body>
+<main>
+<h1>Photo credits, option B: a caption line on the picture</h1>
+<p class="lead">Proposal for RW.VIEWS.PHOTO-CREDITS.DESIGN. Pick one of the four options by the questions at the foot of the page; this page is option B. The dates and times in the mocks are sample values.</p>
+
+<h2>How it works</h2>
+<ul>
+<li>Each picture carries its own caption line along the bottom edge, always visible, in the picture's own colour band: the author, the licence (linked), the file page (linked) and the change.</li>
+<li>On the list banner and the weekend card the full line fits (two lines at most on a phone).</li>
+<li>In a month cell the line is cut to one line: the author and the licence. The file page and the change note sit one tap away in the day sheet, which already carries the full credit.</li>
+<li>Nothing opens, nothing hides. The cost is a little more text on the picture.</li>
+</ul>
+
+<h2>Licence check</h2>
+<p>The app shows 19 corner pictures: 15 under CC BY or CC BY-SA, which need the author, the licence and a link near the work; 4 under public domain or CC0, which need no credit but get the same line.</p>
+<table>
+<tr><th>Picture</th><th>Licence</th><th>On the banner and the weekend card</th><th>In a month cell</th></tr>
+<tr><td>Suzukacircuit 130R.jpg (Suzuka, 130R)</td><td>CC BY-SA 4.0</td><td>Full: author, licence (linked), file page (linked), change</td><td>Partly: author and licence (linked). File page and change in the day sheet, one tap away</td></tr>
+<tr><td>Circuit Gilles Villeneuve Famous Wall.jpg (Montreal)</td><td>CC BY-SA 2.0</td><td>Full, same four items</td><td>Partly, as above</td></tr>
+<tr><td>COTA 2012 08 05 turn 1.jpg (Austin)</td><td>CC BY 4.0</td><td>Full, same four items</td><td>Partly, as above</td></tr>
+<tr><td>Circuito Internacional de Miami.jnp.jpg (Miami)</td><td>CC0</td><td>Full, for consistency</td><td>Author and licence</td></tr>
+</table>
+
+<h2>The mocks</h2>
+<figure>
+<figcaption>Dark theme, desktop</figcaption>
+<div class="frame t-dark desk">
+  <div class="cells">
+    <div class="cell">
+      <div class="bg" style="--c:#d40000"><div class="pic" style="background-image:url('../../../public/corners/suzuka.jpg')"></div><i class="tint"></i><i class="scrim"></i></div>
+      <span class="up dn">13</span>
+      <div class="up"><img class="flag" src="../../../public/flags/jp.svg" alt=""><span class="loc"><b>Suzuka</b><em>Japan</em></span><span class="rn">Japanese Grand Prix</span></div>
+      <div class="up sr" style="--c:#d40000"><span class="sc">F1</span><span class="tm">14:00</span><span class="nm">Race</span></div>
+      <div class="cap one">Wata0929, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></div>
+    </div>
+    <div class="cell">
+      <div class="bg" style="--c:#d40000"><div class="pic" style="background-image:url('../../../public/corners/miami.jpg')"></div><i class="tint"></i><i class="scrim"></i></div>
+      <span class="up dn">7</span>
+      <div class="up"><img class="flag" src="../../../public/flags/us.svg" alt=""><span class="loc"><b>Miami</b><em>USA</em></span><span class="rn">Miami Grand Prix</span></div>
+      <div class="up sr" style="--c:#d40000"><span class="sc">F1</span><span class="tm">22:00</span><span class="nm">Race</span></div>
+      <div class="cap one">Gradias, <a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a></div>
+    </div>
+    <div class="cell out"><span class="dn">8</span></div>
+  </div>
+  <div class="row2">
+    <div class="lg">
+      <div class="lh">
+        <div class="bg" style="--c:#d40000"><div class="pic" style="background-image:url('../../../public/corners/villeneuve.jpg')"></div><i class="tint"></i><i class="scrim"></i></div>
+        <div class="lt up"><img class="flag" src="../../../public/flags/ca.svg" alt=""><span class="loc"><b>Montreal</b><em>Canada</em></span><div class="big">Canadian Grand Prix</div><span class="wd">19 to 21 Jun 2026</span></div>
+        <div class="cap">Photo: "Circuit Gilles Villeneuve Famous Wall.jpg" by christianmadden, <a href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a>; <a href="https://commons.wikimedia.org/wiki/File:Circuit_Gilles_Villeneuve_Famous_Wall.jpg">file page</a>, via Wikimedia Commons; resized, faded and tinted in one colour.</div>
+      </div>
+    </div>
+    <div class="wcard">
+      <header class="wh">
+        <div class="bg" style="--c:#d40000"><div class="pic" style="background-image:url('../../../public/corners/americas.jpg')"></div><i class="tint"></i><i class="scrim"></i></div>
+        <div class="up"><img class="flag" src="../../../public/flags/us.svg" alt=""><span class="loc"><b>Austin</b><em>USA</em></span></div>
+        <div class="up big" style="font-size:17px">United States Grand Prix</div>
+        <span class="up wd">23 to 25 Oct 2026</span>
+        <div class="cap">Photo: "COTA 2012 08 05 turn 1.jpg" by Larry D. Moore, <a href="https://creativecommons.org/licenses/by/4.0">CC BY 4.0</a>; <a href="https://commons.wikimedia.org/wiki/File:COTA_2012_08_05_turn_1.jpg">file page</a>, via Wikimedia Commons; resized, faded and tinted in one colour.</div>
+      </header>
+    </div>
+  </div>
+</div>
+</figure>
+
+<figure>
+<figcaption>Dark theme, 390 px wide</figcaption>
+<div class="phone">
+<div class="frame t-dark">
+  <div class="stack">
+    <div class="card">
+      <div class="bg" style="--c:#d40000"><div class="pic" style="background-image:url('../../../public/corners/suzuka.jpg')"></div><i class="tint"></i><i class="scrim"></i></div>
+      <span class="up dn">Sunday 13 Sep 2026</span>
+      <div class="up"><span class="loc"><b>Suzuka</b><em>Japan</em></span><span class="rn">Japanese Grand Prix</span></div>
+      <div class="up sr" style="--c:#d40000"><span class="sc">F1</span><span class="tm">14:00</span><span class="nm">Race</span></div>
+      <div class="cap">Photo: "Suzukacircuit 130R.jpg" by Wata0929, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>; <a href="https://commons.wikimedia.org/wiki/File:Suzukacircuit_130R.jpg">file page</a>, via Wikimedia Commons; resized, faded and tinted in one colour.</div>
+    </div>
+    <div class="lg">
+      <div class="lh" style="min-height:112px">
+        <div class="bg" style="--c:#d40000"><div class="pic" style="background-image:url('../../../public/corners/villeneuve.jpg')"></div><i class="tint"></i><i class="scrim"></i></div>
+        <div class="lt up"><span class="loc"><b>Montreal</b><em>Canada</em></span><div class="big" style="font-size:17px">Canadian Grand Prix</div><span class="wd">19 to 21 Jun 2026</span></div>
+        <div class="cap">Photo: "Circuit Gilles Villeneuve Famous Wall.jpg" by christianmadden, <a href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a>; <a href="https://commons.wikimedia.org/wiki/File:Circuit_Gilles_Villeneuve_Famous_Wall.jpg">file page</a>, via Wikimedia Commons; resized, faded and tinted in one colour.</div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+</figure>
+
+<figure>
+<figcaption>Light theme D (Overcast), desktop</figcaption>
+<div class="frame t-light desk">
+  <div class="cells">
+    <div class="cell">
+      <div class="bg" style="--c:#d40000"><div class="pic" style="background-image:url('../../../public/corners/suzuka.jpg')"></div><i class="tint"></i><i class="scrim"></i></div>
+      <span class="up dn">13</span>
+      <div class="up"><img class="flag" src="../../../public/flags/jp.svg" alt=""><span class="loc"><b>Suzuka</b><em>Japan</em></span><span class="rn">Japanese Grand Prix</span></div>
+      <div class="up sr" style="--c:#d40000"><span class="sc">F1</span><span class="tm">14:00</span><span class="nm">Race</span></div>
+      <div class="cap one">Wata0929, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></div>
+    </div>
+    <div class="cell">
+      <div class="bg" style="--c:#d40000"><div class="pic" style="background-image:url('../../../public/corners/miami.jpg')"></div><i class="tint"></i><i class="scrim"></i></div>
+      <span class="up dn">7</span>
+      <div class="up"><img class="flag" src="../../../public/flags/us.svg" alt=""><span class="loc"><b>Miami</b><em>USA</em></span><span class="rn">Miami Grand Prix</span></div>
+      <div class="up sr" style="--c:#d40000"><span class="sc">F1</span><span class="tm">22:00</span><span class="nm">Race</span></div>
+      <div class="cap one">Gradias, <a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a></div>
+    </div>
+    <div class="cell out"><span class="dn">8</span></div>
+  </div>
+  <div class="row2">
+    <div class="lg">
+      <div class="lh">
+        <div class="bg" style="--c:#d40000"><div class="pic" style="background-image:url('../../../public/corners/villeneuve.jpg')"></div><i class="tint"></i><i class="scrim"></i></div>
+        <div class="lt up"><img class="flag" src="../../../public/flags/ca.svg" alt=""><span class="loc"><b>Montreal</b><em>Canada</em></span><div class="big">Canadian Grand Prix</div><span class="wd">19 to 21 Jun 2026</span></div>
+        <div class="cap">Photo: "Circuit Gilles Villeneuve Famous Wall.jpg" by christianmadden, <a href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a>; <a href="https://commons.wikimedia.org/wiki/File:Circuit_Gilles_Villeneuve_Famous_Wall.jpg">file page</a>, via Wikimedia Commons; resized, faded and tinted in one colour.</div>
+      </div>
+    </div>
+    <div class="wcard">
+      <header class="wh">
+        <div class="bg" style="--c:#d40000"><div class="pic" style="background-image:url('../../../public/corners/americas.jpg')"></div><i class="tint"></i><i class="scrim"></i></div>
+        <div class="up"><img class="flag" src="../../../public/flags/us.svg" alt=""><span class="loc"><b>Austin</b><em>USA</em></span></div>
+        <div class="up big" style="font-size:17px">United States Grand Prix</div>
+        <span class="up wd">23 to 25 Oct 2026</span>
+        <div class="cap">Photo: "COTA 2012 08 05 turn 1.jpg" by Larry D. Moore, <a href="https://creativecommons.org/licenses/by/4.0">CC BY 4.0</a>; <a href="https://commons.wikimedia.org/wiki/File:COTA_2012_08_05_turn_1.jpg">file page</a>, via Wikimedia Commons; resized, faded and tinted in one colour.</div>
+      </header>
+    </div>
+  </div>
+</div>
+</figure>
+
+<figure>
+<figcaption>Light theme D (Overcast), 390 px wide</figcaption>
+<div class="phone">
+<div class="frame t-light">
+  <div class="stack">
+    <div class="card">
+      <div class="bg" style="--c:#d40000"><div class="pic" style="background-image:url('../../../public/corners/suzuka.jpg')"></div><i class="tint"></i><i class="scrim"></i></div>
+      <span class="up dn">Sunday 13 Sep 2026</span>
+      <div class="up"><span class="loc"><b>Suzuka</b><em>Japan</em></span><span class="rn">Japanese Grand Prix</span></div>
+      <div class="up sr" style="--c:#d40000"><span class="sc">F1</span><span class="tm">14:00</span><span class="nm">Race</span></div>
+      <div class="cap">Photo: "Suzukacircuit 130R.jpg" by Wata0929, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>; <a href="https://commons.wikimedia.org/wiki/File:Suzukacircuit_130R.jpg">file page</a>, via Wikimedia Commons; resized, faded and tinted in one colour.</div>
+    </div>
+    <div class="lg">
+      <div class="lh" style="min-height:112px">
+        <div class="bg" style="--c:#d40000"><div class="pic" style="background-image:url('../../../public/corners/villeneuve.jpg')"></div><i class="tint"></i><i class="scrim"></i></div>
+        <div class="lt up"><span class="loc"><b>Montreal</b><em>Canada</em></span><div class="big" style="font-size:17px">Canadian Grand Prix</div><span class="wd">19 to 21 Jun 2026</span></div>
+        <div class="cap">Photo: "Circuit Gilles Villeneuve Famous Wall.jpg" by christianmadden, <a href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a>; <a href="https://commons.wikimedia.org/wiki/File:Circuit_Gilles_Villeneuve_Famous_Wall.jpg">file page</a>, via Wikimedia Commons; resized, faded and tinted in one colour.</div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+</figure>
+
+<h2>Questions</h2>
+<form id="answers" onsubmit="return false">
+<fieldset class="q" data-q="Q1">
+  <legend>Q1. Is the credit easy enough to reach on a phone?</legend>
+  <label><input type="radio" name="q1" value="Yes"> Yes</label>
+  <label><input type="radio" name="q1" value="Partly"> Partly</label>
+  <label><input type="radio" name="q1" value="No"> No</label>
+  <label>Comment on Q1 (optional)<textarea name="c1"></textarea></label>
+</fieldset>
+<fieldset class="q" data-q="Q2">
+  <legend>Q2. Where should the mark sit in a month cell?</legend>
+  <label><input type="radio" name="q2" value="Beside the day number"> Beside the day number</label>
+  <label><input type="radio" name="q2" value="Along the bottom of the cell"> Along the bottom of the cell</label>
+  <label><input type="radio" name="q2" value="Not in the cell, only in the day sheet"> Not in the cell, only in the day sheet</label>
+  <label><input type="radio" name="q2" value="Other (say it in the comment)"> Other (say it in the comment)</label>
+  <label>Comment on Q2 (optional)<textarea name="c2"></textarea></label>
+</fieldset>
+<fieldset class="q" data-q="Q3">
+  <legend>Q3. On the list banner and the weekend card, what should show at first?</legend>
+  <label><input type="radio" name="q3" value="The full credit always"> The full credit always</label>
+  <label><input type="radio" name="q3" value="A short line, the full credit on a tap"> A short line, the full credit on a tap</label>
+  <label><input type="radio" name="q3" value="Not sure"> Not sure</label>
+  <label>Comment on Q3 (optional)<textarea name="c3"></textarea></label>
+</fieldset>
+<fieldset class="q" data-q="Q4">
+  <legend>Q4. Overall, for this option:</legend>
+  <label><input type="radio" name="q4" value="Pick this one"> Pick this one</label>
+  <label><input type="radio" name="q4" value="Keep as a candidate"> Keep as a candidate</label>
+  <label><input type="radio" name="q4" value="Reject"> Reject</label>
+  <label>Comment on Q4 (optional)<textarea name="c4"></textarea></label>
+</fieldset>
+<fieldset class="extra">
+  <label>Additional comments<textarea id="extra"></textarea></label>
+</fieldset>
+<button type="button" onclick="collectAnswers()">Copy answers</button>
+<textarea id="out" rows="10" readonly placeholder="The answers, every comment labelled by its question, appear here."></textarea>
+</form>
+</main>
+<script>
+function collectAnswers() {
+  var lines = [];
+  document.querySelectorAll('fieldset.q[data-q]').forEach(function (f) {
+    var legend = f.querySelector('legend').textContent.trim();
+    var pick = f.querySelector('input[type=radio]:checked');
+    var c = f.querySelector('textarea').value.trim();
+    lines.push(legend + '\nAnswer: ' + (pick ? pick.value : '(no pick)') + '\nComment: ' + (c || '(no comment)'));
+  });
+  lines.push('Additional comments: ' + (document.getElementById('extra').value.trim() || '(none)'));
+  var text = lines.join('\n\n');
+  document.getElementById('out').value = text;
+  if (navigator.clipboard) navigator.clipboard.writeText(text).catch(function () {});
+}
+</script>
+</body>
+</html>

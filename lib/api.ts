@@ -34,7 +34,7 @@ export function registerApiRoutes(app: Express, env: NodeJS.ProcessEnv = process
     res.json({ length: text.length });
   });
 
-  // POST /api/notify/run: the notification sender, called by the schedule (lib/notify/route.ts, RW.NOTIFY)
+  // POST /api/notify/run: the notification sender, called every 15 minutes by SmakMal's one schedule (lib/notify/route.ts, RW.NOTIFY, RW.SCHEDULE.VERCEL-LIMIT)
   registerNotifyRoute(app, env);
 
   // GET /api/cal/<series>.ics and /api/cal/all.ics: the subscribed calendar feeds (lib/cal/route.ts, RW.CAL-SYNC)

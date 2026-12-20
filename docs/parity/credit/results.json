@@ -1,0 +1,1943 @@
+{
+ "checked": 242,
+ "failed": 0,
+ "errors": [],
+ "results": [
+  {
+   "form": "pc",
+   "theme": "dark",
+   "view": "load",
+   "check": "draws the layout of its form",
+   "ok": true,
+   "seen": "data-mode wide"
+  },
+  {
+   "form": "pc",
+   "theme": "dark",
+   "view": "month",
+   "check": "is a real button with a name",
+   "ok": true,
+   "seen": "mark, \"Photo credit, Lusail\""
+  },
+  {
+   "form": "pc",
+   "theme": "dark",
+   "view": "month",
+   "check": "tap area is at least 24 px each way",
+   "ok": true,
+   "seen": "24 x 24 (the button 24 x 24)"
+  },
+  {
+   "form": "pc",
+   "theme": "dark",
+   "view": "month",
+   "check": "sits beside the day number, clear of it, inside its cell",
+   "ok": true,
+   "seen": "gap 1 px, off-centre 1 px, in the cell true"
+  },
+  {
+   "form": "pc",
+   "theme": "dark",
+   "view": "month",
+   "check": "opens the full credit, the button says it is expanded",
+   "ok": true,
+   "seen": "aria-expanded true, controls true, role dialog"
+  },
+  {
+   "form": "pc",
+   "theme": "dark",
+   "view": "month",
+   "check": "moves the focus into the credit",
+   "ok": true,
+   "seen": "true"
+  },
+  {
+   "form": "pc",
+   "theme": "dark",
+   "view": "month",
+   "check": "is inside the calendar and over everything that would clip it",
+   "ok": true,
+   "seen": "inside the frame true, on top at 5 points true"
+  },
+  {
+   "form": "pc",
+   "theme": "dark",
+   "view": "month",
+   "check": "does not cover its own button",
+   "ok": true,
+   "seen": "true"
+  },
+  {
+   "form": "pc",
+   "theme": "dark",
+   "view": "month",
+   "check": "is 280 px wide (or the frame's width less its margins)",
+   "ok": true,
+   "seen": "280 px (card 162, frame 1400)"
+  },
+  {
+   "form": "pc",
+   "theme": "dark",
+   "view": "month",
+   "check": "names the picture, its author and its licence, and says where it is from",
+   "ok": true,
+   "seen": "Grand Stand.JPG by Trinidade CC BY-SA 3.0 (licence) · file page Via Wikimedia Commons; resized, faded and tinted in one colour."
+  },
+  {
+   "form": "pc",
+   "theme": "dark",
+   "view": "month",
+   "check": "has its links open in a new tab",
+   "ok": true,
+   "seen": "CC BY-SA 3.0 licence, opens in a new tab -> https://creativecommons.org/licenses/by-sa/3.0 | File page on Wikimedia Commons, opens in a new tab -> https://commons.wikimedia.org/wiki/File:Grand_Stand.JPG"
+  },
+  {
+   "form": "pc",
+   "theme": "dark",
+   "view": "month",
+   "check": "does not scroll the page sideways",
+   "ok": true,
+   "seen": "true"
+  },
+  {
+   "form": "pc",
+   "theme": "dark",
+   "view": "month",
+   "check": "Escape closes it and gives the focus back to the button",
+   "ok": true,
+   "seen": "focus on the button true, aria-expanded false"
+  },
+  {
+   "form": "pc",
+   "theme": "dark",
+   "view": "month",
+   "check": "a second tap on the button closes it",
+   "ok": true,
+   "seen": "closed"
+  },
+  {
+   "form": "pc",
+   "theme": "dark",
+   "view": "month",
+   "check": "a tap outside closes it and opens nothing else",
+   "ok": true,
+   "seen": "closed true, day sheet opened false"
+  },
+  {
+   "form": "pc",
+   "theme": "dark",
+   "view": "month",
+   "check": "Enter opens it; Tab leaves it and lands back on the button",
+   "ok": true,
+   "seen": "3 Tab presses, focus on the button true"
+  },
+  {
+   "form": "pc",
+   "theme": "dark",
+   "view": "month",
+   "check": "a scroll closes it",
+   "ok": true,
+   "seen": "true"
+  },
+  {
+   "form": "pc",
+   "theme": "dark",
+   "view": "list",
+   "check": "is a real button with a name",
+   "ok": true,
+   "seen": "line, \"Photo: christianmadden, CC BY-SA 2.0, show the full credit\""
+  },
+  {
+   "form": "pc",
+   "theme": "dark",
+   "view": "list",
+   "check": "shows a short line first",
+   "ok": true,
+   "seen": "Photo: christianmadden, CC BY-SA 2.0"
+  },
+  {
+   "form": "pc",
+   "theme": "dark",
+   "view": "list",
+   "check": "tap area is at least 24 px each way",
+   "ok": true,
+   "seen": "161 x 40 (the button 261 x 28)"
+  },
+  {
+   "form": "pc",
+   "theme": "dark",
+   "view": "list",
+   "check": "opens the full credit, the button says it is expanded",
+   "ok": true,
+   "seen": "aria-expanded true, controls true, role dialog"
+  },
+  {
+   "form": "pc",
+   "theme": "dark",
+   "view": "list",
+   "check": "moves the focus into the credit",
+   "ok": true,
+   "seen": "true"
+  },
+  {
+   "form": "pc",
+   "theme": "dark",
+   "view": "list",
+   "check": "is inside the calendar and over everything that would clip it",
+   "ok": true,
+   "seen": "inside the frame true, on top at 5 points true"
+  },
+  {
+   "form": "pc",
+   "theme": "dark",
+   "view": "list",
+   "check": "does not cover its own button",
+   "ok": true,
+   "seen": "true"
+  },
+  {
+   "form": "pc",
+   "theme": "dark",
+   "view": "list",
+   "check": "is 280 px wide (or the frame's width less its margins)",
+   "ok": true,
+   "seen": "280 px (card 1138, frame 1400)"
+  },
+  {
+   "form": "pc",
+   "theme": "dark",
+   "view": "list",
+   "check": "names the picture, its author and its licence, and says where it is from",
+   "ok": true,
+   "seen": "Circuit Gilles Villeneuve Famous Wall.jpg by christianmadden CC BY-SA 2.0 (licence) · file page Via Wikimedia Commons; resized, faded and tinted in one colour."
+  },
+  {
+   "form": "pc",
+   "theme": "dark",
+   "view": "list",
+   "check": "has its links open in a new tab",
+   "ok": true,
+   "seen": "CC BY-SA 2.0 licence, opens in a new tab -> https://creativecommons.org/licenses/by-sa/2.0 | File page on Wikimedia Commons, opens in a new tab -> https://commons.wikimedia.org/wiki/File:Circuit_Gilles_Villeneuve_Famous_Wall.jpg"
+  },
+  {
+   "form": "pc",
+   "theme": "dark",
+   "view": "list",
+   "check": "does not scroll the page sideways",
+   "ok": true,
+   "seen": "true"
+  },
+  {
+   "form": "pc",
+   "theme": "dark",
+   "view": "list",
+   "check": "Escape closes it and gives the focus back to the button",
+   "ok": true,
+   "seen": "focus on the button true, aria-expanded false"
+  },
+  {
+   "form": "pc",
+   "theme": "dark",
+   "view": "list",
+   "check": "a second tap on the button closes it",
+   "ok": true,
+   "seen": "closed"
+  },
+  {
+   "form": "pc",
+   "theme": "dark",
+   "view": "list",
+   "check": "a tap outside closes it and opens nothing else",
+   "ok": true,
+   "seen": "closed true, day sheet opened false"
+  },
+  {
+   "form": "pc",
+   "theme": "dark",
+   "view": "list",
+   "check": "Enter opens it; Tab leaves it and lands back on the button",
+   "ok": true,
+   "seen": "3 Tab presses, focus on the button true"
+  },
+  {
+   "form": "pc",
+   "theme": "dark",
+   "view": "list",
+   "check": "a scroll closes it",
+   "ok": true,
+   "seen": "true"
+  },
+  {
+   "form": "pc",
+   "theme": "dark",
+   "view": "weekend",
+   "check": "is a real button with a name",
+   "ok": true,
+   "seen": "line, \"Photo: Trinidade, CC BY-SA 3.0, show the full credit\""
+  },
+  {
+   "form": "pc",
+   "theme": "dark",
+   "view": "weekend",
+   "check": "shows a short line first",
+   "ok": true,
+   "seen": "Photo: Trinidade, CC BY-SA 3.0"
+  },
+  {
+   "form": "pc",
+   "theme": "dark",
+   "view": "weekend",
+   "check": "tap area is at least 24 px each way",
+   "ok": true,
+   "seen": "161 x 40 (the button 223 x 28)"
+  },
+  {
+   "form": "pc",
+   "theme": "dark",
+   "view": "weekend",
+   "check": "opens the full credit, the button says it is expanded",
+   "ok": true,
+   "seen": "aria-expanded true, controls true, role dialog"
+  },
+  {
+   "form": "pc",
+   "theme": "dark",
+   "view": "weekend",
+   "check": "moves the focus into the credit",
+   "ok": true,
+   "seen": "true"
+  },
+  {
+   "form": "pc",
+   "theme": "dark",
+   "view": "weekend",
+   "check": "is inside the calendar and over everything that would clip it",
+   "ok": true,
+   "seen": "inside the frame true, on top at 5 points true"
+  },
+  {
+   "form": "pc",
+   "theme": "dark",
+   "view": "weekend",
+   "check": "does not cover its own button",
+   "ok": true,
+   "seen": "true"
+  },
+  {
+   "form": "pc",
+   "theme": "dark",
+   "view": "weekend",
+   "check": "is 280 px wide (or the frame's width less its margins)",
+   "ok": true,
+   "seen": "280 px (card 1138, frame 1400)"
+  },
+  {
+   "form": "pc",
+   "theme": "dark",
+   "view": "weekend",
+   "check": "names the picture, its author and its licence, and says where it is from",
+   "ok": true,
+   "seen": "Grand Stand.JPG by Trinidade CC BY-SA 3.0 (licence) · file page Via Wikimedia Commons; resized, faded and tinted in one colour."
+  },
+  {
+   "form": "pc",
+   "theme": "dark",
+   "view": "weekend",
+   "check": "has its links open in a new tab",
+   "ok": true,
+   "seen": "CC BY-SA 3.0 licence, opens in a new tab -> https://creativecommons.org/licenses/by-sa/3.0 | File page on Wikimedia Commons, opens in a new tab -> https://commons.wikimedia.org/wiki/File:Grand_Stand.JPG"
+  },
+  {
+   "form": "pc",
+   "theme": "dark",
+   "view": "weekend",
+   "check": "does not scroll the page sideways",
+   "ok": true,
+   "seen": "true"
+  },
+  {
+   "form": "pc",
+   "theme": "dark",
+   "view": "weekend",
+   "check": "Escape closes it and gives the focus back to the button",
+   "ok": true,
+   "seen": "focus on the button true, aria-expanded false"
+  },
+  {
+   "form": "pc",
+   "theme": "dark",
+   "view": "weekend",
+   "check": "a second tap on the button closes it",
+   "ok": true,
+   "seen": "closed"
+  },
+  {
+   "form": "pc",
+   "theme": "dark",
+   "view": "weekend",
+   "check": "a tap outside closes it and opens nothing else",
+   "ok": true,
+   "seen": "closed true, day sheet opened false"
+  },
+  {
+   "form": "pc",
+   "theme": "dark",
+   "view": "weekend",
+   "check": "Enter opens it; Tab leaves it and lands back on the button",
+   "ok": true,
+   "seen": "3 Tab presses, focus on the button true"
+  },
+  {
+   "form": "pc",
+   "theme": "dark",
+   "view": "weekend",
+   "check": "a scroll closes it",
+   "ok": true,
+   "seen": "this view does not scroll: not applicable"
+  },
+  {
+   "form": "pc",
+   "theme": "dark",
+   "view": "list",
+   "check": "a resize closes it",
+   "ok": true,
+   "seen": "true"
+  },
+  {
+   "form": "pc",
+   "theme": "light",
+   "view": "load",
+   "check": "draws the layout of its form",
+   "ok": true,
+   "seen": "data-mode wide"
+  },
+  {
+   "form": "pc",
+   "theme": "light",
+   "view": "month",
+   "check": "is a real button with a name",
+   "ok": true,
+   "seen": "mark, \"Photo credit, Lusail\""
+  },
+  {
+   "form": "pc",
+   "theme": "light",
+   "view": "month",
+   "check": "tap area is at least 24 px each way",
+   "ok": true,
+   "seen": "24 x 24 (the button 24 x 24)"
+  },
+  {
+   "form": "pc",
+   "theme": "light",
+   "view": "month",
+   "check": "sits beside the day number, clear of it, inside its cell",
+   "ok": true,
+   "seen": "gap 1 px, off-centre 1 px, in the cell true"
+  },
+  {
+   "form": "pc",
+   "theme": "light",
+   "view": "month",
+   "check": "opens the full credit, the button says it is expanded",
+   "ok": true,
+   "seen": "aria-expanded true, controls true, role dialog"
+  },
+  {
+   "form": "pc",
+   "theme": "light",
+   "view": "month",
+   "check": "moves the focus into the credit",
+   "ok": true,
+   "seen": "true"
+  },
+  {
+   "form": "pc",
+   "theme": "light",
+   "view": "month",
+   "check": "is inside the calendar and over everything that would clip it",
+   "ok": true,
+   "seen": "inside the frame true, on top at 5 points true"
+  },
+  {
+   "form": "pc",
+   "theme": "light",
+   "view": "month",
+   "check": "does not cover its own button",
+   "ok": true,
+   "seen": "true"
+  },
+  {
+   "form": "pc",
+   "theme": "light",
+   "view": "month",
+   "check": "is 280 px wide (or the frame's width less its margins)",
+   "ok": true,
+   "seen": "280 px (card 162, frame 1400)"
+  },
+  {
+   "form": "pc",
+   "theme": "light",
+   "view": "month",
+   "check": "names the picture, its author and its licence, and says where it is from",
+   "ok": true,
+   "seen": "Grand Stand.JPG by Trinidade CC BY-SA 3.0 (licence) · file page Via Wikimedia Commons; resized, faded and tinted in one colour."
+  },
+  {
+   "form": "pc",
+   "theme": "light",
+   "view": "month",
+   "check": "has its links open in a new tab",
+   "ok": true,
+   "seen": "CC BY-SA 3.0 licence, opens in a new tab -> https://creativecommons.org/licenses/by-sa/3.0 | File page on Wikimedia Commons, opens in a new tab -> https://commons.wikimedia.org/wiki/File:Grand_Stand.JPG"
+  },
+  {
+   "form": "pc",
+   "theme": "light",
+   "view": "month",
+   "check": "does not scroll the page sideways",
+   "ok": true,
+   "seen": "true"
+  },
+  {
+   "form": "pc",
+   "theme": "light",
+   "view": "month",
+   "check": "Escape closes it and gives the focus back to the button",
+   "ok": true,
+   "seen": "focus on the button true, aria-expanded false"
+  },
+  {
+   "form": "pc",
+   "theme": "light",
+   "view": "month",
+   "check": "a second tap on the button closes it",
+   "ok": true,
+   "seen": "closed"
+  },
+  {
+   "form": "pc",
+   "theme": "light",
+   "view": "month",
+   "check": "a tap outside closes it and opens nothing else",
+   "ok": true,
+   "seen": "closed true, day sheet opened false"
+  },
+  {
+   "form": "pc",
+   "theme": "light",
+   "view": "month",
+   "check": "Enter opens it; Tab leaves it and lands back on the button",
+   "ok": true,
+   "seen": "3 Tab presses, focus on the button true"
+  },
+  {
+   "form": "pc",
+   "theme": "light",
+   "view": "month",
+   "check": "a scroll closes it",
+   "ok": true,
+   "seen": "true"
+  },
+  {
+   "form": "pc",
+   "theme": "light",
+   "view": "list",
+   "check": "is a real button with a name",
+   "ok": true,
+   "seen": "line, \"Photo: christianmadden, CC BY-SA 2.0, show the full credit\""
+  },
+  {
+   "form": "pc",
+   "theme": "light",
+   "view": "list",
+   "check": "shows a short line first",
+   "ok": true,
+   "seen": "Photo: christianmadden, CC BY-SA 2.0"
+  },
+  {
+   "form": "pc",
+   "theme": "light",
+   "view": "list",
+   "check": "tap area is at least 24 px each way",
+   "ok": true,
+   "seen": "161 x 40 (the button 261 x 28)"
+  },
+  {
+   "form": "pc",
+   "theme": "light",
+   "view": "list",
+   "check": "opens the full credit, the button says it is expanded",
+   "ok": true,
+   "seen": "aria-expanded true, controls true, role dialog"
+  },
+  {
+   "form": "pc",
+   "theme": "light",
+   "view": "list",
+   "check": "moves the focus into the credit",
+   "ok": true,
+   "seen": "true"
+  },
+  {
+   "form": "pc",
+   "theme": "light",
+   "view": "list",
+   "check": "is inside the calendar and over everything that would clip it",
+   "ok": true,
+   "seen": "inside the frame true, on top at 5 points true"
+  },
+  {
+   "form": "pc",
+   "theme": "light",
+   "view": "list",
+   "check": "does not cover its own button",
+   "ok": true,
+   "seen": "true"
+  },
+  {
+   "form": "pc",
+   "theme": "light",
+   "view": "list",
+   "check": "is 280 px wide (or the frame's width less its margins)",
+   "ok": true,
+   "seen": "280 px (card 1138, frame 1400)"
+  },
+  {
+   "form": "pc",
+   "theme": "light",
+   "view": "list",
+   "check": "names the picture, its author and its licence, and says where it is from",
+   "ok": true,
+   "seen": "Circuit Gilles Villeneuve Famous Wall.jpg by christianmadden CC BY-SA 2.0 (licence) · file page Via Wikimedia Commons; resized, faded and tinted in one colour."
+  },
+  {
+   "form": "pc",
+   "theme": "light",
+   "view": "list",
+   "check": "has its links open in a new tab",
+   "ok": true,
+   "seen": "CC BY-SA 2.0 licence, opens in a new tab -> https://creativecommons.org/licenses/by-sa/2.0 | File page on Wikimedia Commons, opens in a new tab -> https://commons.wikimedia.org/wiki/File:Circuit_Gilles_Villeneuve_Famous_Wall.jpg"
+  },
+  {
+   "form": "pc",
+   "theme": "light",
+   "view": "list",
+   "check": "does not scroll the page sideways",
+   "ok": true,
+   "seen": "true"
+  },
+  {
+   "form": "pc",
+   "theme": "light",
+   "view": "list",
+   "check": "Escape closes it and gives the focus back to the button",
+   "ok": true,
+   "seen": "focus on the button true, aria-expanded false"
+  },
+  {
+   "form": "pc",
+   "theme": "light",
+   "view": "list",
+   "check": "a second tap on the button closes it",
+   "ok": true,
+   "seen": "closed"
+  },
+  {
+   "form": "pc",
+   "theme": "light",
+   "view": "list",
+   "check": "a tap outside closes it and opens nothing else",
+   "ok": true,
+   "seen": "closed true, day sheet opened false"
+  },
+  {
+   "form": "pc",
+   "theme": "light",
+   "view": "list",
+   "check": "Enter opens it; Tab leaves it and lands back on the button",
+   "ok": true,
+   "seen": "3 Tab presses, focus on the button true"
+  },
+  {
+   "form": "pc",
+   "theme": "light",
+   "view": "list",
+   "check": "a scroll closes it",
+   "ok": true,
+   "seen": "true"
+  },
+  {
+   "form": "pc",
+   "theme": "light",
+   "view": "weekend",
+   "check": "is a real button with a name",
+   "ok": true,
+   "seen": "line, \"Photo: Trinidade, CC BY-SA 3.0, show the full credit\""
+  },
+  {
+   "form": "pc",
+   "theme": "light",
+   "view": "weekend",
+   "check": "shows a short line first",
+   "ok": true,
+   "seen": "Photo: Trinidade, CC BY-SA 3.0"
+  },
+  {
+   "form": "pc",
+   "theme": "light",
+   "view": "weekend",
+   "check": "tap area is at least 24 px each way",
+   "ok": true,
+   "seen": "161 x 40 (the button 223 x 28)"
+  },
+  {
+   "form": "pc",
+   "theme": "light",
+   "view": "weekend",
+   "check": "opens the full credit, the button says it is expanded",
+   "ok": true,
+   "seen": "aria-expanded true, controls true, role dialog"
+  },
+  {
+   "form": "pc",
+   "theme": "light",
+   "view": "weekend",
+   "check": "moves the focus into the credit",
+   "ok": true,
+   "seen": "true"
+  },
+  {
+   "form": "pc",
+   "theme": "light",
+   "view": "weekend",
+   "check": "is inside the calendar and over everything that would clip it",
+   "ok": true,
+   "seen": "inside the frame true, on top at 5 points true"
+  },
+  {
+   "form": "pc",
+   "theme": "light",
+   "view": "weekend",
+   "check": "does not cover its own button",
+   "ok": true,
+   "seen": "true"
+  },
+  {
+   "form": "pc",
+   "theme": "light",
+   "view": "weekend",
+   "check": "is 280 px wide (or the frame's width less its margins)",
+   "ok": true,
+   "seen": "280 px (card 1138, frame 1400)"
+  },
+  {
+   "form": "pc",
+   "theme": "light",
+   "view": "weekend",
+   "check": "names the picture, its author and its licence, and says where it is from",
+   "ok": true,
+   "seen": "Grand Stand.JPG by Trinidade CC BY-SA 3.0 (licence) · file page Via Wikimedia Commons; resized, faded and tinted in one colour."
+  },
+  {
+   "form": "pc",
+   "theme": "light",
+   "view": "weekend",
+   "check": "has its links open in a new tab",
+   "ok": true,
+   "seen": "CC BY-SA 3.0 licence, opens in a new tab -> https://creativecommons.org/licenses/by-sa/3.0 | File page on Wikimedia Commons, opens in a new tab -> https://commons.wikimedia.org/wiki/File:Grand_Stand.JPG"
+  },
+  {
+   "form": "pc",
+   "theme": "light",
+   "view": "weekend",
+   "check": "does not scroll the page sideways",
+   "ok": true,
+   "seen": "true"
+  },
+  {
+   "form": "pc",
+   "theme": "light",
+   "view": "weekend",
+   "check": "Escape closes it and gives the focus back to the button",
+   "ok": true,
+   "seen": "focus on the button true, aria-expanded false"
+  },
+  {
+   "form": "pc",
+   "theme": "light",
+   "view": "weekend",
+   "check": "a second tap on the button closes it",
+   "ok": true,
+   "seen": "closed"
+  },
+  {
+   "form": "pc",
+   "theme": "light",
+   "view": "weekend",
+   "check": "a tap outside closes it and opens nothing else",
+   "ok": true,
+   "seen": "closed true, day sheet opened false"
+  },
+  {
+   "form": "pc",
+   "theme": "light",
+   "view": "weekend",
+   "check": "Enter opens it; Tab leaves it and lands back on the button",
+   "ok": true,
+   "seen": "3 Tab presses, focus on the button true"
+  },
+  {
+   "form": "pc",
+   "theme": "light",
+   "view": "weekend",
+   "check": "a scroll closes it",
+   "ok": true,
+   "seen": "this view does not scroll: not applicable"
+  },
+  {
+   "form": "narrow-window",
+   "theme": "dark",
+   "view": "load",
+   "check": "draws the layout of its form",
+   "ok": true,
+   "seen": "data-mode narrow"
+  },
+  {
+   "form": "narrow-window",
+   "theme": "dark",
+   "view": "month",
+   "check": "is a real button with a name",
+   "ok": true,
+   "seen": "mark, \"Photo credit, Lusail\""
+  },
+  {
+   "form": "narrow-window",
+   "theme": "dark",
+   "view": "month",
+   "check": "tap area is at least 40 px each way",
+   "ok": true,
+   "seen": "40 x 40 (the button 40 x 40)"
+  },
+  {
+   "form": "narrow-window",
+   "theme": "dark",
+   "view": "month",
+   "check": "sits beside the day number, clear of it, inside its cell",
+   "ok": true,
+   "seen": "gap 6 px, off-centre 7 px, in the cell true"
+  },
+  {
+   "form": "narrow-window",
+   "theme": "dark",
+   "view": "month",
+   "check": "opens the full credit, the button says it is expanded",
+   "ok": true,
+   "seen": "aria-expanded true, controls true, role dialog"
+  },
+  {
+   "form": "narrow-window",
+   "theme": "dark",
+   "view": "month",
+   "check": "moves the focus into the credit",
+   "ok": true,
+   "seen": "true"
+  },
+  {
+   "form": "narrow-window",
+   "theme": "dark",
+   "view": "month",
+   "check": "is inside the calendar and over everything that would clip it",
+   "ok": true,
+   "seen": "inside the frame true, on top at 5 points true"
+  },
+  {
+   "form": "narrow-window",
+   "theme": "dark",
+   "view": "month",
+   "check": "does not cover its own button",
+   "ok": true,
+   "seen": "true"
+  },
+  {
+   "form": "narrow-window",
+   "theme": "dark",
+   "view": "month",
+   "check": "is as wide as the card, the banner or the header",
+   "ok": true,
+   "seen": "588 px (card 588, frame 612)"
+  },
+  {
+   "form": "narrow-window",
+   "theme": "dark",
+   "view": "month",
+   "check": "names the picture, its author and its licence, and says where it is from",
+   "ok": true,
+   "seen": "Grand Stand.JPG by Trinidade CC BY-SA 3.0 (licence) · file page Via Wikimedia Commons; resized, faded and tinted in one colour."
+  },
+  {
+   "form": "narrow-window",
+   "theme": "dark",
+   "view": "month",
+   "check": "has its links open in a new tab",
+   "ok": true,
+   "seen": "CC BY-SA 3.0 licence, opens in a new tab -> https://creativecommons.org/licenses/by-sa/3.0 | File page on Wikimedia Commons, opens in a new tab -> https://commons.wikimedia.org/wiki/File:Grand_Stand.JPG"
+  },
+  {
+   "form": "narrow-window",
+   "theme": "dark",
+   "view": "month",
+   "check": "does not scroll the page sideways",
+   "ok": true,
+   "seen": "true"
+  },
+  {
+   "form": "narrow-window",
+   "theme": "dark",
+   "view": "month",
+   "check": "Escape closes it and gives the focus back to the button",
+   "ok": true,
+   "seen": "focus on the button true, aria-expanded false"
+  },
+  {
+   "form": "narrow-window",
+   "theme": "dark",
+   "view": "month",
+   "check": "a second tap on the button closes it",
+   "ok": true,
+   "seen": "closed"
+  },
+  {
+   "form": "narrow-window",
+   "theme": "dark",
+   "view": "month",
+   "check": "a tap outside closes it and opens nothing else",
+   "ok": true,
+   "seen": "closed true, day sheet opened false"
+  },
+  {
+   "form": "narrow-window",
+   "theme": "dark",
+   "view": "month",
+   "check": "Enter opens it; Tab leaves it and lands back on the button",
+   "ok": true,
+   "seen": "3 Tab presses, focus on the button true"
+  },
+  {
+   "form": "narrow-window",
+   "theme": "dark",
+   "view": "month",
+   "check": "a scroll closes it",
+   "ok": true,
+   "seen": "this view does not scroll: not applicable"
+  },
+  {
+   "form": "narrow-window",
+   "theme": "dark",
+   "view": "list",
+   "check": "is a real button with a name",
+   "ok": true,
+   "seen": "line, \"Photo: christianmadden, CC BY-SA 2.0, show the full credit\""
+  },
+  {
+   "form": "narrow-window",
+   "theme": "dark",
+   "view": "list",
+   "check": "shows a short line first",
+   "ok": true,
+   "seen": "Photo: christianmadden, CC BY-SA 2.0"
+  },
+  {
+   "form": "narrow-window",
+   "theme": "dark",
+   "view": "list",
+   "check": "tap area is at least 40 px each way",
+   "ok": true,
+   "seen": "161 x 40 (the button 276 x 32)"
+  },
+  {
+   "form": "narrow-window",
+   "theme": "dark",
+   "view": "list",
+   "check": "opens the full credit, the button says it is expanded",
+   "ok": true,
+   "seen": "aria-expanded true, controls true, role dialog"
+  },
+  {
+   "form": "narrow-window",
+   "theme": "dark",
+   "view": "list",
+   "check": "moves the focus into the credit",
+   "ok": true,
+   "seen": "true"
+  },
+  {
+   "form": "narrow-window",
+   "theme": "dark",
+   "view": "list",
+   "check": "is inside the calendar and over everything that would clip it",
+   "ok": true,
+   "seen": "inside the frame true, on top at 5 points true"
+  },
+  {
+   "form": "narrow-window",
+   "theme": "dark",
+   "view": "list",
+   "check": "does not cover its own button",
+   "ok": true,
+   "seen": "true"
+  },
+  {
+   "form": "narrow-window",
+   "theme": "dark",
+   "view": "list",
+   "check": "is as wide as the card, the banner or the header",
+   "ok": true,
+   "seen": "586 px (card 586, frame 612)"
+  },
+  {
+   "form": "narrow-window",
+   "theme": "dark",
+   "view": "list",
+   "check": "names the picture, its author and its licence, and says where it is from",
+   "ok": true,
+   "seen": "Circuit Gilles Villeneuve Famous Wall.jpg by christianmadden CC BY-SA 2.0 (licence) · file page Via Wikimedia Commons; resized, faded and tinted in one colour."
+  },
+  {
+   "form": "narrow-window",
+   "theme": "dark",
+   "view": "list",
+   "check": "has its links open in a new tab",
+   "ok": true,
+   "seen": "CC BY-SA 2.0 licence, opens in a new tab -> https://creativecommons.org/licenses/by-sa/2.0 | File page on Wikimedia Commons, opens in a new tab -> https://commons.wikimedia.org/wiki/File:Circuit_Gilles_Villeneuve_Famous_Wall.jpg"
+  },
+  {
+   "form": "narrow-window",
+   "theme": "dark",
+   "view": "list",
+   "check": "does not scroll the page sideways",
+   "ok": true,
+   "seen": "true"
+  },
+  {
+   "form": "narrow-window",
+   "theme": "dark",
+   "view": "list",
+   "check": "Escape closes it and gives the focus back to the button",
+   "ok": true,
+   "seen": "focus on the button true, aria-expanded false"
+  },
+  {
+   "form": "narrow-window",
+   "theme": "dark",
+   "view": "list",
+   "check": "a second tap on the button closes it",
+   "ok": true,
+   "seen": "closed"
+  },
+  {
+   "form": "narrow-window",
+   "theme": "dark",
+   "view": "list",
+   "check": "a tap outside closes it and opens nothing else",
+   "ok": true,
+   "seen": "closed true, day sheet opened false"
+  },
+  {
+   "form": "narrow-window",
+   "theme": "dark",
+   "view": "list",
+   "check": "Enter opens it; Tab leaves it and lands back on the button",
+   "ok": true,
+   "seen": "3 Tab presses, focus on the button true"
+  },
+  {
+   "form": "narrow-window",
+   "theme": "dark",
+   "view": "list",
+   "check": "a scroll closes it",
+   "ok": true,
+   "seen": "true"
+  },
+  {
+   "form": "narrow-window",
+   "theme": "dark",
+   "view": "weekend",
+   "check": "is a real button with a name",
+   "ok": true,
+   "seen": "line, \"Photo: Trinidade, CC BY-SA 3.0, show the full credit\""
+  },
+  {
+   "form": "narrow-window",
+   "theme": "dark",
+   "view": "weekend",
+   "check": "shows a short line first",
+   "ok": true,
+   "seen": "Photo: Trinidade, CC BY-SA 3.0"
+  },
+  {
+   "form": "narrow-window",
+   "theme": "dark",
+   "view": "weekend",
+   "check": "tap area is at least 40 px each way",
+   "ok": true,
+   "seen": "161 x 40 (the button 236 x 32)"
+  },
+  {
+   "form": "narrow-window",
+   "theme": "dark",
+   "view": "weekend",
+   "check": "opens the full credit, the button says it is expanded",
+   "ok": true,
+   "seen": "aria-expanded true, controls true, role dialog"
+  },
+  {
+   "form": "narrow-window",
+   "theme": "dark",
+   "view": "weekend",
+   "check": "moves the focus into the credit",
+   "ok": true,
+   "seen": "true"
+  },
+  {
+   "form": "narrow-window",
+   "theme": "dark",
+   "view": "weekend",
+   "check": "is inside the calendar and over everything that would clip it",
+   "ok": true,
+   "seen": "inside the frame true, on top at 5 points true"
+  },
+  {
+   "form": "narrow-window",
+   "theme": "dark",
+   "view": "weekend",
+   "check": "does not cover its own button",
+   "ok": true,
+   "seen": "true"
+  },
+  {
+   "form": "narrow-window",
+   "theme": "dark",
+   "view": "weekend",
+   "check": "is as wide as the card, the banner or the header",
+   "ok": true,
+   "seen": "586 px (card 586, frame 612)"
+  },
+  {
+   "form": "narrow-window",
+   "theme": "dark",
+   "view": "weekend",
+   "check": "names the picture, its author and its licence, and says where it is from",
+   "ok": true,
+   "seen": "Grand Stand.JPG by Trinidade CC BY-SA 3.0 (licence) · file page Via Wikimedia Commons; resized, faded and tinted in one colour."
+  },
+  {
+   "form": "narrow-window",
+   "theme": "dark",
+   "view": "weekend",
+   "check": "has its links open in a new tab",
+   "ok": true,
+   "seen": "CC BY-SA 3.0 licence, opens in a new tab -> https://creativecommons.org/licenses/by-sa/3.0 | File page on Wikimedia Commons, opens in a new tab -> https://commons.wikimedia.org/wiki/File:Grand_Stand.JPG"
+  },
+  {
+   "form": "narrow-window",
+   "theme": "dark",
+   "view": "weekend",
+   "check": "does not scroll the page sideways",
+   "ok": true,
+   "seen": "true"
+  },
+  {
+   "form": "narrow-window",
+   "theme": "dark",
+   "view": "weekend",
+   "check": "Escape closes it and gives the focus back to the button",
+   "ok": true,
+   "seen": "focus on the button true, aria-expanded false"
+  },
+  {
+   "form": "narrow-window",
+   "theme": "dark",
+   "view": "weekend",
+   "check": "a second tap on the button closes it",
+   "ok": true,
+   "seen": "closed"
+  },
+  {
+   "form": "narrow-window",
+   "theme": "dark",
+   "view": "weekend",
+   "check": "a tap outside closes it and opens nothing else",
+   "ok": true,
+   "seen": "closed true, day sheet opened false"
+  },
+  {
+   "form": "narrow-window",
+   "theme": "dark",
+   "view": "weekend",
+   "check": "Enter opens it; Tab leaves it and lands back on the button",
+   "ok": true,
+   "seen": "3 Tab presses, focus on the button true"
+  },
+  {
+   "form": "narrow-window",
+   "theme": "dark",
+   "view": "weekend",
+   "check": "a scroll closes it",
+   "ok": true,
+   "seen": "this view does not scroll: not applicable"
+  },
+  {
+   "form": "phone",
+   "theme": "dark",
+   "view": "load",
+   "check": "draws the layout of its form",
+   "ok": true,
+   "seen": "data-mode narrow"
+  },
+  {
+   "form": "phone",
+   "theme": "dark",
+   "view": "month",
+   "check": "is a real button with a name",
+   "ok": true,
+   "seen": "mark, \"Photo credit, Lusail\""
+  },
+  {
+   "form": "phone",
+   "theme": "dark",
+   "view": "month",
+   "check": "tap area is at least 40 px each way",
+   "ok": true,
+   "seen": "40 x 40 (the button 40 x 40)"
+  },
+  {
+   "form": "phone",
+   "theme": "dark",
+   "view": "month",
+   "check": "sits beside the day number, clear of it, inside its cell",
+   "ok": true,
+   "seen": "gap 6 px, off-centre 7 px, in the cell true"
+  },
+  {
+   "form": "phone",
+   "theme": "dark",
+   "view": "month",
+   "check": "opens the full credit, the button says it is expanded",
+   "ok": true,
+   "seen": "aria-expanded true, controls true, role dialog"
+  },
+  {
+   "form": "phone",
+   "theme": "dark",
+   "view": "month",
+   "check": "moves the focus into the credit",
+   "ok": true,
+   "seen": "true"
+  },
+  {
+   "form": "phone",
+   "theme": "dark",
+   "view": "month",
+   "check": "is inside the calendar and over everything that would clip it",
+   "ok": true,
+   "seen": "inside the frame true, on top at 5 points true"
+  },
+  {
+   "form": "phone",
+   "theme": "dark",
+   "view": "month",
+   "check": "does not cover its own button",
+   "ok": true,
+   "seen": "true"
+  },
+  {
+   "form": "phone",
+   "theme": "dark",
+   "view": "month",
+   "check": "is as wide as the card, the banner or the header",
+   "ok": true,
+   "seen": "366 px (card 366, frame 390)"
+  },
+  {
+   "form": "phone",
+   "theme": "dark",
+   "view": "month",
+   "check": "names the picture, its author and its licence, and says where it is from",
+   "ok": true,
+   "seen": "Grand Stand.JPG by Trinidade CC BY-SA 3.0 (licence) · file page Via Wikimedia Commons; resized, faded and tinted in one colour."
+  },
+  {
+   "form": "phone",
+   "theme": "dark",
+   "view": "month",
+   "check": "has its links open in a new tab",
+   "ok": true,
+   "seen": "CC BY-SA 3.0 licence, opens in a new tab -> https://creativecommons.org/licenses/by-sa/3.0 | File page on Wikimedia Commons, opens in a new tab -> https://commons.wikimedia.org/wiki/File:Grand_Stand.JPG"
+  },
+  {
+   "form": "phone",
+   "theme": "dark",
+   "view": "month",
+   "check": "does not scroll the page sideways",
+   "ok": true,
+   "seen": "true"
+  },
+  {
+   "form": "phone",
+   "theme": "dark",
+   "view": "month",
+   "check": "Escape closes it and gives the focus back to the button",
+   "ok": true,
+   "seen": "focus on the button true, aria-expanded false"
+  },
+  {
+   "form": "phone",
+   "theme": "dark",
+   "view": "month",
+   "check": "a second tap on the button closes it",
+   "ok": true,
+   "seen": "closed"
+  },
+  {
+   "form": "phone",
+   "theme": "dark",
+   "view": "month",
+   "check": "a tap outside closes it and opens nothing else",
+   "ok": true,
+   "seen": "closed true, day sheet opened false"
+  },
+  {
+   "form": "phone",
+   "theme": "dark",
+   "view": "month",
+   "check": "a scroll closes it",
+   "ok": true,
+   "seen": "true"
+  },
+  {
+   "form": "phone",
+   "theme": "dark",
+   "view": "list",
+   "check": "is a real button with a name",
+   "ok": true,
+   "seen": "line, \"Photo: christianmadden, CC BY-SA 2.0, show the full credit\""
+  },
+  {
+   "form": "phone",
+   "theme": "dark",
+   "view": "list",
+   "check": "shows a short line first",
+   "ok": true,
+   "seen": "Photo: christianmadden, CC BY-SA 2.0"
+  },
+  {
+   "form": "phone",
+   "theme": "dark",
+   "view": "list",
+   "check": "tap area is at least 40 px each way",
+   "ok": true,
+   "seen": "161 x 40 (the button 276 x 32)"
+  },
+  {
+   "form": "phone",
+   "theme": "dark",
+   "view": "list",
+   "check": "opens the full credit, the button says it is expanded",
+   "ok": true,
+   "seen": "aria-expanded true, controls true, role dialog"
+  },
+  {
+   "form": "phone",
+   "theme": "dark",
+   "view": "list",
+   "check": "moves the focus into the credit",
+   "ok": true,
+   "seen": "true"
+  },
+  {
+   "form": "phone",
+   "theme": "dark",
+   "view": "list",
+   "check": "is inside the calendar and over everything that would clip it",
+   "ok": true,
+   "seen": "inside the frame true, on top at 5 points true"
+  },
+  {
+   "form": "phone",
+   "theme": "dark",
+   "view": "list",
+   "check": "does not cover its own button",
+   "ok": true,
+   "seen": "true"
+  },
+  {
+   "form": "phone",
+   "theme": "dark",
+   "view": "list",
+   "check": "is as wide as the card, the banner or the header",
+   "ok": true,
+   "seen": "364 px (card 364, frame 390)"
+  },
+  {
+   "form": "phone",
+   "theme": "dark",
+   "view": "list",
+   "check": "names the picture, its author and its licence, and says where it is from",
+   "ok": true,
+   "seen": "Circuit Gilles Villeneuve Famous Wall.jpg by christianmadden CC BY-SA 2.0 (licence) · file page Via Wikimedia Commons; resized, faded and tinted in one colour."
+  },
+  {
+   "form": "phone",
+   "theme": "dark",
+   "view": "list",
+   "check": "has its links open in a new tab",
+   "ok": true,
+   "seen": "CC BY-SA 2.0 licence, opens in a new tab -> https://creativecommons.org/licenses/by-sa/2.0 | File page on Wikimedia Commons, opens in a new tab -> https://commons.wikimedia.org/wiki/File:Circuit_Gilles_Villeneuve_Famous_Wall.jpg"
+  },
+  {
+   "form": "phone",
+   "theme": "dark",
+   "view": "list",
+   "check": "does not scroll the page sideways",
+   "ok": true,
+   "seen": "true"
+  },
+  {
+   "form": "phone",
+   "theme": "dark",
+   "view": "list",
+   "check": "Escape closes it and gives the focus back to the button",
+   "ok": true,
+   "seen": "focus on the button true, aria-expanded false"
+  },
+  {
+   "form": "phone",
+   "theme": "dark",
+   "view": "list",
+   "check": "a second tap on the button closes it",
+   "ok": true,
+   "seen": "closed"
+  },
+  {
+   "form": "phone",
+   "theme": "dark",
+   "view": "list",
+   "check": "a tap outside closes it and opens nothing else",
+   "ok": true,
+   "seen": "closed true, day sheet opened false"
+  },
+  {
+   "form": "phone",
+   "theme": "dark",
+   "view": "list",
+   "check": "a scroll closes it",
+   "ok": true,
+   "seen": "true"
+  },
+  {
+   "form": "phone",
+   "theme": "dark",
+   "view": "weekend",
+   "check": "is a real button with a name",
+   "ok": true,
+   "seen": "line, \"Photo: Trinidade, CC BY-SA 3.0, show the full credit\""
+  },
+  {
+   "form": "phone",
+   "theme": "dark",
+   "view": "weekend",
+   "check": "shows a short line first",
+   "ok": true,
+   "seen": "Photo: Trinidade, CC BY-SA 3.0"
+  },
+  {
+   "form": "phone",
+   "theme": "dark",
+   "view": "weekend",
+   "check": "tap area is at least 40 px each way",
+   "ok": true,
+   "seen": "161 x 40 (the button 236 x 32)"
+  },
+  {
+   "form": "phone",
+   "theme": "dark",
+   "view": "weekend",
+   "check": "opens the full credit, the button says it is expanded",
+   "ok": true,
+   "seen": "aria-expanded true, controls true, role dialog"
+  },
+  {
+   "form": "phone",
+   "theme": "dark",
+   "view": "weekend",
+   "check": "moves the focus into the credit",
+   "ok": true,
+   "seen": "true"
+  },
+  {
+   "form": "phone",
+   "theme": "dark",
+   "view": "weekend",
+   "check": "is inside the calendar and over everything that would clip it",
+   "ok": true,
+   "seen": "inside the frame true, on top at 5 points true"
+  },
+  {
+   "form": "phone",
+   "theme": "dark",
+   "view": "weekend",
+   "check": "does not cover its own button",
+   "ok": true,
+   "seen": "true"
+  },
+  {
+   "form": "phone",
+   "theme": "dark",
+   "view": "weekend",
+   "check": "is as wide as the card, the banner or the header",
+   "ok": true,
+   "seen": "364 px (card 364, frame 390)"
+  },
+  {
+   "form": "phone",
+   "theme": "dark",
+   "view": "weekend",
+   "check": "names the picture, its author and its licence, and says where it is from",
+   "ok": true,
+   "seen": "Grand Stand.JPG by Trinidade CC BY-SA 3.0 (licence) · file page Via Wikimedia Commons; resized, faded and tinted in one colour."
+  },
+  {
+   "form": "phone",
+   "theme": "dark",
+   "view": "weekend",
+   "check": "has its links open in a new tab",
+   "ok": true,
+   "seen": "CC BY-SA 3.0 licence, opens in a new tab -> https://creativecommons.org/licenses/by-sa/3.0 | File page on Wikimedia Commons, opens in a new tab -> https://commons.wikimedia.org/wiki/File:Grand_Stand.JPG"
+  },
+  {
+   "form": "phone",
+   "theme": "dark",
+   "view": "weekend",
+   "check": "does not scroll the page sideways",
+   "ok": true,
+   "seen": "true"
+  },
+  {
+   "form": "phone",
+   "theme": "dark",
+   "view": "weekend",
+   "check": "Escape closes it and gives the focus back to the button",
+   "ok": true,
+   "seen": "focus on the button true, aria-expanded false"
+  },
+  {
+   "form": "phone",
+   "theme": "dark",
+   "view": "weekend",
+   "check": "a second tap on the button closes it",
+   "ok": true,
+   "seen": "closed"
+  },
+  {
+   "form": "phone",
+   "theme": "dark",
+   "view": "weekend",
+   "check": "a tap outside closes it and opens nothing else",
+   "ok": true,
+   "seen": "closed true, day sheet opened false"
+  },
+  {
+   "form": "phone",
+   "theme": "dark",
+   "view": "weekend",
+   "check": "a scroll closes it",
+   "ok": true,
+   "seen": "true"
+  },
+  {
+   "form": "phone",
+   "theme": "light",
+   "view": "load",
+   "check": "draws the layout of its form",
+   "ok": true,
+   "seen": "data-mode narrow"
+  },
+  {
+   "form": "phone",
+   "theme": "light",
+   "view": "month",
+   "check": "is a real button with a name",
+   "ok": true,
+   "seen": "mark, \"Photo credit, Lusail\""
+  },
+  {
+   "form": "phone",
+   "theme": "light",
+   "view": "month",
+   "check": "tap area is at least 40 px each way",
+   "ok": true,
+   "seen": "40 x 40 (the button 40 x 40)"
+  },
+  {
+   "form": "phone",
+   "theme": "light",
+   "view": "month",
+   "check": "sits beside the day number, clear of it, inside its cell",
+   "ok": true,
+   "seen": "gap 6 px, off-centre 7 px, in the cell true"
+  },
+  {
+   "form": "phone",
+   "theme": "light",
+   "view": "month",
+   "check": "opens the full credit, the button says it is expanded",
+   "ok": true,
+   "seen": "aria-expanded true, controls true, role dialog"
+  },
+  {
+   "form": "phone",
+   "theme": "light",
+   "view": "month",
+   "check": "moves the focus into the credit",
+   "ok": true,
+   "seen": "true"
+  },
+  {
+   "form": "phone",
+   "theme": "light",
+   "view": "month",
+   "check": "is inside the calendar and over everything that would clip it",
+   "ok": true,
+   "seen": "inside the frame true, on top at 5 points true"
+  },
+  {
+   "form": "phone",
+   "theme": "light",
+   "view": "month",
+   "check": "does not cover its own button",
+   "ok": true,
+   "seen": "true"
+  },
+  {
+   "form": "phone",
+   "theme": "light",
+   "view": "month",
+   "check": "is as wide as the card, the banner or the header",
+   "ok": true,
+   "seen": "366 px (card 366, frame 390)"
+  },
+  {
+   "form": "phone",
+   "theme": "light",
+   "view": "month",
+   "check": "names the picture, its author and its licence, and says where it is from",
+   "ok": true,
+   "seen": "Grand Stand.JPG by Trinidade CC BY-SA 3.0 (licence) · file page Via Wikimedia Commons; resized, faded and tinted in one colour."
+  },
+  {
+   "form": "phone",
+   "theme": "light",
+   "view": "month",
+   "check": "has its links open in a new tab",
+   "ok": true,
+   "seen": "CC BY-SA 3.0 licence, opens in a new tab -> https://creativecommons.org/licenses/by-sa/3.0 | File page on Wikimedia Commons, opens in a new tab -> https://commons.wikimedia.org/wiki/File:Grand_Stand.JPG"
+  },
+  {
+   "form": "phone",
+   "theme": "light",
+   "view": "month",
+   "check": "does not scroll the page sideways",
+   "ok": true,
+   "seen": "true"
+  },
+  {
+   "form": "phone",
+   "theme": "light",
+   "view": "month",
+   "check": "Escape closes it and gives the focus back to the button",
+   "ok": true,
+   "seen": "focus on the button true, aria-expanded false"
+  },
+  {
+   "form": "phone",
+   "theme": "light",
+   "view": "month",
+   "check": "a second tap on the button closes it",
+   "ok": true,
+   "seen": "closed"
+  },
+  {
+   "form": "phone",
+   "theme": "light",
+   "view": "month",
+   "check": "a tap outside closes it and opens nothing else",
+   "ok": true,
+   "seen": "closed true, day sheet opened false"
+  },
+  {
+   "form": "phone",
+   "theme": "light",
+   "view": "month",
+   "check": "a scroll closes it",
+   "ok": true,
+   "seen": "true"
+  },
+  {
+   "form": "phone",
+   "theme": "light",
+   "view": "list",
+   "check": "is a real button with a name",
+   "ok": true,
+   "seen": "line, \"Photo: christianmadden, CC BY-SA 2.0, show the full credit\""
+  },
+  {
+   "form": "phone",
+   "theme": "light",
+   "view": "list",
+   "check": "shows a short line first",
+   "ok": true,
+   "seen": "Photo: christianmadden, CC BY-SA 2.0"
+  },
+  {
+   "form": "phone",
+   "theme": "light",
+   "view": "list",
+   "check": "tap area is at least 40 px each way",
+   "ok": true,
+   "seen": "161 x 40 (the button 276 x 32)"
+  },
+  {
+   "form": "phone",
+   "theme": "light",
+   "view": "list",
+   "check": "opens the full credit, the button says it is expanded",
+   "ok": true,
+   "seen": "aria-expanded true, controls true, role dialog"
+  },
+  {
+   "form": "phone",
+   "theme": "light",
+   "view": "list",
+   "check": "moves the focus into the credit",
+   "ok": true,
+   "seen": "true"
+  },
+  {
+   "form": "phone",
+   "theme": "light",
+   "view": "list",
+   "check": "is inside the calendar and over everything that would clip it",
+   "ok": true,
+   "seen": "inside the frame true, on top at 5 points true"
+  },
+  {
+   "form": "phone",
+   "theme": "light",
+   "view": "list",
+   "check": "does not cover its own button",
+   "ok": true,
+   "seen": "true"
+  },
+  {
+   "form": "phone",
+   "theme": "light",
+   "view": "list",
+   "check": "is as wide as the card, the banner or the header",
+   "ok": true,
+   "seen": "364 px (card 364, frame 390)"
+  },
+  {
+   "form": "phone",
+   "theme": "light",
+   "view": "list",
+   "check": "names the picture, its author and its licence, and says where it is from",
+   "ok": true,
+   "seen": "Circuit Gilles Villeneuve Famous Wall.jpg by christianmadden CC BY-SA 2.0 (licence) · file page Via Wikimedia Commons; resized, faded and tinted in one colour."
+  },
+  {
+   "form": "phone",
+   "theme": "light",
+   "view": "list",
+   "check": "has its links open in a new tab",
+   "ok": true,
+   "seen": "CC BY-SA 2.0 licence, opens in a new tab -> https://creativecommons.org/licenses/by-sa/2.0 | File page on Wikimedia Commons, opens in a new tab -> https://commons.wikimedia.org/wiki/File:Circuit_Gilles_Villeneuve_Famous_Wall.jpg"
+  },
+  {
+   "form": "phone",
+   "theme": "light",
+   "view": "list",
+   "check": "does not scroll the page sideways",
+   "ok": true,
+   "seen": "true"
+  },
+  {
+   "form": "phone",
+   "theme": "light",
+   "view": "list",
+   "check": "Escape closes it and gives the focus back to the button",
+   "ok": true,
+   "seen": "focus on the button true, aria-expanded false"
+  },
+  {
+   "form": "phone",
+   "theme": "light",
+   "view": "list",
+   "check": "a second tap on the button closes it",
+   "ok": true,
+   "seen": "closed"
+  },
+  {
+   "form": "phone",
+   "theme": "light",
+   "view": "list",
+   "check": "a tap outside closes it and opens nothing else",
+   "ok": true,
+   "seen": "closed true, day sheet opened false"
+  },
+  {
+   "form": "phone",
+   "theme": "light",
+   "view": "list",
+   "check": "a scroll closes it",
+   "ok": true,
+   "seen": "true"
+  },
+  {
+   "form": "phone",
+   "theme": "light",
+   "view": "weekend",
+   "check": "is a real button with a name",
+   "ok": true,
+   "seen": "line, \"Photo: Trinidade, CC BY-SA 3.0, show the full credit\""
+  },
+  {
+   "form": "phone",
+   "theme": "light",
+   "view": "weekend",
+   "check": "shows a short line first",
+   "ok": true,
+   "seen": "Photo: Trinidade, CC BY-SA 3.0"
+  },
+  {
+   "form": "phone",
+   "theme": "light",
+   "view": "weekend",
+   "check": "tap area is at least 40 px each way",
+   "ok": true,
+   "seen": "161 x 40 (the button 236 x 32)"
+  },
+  {
+   "form": "phone",
+   "theme": "light",
+   "view": "weekend",
+   "check": "opens the full credit, the button says it is expanded",
+   "ok": true,
+   "seen": "aria-expanded true, controls true, role dialog"
+  },
+  {
+   "form": "phone",
+   "theme": "light",
+   "view": "weekend",
+   "check": "moves the focus into the credit",
+   "ok": true,
+   "seen": "true"
+  },
+  {
+   "form": "phone",
+   "theme": "light",
+   "view": "weekend",
+   "check": "is inside the calendar and over everything that would clip it",
+   "ok": true,
+   "seen": "inside the frame true, on top at 5 points true"
+  },
+  {
+   "form": "phone",
+   "theme": "light",
+   "view": "weekend",
+   "check": "does not cover its own button",
+   "ok": true,
+   "seen": "true"
+  },
+  {
+   "form": "phone",
+   "theme": "light",
+   "view": "weekend",
+   "check": "is as wide as the card, the banner or the header",
+   "ok": true,
+   "seen": "364 px (card 364, frame 390)"
+  },
+  {
+   "form": "phone",
+   "theme": "light",
+   "view": "weekend",
+   "check": "names the picture, its author and its licence, and says where it is from",
+   "ok": true,
+   "seen": "Grand Stand.JPG by Trinidade CC BY-SA 3.0 (licence) · file page Via Wikimedia Commons; resized, faded and tinted in one colour."
+  },
+  {
+   "form": "phone",
+   "theme": "light",
+   "view": "weekend",
+   "check": "has its links open in a new tab",
+   "ok": true,
+   "seen": "CC BY-SA 3.0 licence, opens in a new tab -> https://creativecommons.org/licenses/by-sa/3.0 | File page on Wikimedia Commons, opens in a new tab -> https://commons.wikimedia.org/wiki/File:Grand_Stand.JPG"
+  },
+  {
+   "form": "phone",
+   "theme": "light",
+   "view": "weekend",
+   "check": "does not scroll the page sideways",
+   "ok": true,
+   "seen": "true"
+  },
+  {
+   "form": "phone",
+   "theme": "light",
+   "view": "weekend",
+   "check": "Escape closes it and gives the focus back to the button",
+   "ok": true,
+   "seen": "focus on the button true, aria-expanded false"
+  },
+  {
+   "form": "phone",
+   "theme": "light",
+   "view": "weekend",
+   "check": "a second tap on the button closes it",
+   "ok": true,
+   "seen": "closed"
+  },
+  {
+   "form": "phone",
+   "theme": "light",
+   "view": "weekend",
+   "check": "a tap outside closes it and opens nothing else",
+   "ok": true,
+   "seen": "closed true, day sheet opened false"
+  },
+  {
+   "form": "phone",
+   "theme": "light",
+   "view": "weekend",
+   "check": "a scroll closes it",
+   "ok": true,
+   "seen": "true"
+  },
+  {
+   "form": "all",
+   "theme": "all",
+   "view": "list",
+   "check": "the credit says the same in every form and theme",
+   "ok": true,
+   "seen": "5 of 5 forms and themes, 1 distinct text: Photo credit, Montreal: Circuit Gilles Villeneuve Famous Wall.jpg by christianmadden CC BY-SA 2.0 (licence) · file page Via Wikimedia Commons; resized, faded and tinted in one colour."
+  },
+  {
+   "form": "all",
+   "theme": "all",
+   "view": "list",
+   "check": "no page error and no console error",
+   "ok": true,
+   "seen": "none"
+  }
+ ]
+}
