@@ -152,11 +152,14 @@ export function memoryStore() {
   return {
     docs,
     writes,
+    // async on purpose: a bad path rejects, as the real writer does (no await is needed in memory)
+    // eslint-disable-next-line @typescript-eslint/require-await
     async get(path) {
       assertServicePath(path);
       const d = docs.get(path);
       return d ? structuredClone(d) : null;
     },
+    // eslint-disable-next-line @typescript-eslint/require-await
     async set(path, data) {
       assertServicePath(path);
       writes.push(path);
@@ -177,8 +180,10 @@ export function fakeFirestoreFetch(o = {}) {
   /** @type {{ method: string, url: string }[]} */
   const requests = [];
   /** @type {typeof fetch} */
+  // async on purpose: a bad URL rejects, as a real fetch does
+  // eslint-disable-next-line @typescript-eslint/require-await
   const fake = async (input, init = {}) => {
-    const url = String(input);
+    const url = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url;
     const method = init.method ?? 'GET';
     requests.push({ method, url });
     const headers = /** @type {Record<string, string>} */ (init.headers ?? {});
@@ -191,7 +196,7 @@ export function fakeFirestoreFetch(o = {}) {
       return d ? Response.json({ name: path, ...d }) : new Response('{"error":{"status":"NOT_FOUND"}}', { status: 404 });
     }
     if (method === 'PATCH') {
-      const body = JSON.parse(String(init.body));
+      const body = JSON.parse(typeof init.body === 'string' ? init.body : '{}');
       documents.set(path, { fields: body.fields ?? {} });
       return Response.json({ name: path, fields: body.fields ?? {} });
     }

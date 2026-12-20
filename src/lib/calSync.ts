@@ -34,16 +34,26 @@ export function feedPath(name: SeriesId | 'all', opts: { series?: readonly Serie
   return `/api/cal/${name}.ics${query ? `?${query}` : ''}`;
 }
 
-const LOCAL = /^(localhost|127\.\d+\.\d+\.\d+|\[::1\])$/;
+/** The private ranges of a home or office network (RFC 1918): 10.x, 172.16 to 172.31, 192.168.x. */
+const LAN = /^(10\.\d{1,3}\.\d{1,3}\.\d{1,3}|192\.168\.\d{1,3}\.\d{1,3}|172\.(1[6-9]|2\d|3[01])\.\d{1,3}\.\d{1,3})$/;
+const LOOPBACK = /^(localhost|127\.\d{1,3}\.\d{1,3}\.\d{1,3}|\[::1\])$/;
+
+/**
+ * A page address only this PC or its own network can open: localhost, 127.x, ::1, and a LAN address (192.168.x, 10.x,
+ * 172.16 to 172.31, such as the dev server opened from a phone on the home Wi-Fi). A calendar app on the internet
+ * cannot fetch a feed from there.
+ */
+export const isLocalHost = (hostname: string): boolean => LOOPBACK.test(hostname) || LAN.test(hostname);
 
 /**
  * The address a calendar app on the internet can fetch the feed from: the site itself, or, when this page runs from
- * this PC (127.0.0.1, the dev server the desktop app opens by default), VITE_PUBLIC_ORIGIN. Null when there is none.
+ * this PC or its network (127.0.0.1, the dev server the desktop app opens by default; a LAN address), VITE_PUBLIC_ORIGIN.
+ * Null when there is none.
  */
 export function feedOrigin(loc: { origin: string; hostname: string }, configured: string | undefined = viteEnv().VITE_PUBLIC_ORIGIN): string | null {
   const set = configured?.trim().replace(/\/+$/, '');
   if (set && /^https:\/\/[^/]+$/.test(set)) return set;
-  if (LOCAL.test(loc.hostname)) return null;
+  if (isLocalHost(loc.hostname)) return null;
   return loc.origin;
 }
 

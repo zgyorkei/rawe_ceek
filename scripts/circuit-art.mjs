@@ -44,7 +44,9 @@ export const TABLE = {
   miami: { f1db: 'miami', layout: 'miami-1', corner: 'The Hard Rock Stadium section', picture: 'File:Circuito Internacional de Miami.jnp.jpg' },
   villeneuve: { f1db: 'montreal', layout: 'montreal-6', corner: 'The Wall of Champions', picture: 'File:Circuit Gilles Villeneuve Famous Wall.jpg' },
   monaco: { f1db: 'monaco', layout: 'monaco-6', corner: 'The Loews (Fairmont) hairpin', picture: "File:Tornante all'hotel Fairmont, Monaco.jpg" },
-  catalunya: { f1db: 'catalunya', layout: 'catalunya-6', corner: 'Turn 3 and the last chicane', picture: 'File:Curvas 1-6 de Circuit de Barcelona-Catalunya Montmeló (2023).jpg' },
+  // The label follows the photo: the Commons file is "Curvas 1-6" (Turns 1 to 6, after the start straight), not Turn 3
+  // alone, and it shows no last chicane (RW.REVIEW1.NITS, 18 Dec 2026, after the Pro night check).
+  catalunya: { f1db: 'catalunya', layout: 'catalunya-6', corner: 'Turns 1 to 6, the opening corners', picture: 'File:Curvas 1-6 de Circuit de Barcelona-Catalunya Montmeló (2023).jpg' },
   red_bull_ring: { f1db: 'spielberg', layout: 'spielberg-3', corner: 'Turn 3 (Remus) with the hills' },
   silverstone: { f1db: 'silverstone', layout: 'silverstone-8', corner: 'Copse', picture: 'File:Copse Corner, Silverstone - geograph.org.uk - 4586571.jpg' },
   spa: { f1db: 'spa-francorchamps', layout: 'spa-francorchamps-4', corner: 'Eau Rouge and Raidillon', picture: 'File:EauRougeInTheSnow.jpg' },
