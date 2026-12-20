@@ -290,7 +290,8 @@ describe('f1 results', () => {
   it('keeps a qualifying car with no driver name as "Unknown driver", with a warning', async () => {
     const { doc, warnings } = await resultWith(21, 'qualifying', 'jolpica-2026-21-qualifying.json', QUALI_21, (rows) => noName(rows[1]));
     expect(doc!.rows).toHaveLength(7);
-    expect(doc!.rows[1]).toMatchObject({ position: 2, driverName: 'Unknown driver', driverCode: expect.any(String) });
+    expect(doc!.rows[1]).toMatchObject({ position: 2, driverName: 'Unknown driver' });
+    expect(typeof doc!.rows[1].driverCode).toBe('string');
     expect(doc!.rows[0].driverName).toBe('Andrea Kimi Antonelli');
     expect(warnings).toEqual(['round 21, session r21-qualifying, row 2 has no driver name: kept as "Unknown driver"']);
   });
@@ -358,7 +359,8 @@ describe('f1 standings', () => {
     const { drivers } = await source.standings(2026, { ...fake({ [url]: ok(answer) }).deps, warn: (m) => warnings.push(m) });
     expect(drivers!.rows).toHaveLength(6);
     expect(drivers!.rows[0].name).toBe('Andrea Kimi Antonelli');
-    expect(drivers!.rows[1]).toMatchObject({ position: 2, name: 'Unknown driver', points: expect.any(Number) });
+    expect(drivers!.rows[1]).toMatchObject({ position: 2, name: 'Unknown driver' });
+    expect(typeof drivers!.rows[1].points).toBe('number');
     expect(drivers!.rows.map((r) => r.name)).not.toContain('Oscar Piastri');
     expect(warnings).toEqual([
       'drivers standings row 2 has no driver name: kept as "Unknown driver"',
@@ -366,7 +368,7 @@ describe('f1 standings', () => {
     ]);
   });
 
-  it('keeps a team with no name as "Unknown team" while it has points, else leaves it out', async () => {
+  it('keeps a team with no name as "Unknown team" while it has points, else leaves it out', () => {
     const answer = jolpica('jolpica-2026-constructorstandings.json');
     const rows = listOf(answer, 'ConstructorStandings');
     delete rows[0].Constructor!.name;

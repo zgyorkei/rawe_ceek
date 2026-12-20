@@ -246,7 +246,7 @@ describe('F1 Academy standings', () => {
     const tag = /(<script id="__NEXT_DATA__"[^>]*>)([\s\S]*?)(<\/script>)/;
     const found = tag.exec(html);
     if (!found) throw new Error(`no page data in ${file}`);
-    const data = JSON.parse(found[2]);
+    const data = JSON.parse(found[2]) as { props: { pageProps: { pageData: { Standings: Standing[] } } } };
     edit(data.props.pageProps.pageData.Standings);
     return html.replace(tag, (_all, open: string, _json: string, close: string) => open + JSON.stringify(data) + close);
   }

@@ -160,10 +160,10 @@ describe('syncRunner', () => {
       if (season === 2026) deps.warn?.(row);
       return calendar(season, deps);
     };
-    src.source.standings = async (_season, deps) => {
+    src.source.standings = (_season, deps) => {
       deps.warn?.(row);
       deps.warn?.(standing);
-      return { drivers: null, teams: null };
+      return Promise.resolve({ drivers: null, teams: null });
     };
     const { r } = runner({ source: src.source });
     const record = await r.daily(signal());
