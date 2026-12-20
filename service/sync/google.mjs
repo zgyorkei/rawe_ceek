@@ -364,8 +364,10 @@ export function planSeries(want, have, seasonsRead, now) {
  * @param {GoogleEvent} e
  */
 export const patchBody = (e) => {
-  const { id: _id, ...rest } = e;
-  const time = (/** @type {EventTime} */ t) => ("dateTime" in t ? { date: null, dateTime: t.dateTime } : { date: t.date, dateTime: null });
+  /** @type {Partial<GoogleEvent>} */
+  const rest = { ...e };
+  delete rest.id;
+  const time = (/** @type {EventTime} */ t) => ('dateTime' in t ? { date: null, dateTime: t.dateTime } : { date: t.date, dateTime: null });
   return { ...rest, location: e.location ?? null, start: time(e.start), end: time(e.end) };
 };
 
