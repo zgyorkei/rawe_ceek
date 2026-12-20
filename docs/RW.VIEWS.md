@@ -20,6 +20,35 @@ Also: Hide winners (on by default; with it off, the P1 chip shows on finished se
 (`src/lib/prefs.ts`), Home renamed About with the credits, and the corner pictures left out of the service worker's
 precache (`vite.config.ts`, `skip: [/^corners\//]`).
 
+## The photo credit (RW.VIEWS.PHOTO-CREDITS.MAKE)
+
+The user picked option A, the small info mark (`docs/proposals/photo-credits/a-info-mark.html`), and answered: beside the
+day number in a month cell; on the list banner and the weekend card a short line first, the full credit on a tap.
+
+- Month: a round "i" button beside the day number (to its left) on every race day whose lead circuit has a picture, wide
+  cells and the phone's selected-day card alike: `src/components/cal/Month.tsx:48`. The compact phone grid has no room
+  for one; the card under it has the mark.
+- List banner and weekend card: a line "Photo: author, licence" with the same "i", the whole line is the button:
+  `src/components/cal/ListView.tsx:34`, `src/components/cal/WeekendView.tsx:25`. Deviation from the picture on the
+  design page: the line is the last row of the banner and the card's header (not beside the title), so the title and
+  the series chips keep their room on a phone.
+- The button and its credit: `src/components/cal/PhotoCredit.tsx`. A real `<button>` with an accessible name ("Photo
+  credit, Lusail", or the short line plus "show the full credit"), `aria-expanded`, `aria-haspopup="dialog"` and
+  `aria-controls` while open. It opens a dialog under itself (flipped above when it does not fit, the full width of the
+  card on a phone) with the picture's file name, author, licence (linked) and its Commons file page (linked), and the
+  note on what was done to it. Links are `ExternalLink`, so they open in a new tab. Focus moves into the dialog;
+  Escape, a second tap, a tap outside, a scroll, a resize or Tab leaving it closes it, Escape and Tab give the focus
+  back to the button. Position: `src/lib/popPlace.ts`.
+- The credit comes from the existing photo data (`src/art/circuits.json`) through `creditParts` in
+  `src/lib/circuitArt.ts`; the day sheet and About keep their credits.
+- Tap size: 24 px on a PC cell, 40 x 40 on a phone's card (the "i" drawn 24 px inside it), 32 px high lines with the hit
+  area widened; a coarse pointer gets bigger ones. `src/calendar.css:315` to `src/calendar.css:354`.
+- Tests: `test/credit.test.ts` (the credit of every picture, the placement, the markup, the wiring, the CSS rules). In a
+  real Chrome: `docs/parity/credit-check.mjs` over the PC (1400 x 900, dark and light), the same window narrowed to
+  700 px, and a phone (390 x 844, touch, dark and light), month, list and weekend in each: 242 checks, all ok, and the list
+  credit reads the same in every form. Results and pictures: `docs/parity/credit/`. Every form shows the credit, so
+  there is no parity gap page.
+
 ## Q's follow-up on RW.DESIGN
 
 1. PC month view, a race day shows the flag top left with the city and the country on the same row:

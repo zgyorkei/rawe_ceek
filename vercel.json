@@ -4,9 +4,6 @@
       "maxDuration": 30
     }
   },
-  "schedules": {
-    "notify": { "schedule": "*/15 * * * *", "path": "/api/notify/run", "requestMethod": "POST" }
-  },
   "headers": [
     {
       "source": "/manifest.webmanifest",
@@ -27,6 +24,16 @@
     { "source": "/api/(.*)", "destination": "/api/index.ts" },
     { "source": "/manifest.webmanifest", "destination": "/manifest.webmanifest" },
     { "source": "/sw.js", "destination": "/sw.js" },
+    { "source": "/favicon.ico", "destination": "/favicon.ico" },
+    { "source": "/favicon-32.png", "destination": "/favicon-32.png" },
+    { "source": "/apple-touch-icon.png", "destination": "/apple-touch-icon.png" },
+    { "source": "/icon.svg", "destination": "/icon.svg" },
+    { "source": "/icon-192.png", "destination": "/icon-192.png" },
+    { "source": "/icon-512.png", "destination": "/icon-512.png" },
+    { "source": "/icon-maskable.svg", "destination": "/icon-maskable.svg" },
+    { "source": "/icon-maskable-512.png", "destination": "/icon-maskable-512.png" },
+    { "source": "/icon-series.svg", "destination": "/icon-series.svg" },
+    { "source": "/icon-series-96.png", "destination": "/icon-series-96.png" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }

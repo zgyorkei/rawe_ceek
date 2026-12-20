@@ -1,8 +1,10 @@
 // RW.NOTIFY: the notification sender on a fake clock and a fake push. The user, 2026-11-26: "upcoming week schedule on
 // monday morning 9am), reminder before the session (1 day, 1 hour), results of a finished session"; each sent once.
 import { createECDH, randomBytes } from 'node:crypto';
+import fs from 'node:fs';
 import type { Server } from 'node:http';
 import type { AddressInfo } from 'node:net';
+import path from 'node:path';
 import express from 'express';
 import { generateVapidKeys, memorySubscriptions } from 'pwa-kit/push/server';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
@@ -441,5 +443,24 @@ describe('the endpoint', () => {
   it('says what the environment lacks, by name', () => {
     const d = depsFromEnvironment({});
     expect('missing' in d && d.missing.join(' ')).toMatch(/VAPID_PRIVATE_KEY.*FIREBASE_SERVICE_ACCOUNT/);
+  });
+});
+
+// RW.SCHEDULE.VERCEL-LIMIT: Vercel allows a team 5,000 scheduled runs a billing period (https://vercel.com/docs/schedules/limits,
+// read 2026-12-18); two 15-minute schedules on one team (2 x 2,976 in 31 days) went over it. SmakMal declares the one schedule
+// and calls this route, so this app declares none: a second one here would bring the overrun back.
+describe('the one schedule (RW.SCHEDULE.VERCEL-LIMIT)', () => {
+  const root = path.join(import.meta.dirname, '..');
+  it('vercel.json declares no schedule here: SmakMal\'s one schedule calls POST /api/notify/run', () => {
+    const vercel = JSON.parse(fs.readFileSync(path.join(root, 'vercel.json'), 'utf8')) as { schedules?: unknown; crons?: unknown };
+    expect(vercel.schedules).toBeUndefined();
+    expect(vercel.crons).toBeUndefined();
+    expect(NOTIFY_ROUTE).toBe('/api/notify/run');
+  });
+
+  it('.env.example says whose schedule calls it and which secret to share', () => {
+    const example = fs.readFileSync(path.join(root, '.env.example'), 'utf8').replace(/\r\n/g, '\n');
+    expect(example).toContain('RAWE_CEEK_CRON_SECRET');
+    expect(example).toContain('\nCRON_SECRET=\n');
   });
 });

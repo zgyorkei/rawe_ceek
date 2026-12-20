@@ -7,18 +7,20 @@ with the orchestrator, `aao docs find <words>`, then `aao docs get <id>#<section
 
 ## Live documents
 
-- [README.md](../README.md) (5.1k): Rawe Ceek is a racing calendar PWA for Formula 1, Formula 2, Formula 3, F1 Academy, the FIA WEC and Formula E, for private use.
+- [README.md](../README.md) (6.2k): Rawe Ceek is a racing calendar PWA for Formula 1, Formula 2, Formula 3, F1 Academy, the FIA WEC and Formula E, for private use.
   - [Every day](../README.md#every-day) 140
   - [The data](../README.md#the-data) 480
-  - [The sync](../README.md#the-sync) 1.6k
+  - [The sync](../README.md#the-sync) 1.7k
   - [Your settings: export and import (RW.BACKUP)](../README.md#your-settings-export-and-import-rwbackup) 250
+  - [The icon (RW.ICON.MAKE)](../README.md#the-icon-rwiconmake) 350
   - [The kits](../README.md#the-kits) 540
-  - [The first setup, once (your steps)](../README.md#the-first-setup-once-your-steps) 1.4k
+  - [The first setup, once (your steps)](../README.md#the-first-setup-once-your-steps) 2k
   - [The rules this app keeps](../README.md#the-rules-this-app-keeps) 200
-- [docs/DECISIONS.md](DECISIONS.md) (700): The user's decisions on rawe_ceek, each with the user's own words verbatim, the decision in one line, where it applies and its status.
+- [docs/DECISIONS.md](DECISIONS.md) (930): The user's decisions on rawe_ceek, each with the user's own words verbatim, the decision in one line, where it applies and its status.
   - [D-RAWECE-0001: RW.CAL-SYNC: each series in the user's own calendar, in one click, kept in step](DECISIONS.md#d-rawece-0001-rwcal-sync-each-series-in-the-users-own-calendar-in-one-click-kept-in-step) 130
   - [D-RAWECE-0002: Hungaroring: the corner is the last one onto the start/finish straight](DECISIONS.md#d-rawece-0002-hungaroring-the-corner-is-the-last-one-onto-the-startfinish-straight) 130
-  - [D-RAWECE-0003: RW.CAL-SYNC.GOOGLE-API: the sessions written into the user's Google Calendar through its API](DECISIONS.md#d-rawece-0003-rwcal-syncgoogle-api-the-sessions-written-into-the-users-google-calendar-through-its-api) 220
+  - [D-RAWECE-0003: RW.SCHEDULE.VERCEL-LIMIT: one schedule calls both apps' job routes](DECISIONS.md#d-rawece-0003-rwschedulevercel-limit-one-schedule-calls-both-apps-job-routes) 230
+  - [D-RAWECE-0004: RW.CAL-SYNC.GOOGLE-API: the sessions written into the user's Google Calendar through its API](DECISIONS.md#d-rawece-0004-rwcal-syncgoogle-api-the-sessions-written-into-the-users-google-calendar-through-its-api) 220
   - [Left out](DECISIONS.md#left-out) 40
 - [docs/GOOGLE-CALENDAR-SETUP.md](GOOGLE-CALENDAR-SETUP.md) (3.9k): Rawe Ceek, item RW.CAL-SYNC.GOOGLE-API, written 17 Dec 2026.
   - [What this sets up](GOOGLE-CALENDAR-SETUP.md#what-this-sets-up) 450
@@ -35,8 +37,9 @@ with the orchestrator, `aao docs find <words>`, then `aao docs get <id>#<section
   - [How to turn it off](GOOGLE-CALENDAR-SETUP.md#how-to-turn-it-off) 160
   - [The fallback: External, In production](GOOGLE-CALENDAR-SETUP.md#the-fallback-external-in-production) 220
   - [For reference](GOOGLE-CALENDAR-SETUP.md#for-reference) 190
-- [docs/RW.VIEWS.md](RW.VIEWS.md) (2.2k): What item RW.VIEWS built on item/RW.VIEWS (base 99b7516, item/RW.ART.FINAL), in the look the user picked on RW.DESIGN:
+- [docs/RW.VIEWS.md](RW.VIEWS.md) (2.8k): What item RW.VIEWS built on item/RW.VIEWS (base 99b7516, item/RW.ART.FINAL), in the look the user picked on RW.DESIGN:
   - [What is there](RW.VIEWS.md#what-is-there) 990
+  - [The photo credit (RW.VIEWS.PHOTO-CREDITS.MAKE)](RW.VIEWS.md#the-photo-credit-rwviewsphoto-creditsmake) 660
   - [Q's follow-up on RW.DESIGN](RW.VIEWS.md#qs-follow-up-on-rwdesign) 230
   - [Looking at it without Firebase](RW.VIEWS.md#looking-at-it-without-firebase) 110
   - [Gates](RW.VIEWS.md#gates) 70

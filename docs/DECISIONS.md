@@ -25,7 +25,15 @@ Each entry holds the user's words verbatim (a quote is the user's own, never an 
 - Applies to: docs/RW.VIEWS.md, Gaps, for follow-up items (item 2); src/art/circuits.json; scripts/circuit-art.mjs
 - Status: live
 
-## D-RAWECE-0003: RW.CAL-SYNC.GOOGLE-API: the sessions written into the user's Google Calendar through its API
+## D-RAWECE-0003: RW.SCHEDULE.VERCEL-LIMIT: one schedule calls both apps' job routes
+
+- Date: 2026-12-12
+- The user: "Vercel's limit of 5,000 scheduled runs per period. Rawe Ceek and SmakMal each make about 2,900, so on one free team, notifications stop late in each period. I recommend one schedule calling both apps - ok"
+- Decision: One 15-minute schedule, declared in SmakMal's vercel.json (route /api/schedule/run), runs SmakMal's reminders and calls Rawe Ceek's POST /api/notify/run with a shared secret kept in environment variables (RAWE_CEEK_URL, RAWE_CEEK_CRON_SECRET in SmakMal's Vercel project, the same value as CRON_SECRET here). Rawe Ceek's vercel.json declares no schedule. 2,976 runs a 31-day period against Vercel's 5,000 (https://vercel.com/docs/schedules/limits, updated 2026-12-16).
+- Applies to: README.md, section "2. The Vercel project"; vercel.json; lib/notify/route.ts; test/notify.test.ts
+- Status: live
+
+## D-RAWECE-0004: RW.CAL-SYNC.GOOGLE-API: the sessions written into the user's Google Calendar through its API
 
 - Date: 2026-12-12
 - The user: "raweceek proposal: Write the events into the user's Google Calendar through the Google Calendar API - okay"

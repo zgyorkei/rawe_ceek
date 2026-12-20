@@ -98,8 +98,10 @@ A leased service's routes answer only on the machine holding the lease. The page
 **The tray (RW.TRAY.FETCH-NOW).** On the PC that runs the sync, the app's tray menu has **Fetch now** (the same run as the This PC button, greyed while a run is under way) and below it the last fetch on a greyed line; a balloon says how the run ended (the documents written, the errors to read on This PC, or why it failed), and the icon's tooltip shows a run under way. The menu is desktop-kit's tray (its README, "A service's own entries on the tray menu"), from the desktop-kit that runs the service; desktop-kit 0.1.0, vendored here, has no tray, and with it the menu stays as it was. The tray shows the app once it is named on the PC, with the app id from `chrome://apps`, in desktop-kit's folder:
 
 ```powershell
-node bin/desktop-kit-service.mjs tray app rawe-ceek <chrome app id> --name "Rawe Ceek"
+node bin/desktop-kit-service.mjs tray app rawe-ceek <chrome app id> --name "Rawe Ceek" --icon <this repository>\public\favicon.ico
 ```
+
+`--icon` gives the tray the app's own icon (`public/favicon.ico`, the same drawing as the Chrome app); without it desktop-kit draws a tile with the name's first letter. Run the line again on a PC that has the tray without `--icon`.
 
 ### Your Google Calendar (RW.CAL-SYNC.GOOGLE-API)
 
@@ -117,6 +119,10 @@ Beside the iCalendar feed, which stays as it is, the sync can write the sessions
 ## Your settings: export and import (RW.BACKUP)
 
 The About page's **Your settings** saves the user's own settings as one JSON file, and reads one back: this device's choices (the series shown, the WEC class, Hide winners, the view, the menu, the theme, the calendar app) and, while signed in, the notification settings. The file (`rawe-ceek-settings-<day>.json`) is `{ "format": "rawe-ceek-settings", "version": 1, "exportedAt", "device": { "prefs", "calApp" }, "notifications"? }`: settings only, never a key, token, push subscription or credential. Import shows what it would change and applies it on Apply; a file of another format, a newer version, an unknown key or a value the app cannot use is refused whole, with the reason (`src/lib/backup.ts`). The notification settings' **Name the winners** (`resultNames`) came after the format was set: a version 1 file may leave it out, and is then read with it off, which the list of changes shows. On a PC Chrome asks where to save; a phone downloads the file.
+
+## The icon (RW.ICON.MAKE)
+
+The icon is the calendar on `#1f2a24`, drawn once as vector: `public/icon.svg` (rounded), `public/icon-maskable.svg` (full bleed, the motif inside the safe zone) and `public/icon-series.svg` (the Series shortcut). The user's pick on 17 Dec 2026 was to keep this drawing, so nothing redraws it. Windows, Android and the iPhone need PNGs, so `npm run icons` (`scripts/icons.mjs`, with `@resvg/resvg-js`) renders them into `public/`: `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, `apple-touch-icon.png` (180 x 180, no alpha channel), `favicon-32.png`, `favicon.ico` (16, 32 and 48 px) and `icon-series-96.png`. Run it after a change to an SVG and commit the PNGs: Vercel serves `public/` as it is. `pwa.config.ts` lists them in the manifest (the PNGs, then the SVG), `index.html` links the ICO, the SVG and the touch icon, and `vercel.json` lets each icon path through ahead of the rewrite that answers `index.html` for every other path. The installed Chrome app takes its icon from the manifest, so after a deploy, uninstall the app and install it again (or refresh the shortcut) to see a new icon; the tray (desktop-kit's service, outside this repository) is given `public/favicon.ico` with `--icon` (see The sync). There is no Electron shell, `.desktop` file or other `.ico` in this repository. `test/icons.test.ts` checks the files, the manifest, the links and the rewrites.
 
 ## The kits
 
@@ -140,7 +146,7 @@ It builds and packs the sibling checkouts `..\desktop-kit` and `..\pwa-kit` (`--
 
 ## The first setup, once (your steps)
 
-Nothing below is done by the code: you create the projects and set the variables. RW.LIVE waits for these.
+Nothing below is done by the code: you create the projects and set the variables. For the live site they are done (17 Dec 2026): the Vercel project is `rawe-ceek`, the Firebase project `rawe-ceek-8e9f3`; the steps stay here for a second install.
 
 ### 1. The Firebase project
 
@@ -155,7 +161,14 @@ Nothing below is done by the code: you create the projects and set the variables
 
 1. In Vercel, **Add New** > Project, and import this repository (GitHub, `origin`). The framework is Vite; `vercel.json` sends `/api/*` to `api/index.ts` and every other path to the page.
 2. **Settings** > Environment Variables: the same `VITE_FIREBASE_*` values as in `.env`, and each server key the app adds (`EXAMPLE_API_KEY` is the template's example; RW.NOTIFY replaces it) for Production and Preview. A server key is read at run time by `lib/api.ts`: it is never a `VITE_` variable, never in `src/` and never in the page.
-3. Deploy. The site's address (such as `https://rawe-ceek.vercel.app`) is the app's address from now on.
+3. Deploy. The site's address is the app's address from now on: `https://raweceek.gykovacszoltan.hu` (the domain added in the project's Settings > Domains), and `https://rawe-ceek.vercel.app`, which Vercel keeps answering.
+
+**What calls the notification sender: SmakMal's one schedule** (RW.SCHEDULE.VERCEL-LIMIT, the user's pick of 12 Dec 2026: "one schedule calling both apps"). The sender is `POST /api/notify/run` with `Authorization: Bearer <CRON_SECRET>` (`lib/notify/route.ts`), and this app's `vercel.json` declares **no schedule** (a spec in `test/notify.test.ts` keeps it so). Why: Vercel gives a team 5,000 scheduled runs a billing period, scheduled and manual runs both count, and it skips every run past the cap ([Schedules limits](https://vercel.com/docs/schedules/limits), page updated 2026-12-16, read 2026-12-18). A 15-minute schedule is 96 runs a day: 2,976 in a 31-day period (2,880 in 30 days, 2,688 in 28). Rawe Ceek's and SmakMal's together are 5,952 on one team, so notifications would stop about the 26th of a 31-day period. SmakMal's one schedule runs its own reminders and then calls this route, so the pair costs **2,976 runs a period, 60 % of the cap**, with 2,024 left for manual runs.
+
+- Set it in **SmakMal's** Vercel project (Settings > Environment Variables, Production), then redeploy SmakMal: `RAWE_CEEK_URL` (this site's https address, such as `https://rawe-ceek.vercel.app`, no path) and `RAWE_CEEK_CRON_SECRET` (the same value as `CRON_SECRET` here, at least 16 random characters). Neither value is written in either repository.
+- The times are kept: the schedule still runs every 15 minutes, so the Monday 09:00 week and the reminders a day and an hour before a session come as before, as does the result message (on Hobby each call starts up to 15 minutes after its slot). Each message is sent once, as the sender records what went.
+- Until SmakMal's two variables are set and it is redeployed, no notification of this app goes out, since this app no longer calls itself: SmakMal's answer names what is missing (`RAWE_CEEK_URL` or `RAWE_CEEK_CRON_SECRET`) in its run log.
+- Neither repository records which Vercel team a project is on (the `.vercel` folder is git-ignored). Look at **Settings** > **General** of each project in Vercel: on two teams the caps are separate, but the one schedule costs nothing extra there either.
 
 ### 3. Google sign-in: the authorized domains and the OAuth client
 
@@ -192,6 +205,7 @@ desktop-kit's README, "The local service", sets the service itself up once per m
 ```powershell
 node bin/desktop-kit-service.mjs services add C:\git_personal\rawe_ceek\service\rawe-ceek-daily.mjs
 node bin/desktop-kit-service.mjs services add C:\git_personal\rawe_ceek\service\rawe-ceek-local.mjs
+node bin/desktop-kit-service.mjs origins add https://raweceek.gykovacszoltan.hu
 node bin/desktop-kit-service.mjs origins add https://rawe-ceek.vercel.app
 node bin/desktop-kit-service.mjs services on rawe-ceek-daily
 node bin/desktop-kit-service.mjs services on rawe-ceek-local

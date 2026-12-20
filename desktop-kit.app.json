@@ -9,7 +9,7 @@
     { "module": "service/rawe-ceek-daily.mjs", "leased": true },
     { "module": "service/rawe-ceek-local.mjs" }
   ],
-  "origins": ["https://rawe-ceek.vercel.app"],
+  "origins": ["https://raweceek.gykovacszoltan.hu", "https://rawe-ceek.vercel.app"],
   "variables": [
     { "name": "RAWE_CEEK_FIREBASE_KEY_FILE", "kind": "keyfile", "note": "the data sync's key file: the lease key's copy in the profile" },
     { "name": "RAWE_CEEK_FIRESTORE_DATABASE", "kind": "plain", "optional": true, "note": "only when the data is not in the (default) database" },

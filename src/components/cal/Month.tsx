@@ -2,7 +2,9 @@ import { useMemo } from 'react';
 import { daySessions, type DayItem } from '../../lib/calendar';
 import { SERIES } from '../../lib/series';
 import { fmtLongDay, monthGrid, monthOf } from '../../lib/time';
+import { artOf } from '../../lib/circuitArt';
 import { Flag, Place, SessionRow, TrackBg, seriesStyle, useCal } from './Bits';
+import { PhotoCredit } from './PhotoCredit';
 
 // The month (RW.RESEARCH 2.4 and the user's pick A on RW.DESIGN): on a wide window full day cells, each race day with
 // the flag, the city and the country on one row, the race name under it, the track outline and the faded corner
@@ -33,14 +35,17 @@ function DayContent({ day, items, card = false }: { day: string; items: DayItem[
   const max = card ? rows.length : CELL_MAX;
   const shown = rows.slice(0, rows.length > max ? max - 1 : max);
   const label = `${fmtLongDay(day)}, ${lead.round.name}, ${lead.round.city}, ${lead.round.country}: open the program and the weather`;
+  // The picture's credit: the small info mark beside the day number (a sibling of the day's button: a button cannot hold one).
+  const credit = artOf(lead.round)?.picture != null;
   return (
     <>
       <TrackBg round={lead.round} series={lead.series} />
-      <button type="button" className="hd" onClick={() => openDay(day)} aria-label={label}>
+      <button type="button" className={`hd${credit ? ' cr' : ''}`} onClick={() => openDay(day)} aria-label={label}>
         <Flag code={lead.round.countryCode} />
         <Place round={lead.round} />
         <span className="dn">{card ? fmtLongDay(day) : Number(day.slice(8, 10))}</span>
       </button>
+      {credit && <PhotoCredit round={lead.round} variant="mark" />}
       <span className="rn">{lead.round.name}</span>
       {others.length > 0 && (
         <span className="rn2">
