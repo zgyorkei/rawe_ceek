@@ -7,8 +7,7 @@
 
 import { findCircuit } from '../circuits.mjs';
 import { ShapeError } from '../http.mjs';
-import { namelessRow } from '../source.mjs';
-import { num, roundSpan, sessionId, statusAt, textOf } from '../source.mjs';
+import { namelessRow, namelessStanding, num, roundSpan, sessionId, statusAt, textOf } from '../source.mjs';
 import { offsetToUtc } from '../time.mjs';
 
 /** @typedef {import('../source.mjs').Round} Round */
@@ -289,7 +288,9 @@ function resultRow(v, at, src, where, warn) {
  * the circuit key come from our circuit table (by the page's slug, its location, the circuit's name), else from the
  * page's own IANA zone without a key. A start at midnight is the sites' placeholder for a time not yet set.
  * @param {string} html
- * @param {{ site: FiaSite, round: number, url: string, now: Date, season?: number, warn?: (message: string) => void }} o
+ * @param {{ site: FiaSite, round: number, url: string, now: Date, season?: number, warn?: (message: string) => void, warnSession?: string }} o
+ *   `warnSession`: the one session whose nameless rows are said (results() reads the whole page for one session, so
+ *   every other session's rows are left to the calendar run: one warning per row, not one per session fetch)
  * @returns {RoundPage}
  */
 export function parseRoundPage(html, o) {
@@ -329,8 +330,9 @@ export function parseRoundPage(html, o) {
     const startUtc = utcOf(start, offset, at, src);
     const endUtc = end ? utcOf(localTime(end, `${at}.endTime`, src), offset, at, src) : null;
     const id = sessionId(o.round, slugs[n]);
+    const warn = o.warnSession === undefined || o.warnSession === id ? o.warn : undefined;
     const rows = Array.isArray(k.s.results)
-      ? k.s.results.flatMap((r, j) => resultRow(r, `${at}.results[${j}]`, src, `round ${o.round}, session ${id}, row ${j + 1}`, o.warn) ?? [])
+      ? k.s.results.flatMap((r, j) => resultRow(r, `${at}.results[${j}]`, src, `round ${o.round}, session ${id}, row ${j + 1}`, warn) ?? [])
       : [];
     if (rows.length > 0) results.set(id, rows);
     return {
@@ -426,11 +428,12 @@ export async function readRoundList(site, season, deps) {
  * A standings table (/en/standings/{year}/drivers or /teams) as a StandingsDoc, or null while no round has points.
  * The first head row names the rounds, each over as many columns as it has races (grid-column:span n); each body row
  * is the position and name, a cell per race ("-" for one not run) and the total. `afterRound` is the last round any
- * row has a value in.
- * @param {string} html @param {StandingsKind} kind @param {string} [src]
+ * row has a value in. A row with no name is kept or left out by namelessStanding (RW.SYNC.NO-NAME-PARSERS).
+ * @param {string} html @param {StandingsKind} kind @param {string} [src] @param {(message: string) => void} [warn] where a row
+ *   kept or left out for want of a name is said
  * @returns {StandingsDoc | null}
  */
-export function parseStandingsTable(html, kind, src = 'f2/f3') {
+export function parseStandingsTable(html, kind, src = 'f2/f3', warn) {
   const table = /<table\b[\s\S]*?<\/table>/i.exec(html)?.[0];
   if (!table) throw new ShapeError(src, `no ${kind} standings table in the page`);
   const head = /<thead\b[\s\S]*?<\/thead>/i.exec(table)?.[0] ?? '';
@@ -449,21 +452,24 @@ export function parseStandingsTable(html, kind, src = 'f2/f3') {
   let afterRound = 0;
   /** @type {StandingsDoc['rows']} */
   const rows = [];
+  let seen = 0; // the table's rows read so far, those left out too: the row a warning names
   for (const tr of body.matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/gi)) {
     const cells = [...tr[1].matchAll(/<(th|td)\b[^>]*>([\s\S]*?)<\/\1>/gi)].map((c) => textOf(c[2]));
     if (cells.length === 0) continue;
-    const at = `${kind} standings row ${rows.length + 1}`;
+    seen += 1;
+    const at = `${kind} standings row ${seen}`;
     if (cells.length !== columns + 2) throw new ShapeError(src, `${at} has ${cells.length} cells, the head ${columns + 2}`);
     const label = /^(\d+)?\s*(.*)$/.exec(cells[0]);
-    const name = label?.[2].trim() ?? '';
     const points = num(cells[cells.length - 1]);
-    if (!name || points === null) throw new ShapeError(src, `${at} has no name or no points`);
+    const name = label?.[2].trim() || namelessStanding(kind, points, at, warn);
+    if (name === null) continue;
+    if (points === null) throw new ShapeError(src, `${at} has no name or no points`);
     let col = 1;
     spans.forEach((span, r) => {
       if (cells.slice(col, col + span).some((v) => v !== '' && v !== '-')) afterRound = Math.max(afterRound, r + 1);
       col += span;
     });
-    rows.push({ position: num(label?.[1]) ?? rows.length + 1, name, points });
+    rows.push({ position: num(label?.[1]) ?? seen, name, points });
   }
   if (rows.length === 0 || afterRound === 0) return null;
   return { kind, afterRound, rows };
@@ -521,7 +527,7 @@ export function fiaSource(site) {
       const html = await readPage(url, deps, src);
       if (html === null) return null;
       const now = deps.now();
-      const rows = parseRoundPage(html, { site, season, round: round.round, url, now, warn: deps.warn }).results.get(session.id);
+      const rows = parseRoundPage(html, { site, season, round: round.round, url, now, warn: deps.warn, warnSession: session.id }).results.get(session.id);
       if (!rows || rows.length === 0) return null;
       return { state: 'provisional', fetchedAt: now.toISOString(), rows, source: { name: site.name, url } };
     },
@@ -530,7 +536,7 @@ export function fiaSource(site) {
       /** @param {StandingsKind} kind */
       const read = async (kind) => {
         const html = await readPage(standingsUrl(site, season, kind), deps, src);
-        return html === null ? null : parseStandingsTable(html, kind, src);
+        return html === null ? null : parseStandingsTable(html, kind, src, deps.warn);
       };
       const drivers = await read('drivers');
       const teams = await read('teams');

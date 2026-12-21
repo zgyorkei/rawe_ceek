@@ -412,6 +412,63 @@ describe('Formula E standings', () => {
     expect(teams?.rows[3]).toEqual({ position: 4, name: 'ANDRETTI FORMULA E', points: 229 });
   });
 
+  // RW.SYNC.NO-NAME-PARSERS: a standings row with no name is kept while it has points, else left out; the table is still written
+  /** The row of `who` (the text of its name link) with its name cell and/or its points cell emptied. */
+  function blanked(html: string, who: string, cut: { name?: boolean; points?: boolean }): string {
+    const at = html.indexOf(`>${who}</a>`);
+    expect(at).toBeGreaterThan(0);
+    let out = html;
+    // the points cell comes after the name cell: cut it first, so `at` still points into the name cell
+    if (cut.points) {
+      const rowEnd = out.indexOf('</tr>', at);
+      const cell = out.lastIndexOf('<td>', rowEnd);
+      out = `${out.slice(0, cell)}<td></td>${out.slice(rowEnd)}`;
+    }
+    if (cut.name) {
+      const start = out.lastIndexOf('<td', at);
+      out = `${out.slice(0, start)}<td></td>${out.slice(out.indexOf('</td>', at) + '</td>'.length)}`;
+    }
+    return out;
+  }
+
+  it('keeps a driver with no name as "Unknown driver" while he has points, else leaves him out: the table and the warnings', () => {
+    const html = fixture('standings-drivers.html');
+    const base = parseStandings(html, 'drivers')!;
+    const edited = blanked(blanked(html, 'Jake Dennis', { name: true }), 'Mitch Evans', { name: true, points: true });
+    const warnings: string[] = [];
+    const doc = parseStandings(edited, 'drivers', (m) => warnings.push(m));
+    expect(doc?.afterRound).toBe(base.afterRound);
+    expect(doc?.rows).toHaveLength(base.rows.length - 1);
+    expect(doc?.rows[0]).toEqual(base.rows[0]);
+    expect(doc?.rows[1]).toEqual({ position: 2, name: 'Unknown driver', team: 'ANDRETTI FORMULA E', points: 164 });
+    expect(doc?.rows[2]).toEqual(base.rows[3]);
+    expect(warnings).toEqual([
+      'drivers standings row 2 has no driver name: kept as "Unknown driver"',
+      'drivers standings row 3 has no driver name or points: left out',
+    ]);
+  });
+
+  it('keeps a team with no name as "Unknown team" while it has points', async () => {
+    const html = fixture('standings-teams.html');
+    const base = parseStandings(html, 'teams')!;
+    const warnings: string[] = [];
+    const deps = { ...fake({ [TEAMS]: { status: 200, text: blanked(html, 'JAGUAR TCS RACING', { name: true }) } }).deps, warn: (m: string) => warnings.push(m) };
+    const { teams } = await source.standings(2027, deps);
+    expect(teams?.rows[0]).toEqual({ position: 1, name: 'Unknown team', points: 288 });
+    expect(teams?.rows.slice(1)).toEqual(base.rows.slice(1));
+    expect(warnings).toEqual(['teams standings row 1 has no team name: kept as "Unknown team"']);
+  });
+
+  it('answers null when every row has no name and no points, and throws a ShapeError for a named row with no points', () => {
+    const html = fixture('standings-drivers.html');
+    const base = parseStandings(html, 'drivers')!;
+    const warnings: string[] = [];
+    const bare = base.rows.reduce((h, r) => blanked(h, r.name, { name: true, points: true }), html);
+    expect(parseStandings(bare, 'drivers', (m) => warnings.push(m))).toBeNull();
+    expect(warnings).toHaveLength(base.rows.length);
+    expect(() => parseStandings(blanked(html, 'Jake Dennis', { points: true }), 'drivers')).toThrow(ShapeError);
+  });
+
   it('answers nulls for the season before a race has run: the pages have no table', async () => {
     const { deps } = fake({ [DRIVERS]: page('empty-drivers.html'), [TEAMS]: page('empty-teams.html') });
     expect(await source.standings(2027, deps)).toEqual({ drivers: null, teams: null });

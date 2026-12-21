@@ -28,7 +28,8 @@ export function registerApiRoutes(app: Express, env: NodeJS.ProcessEnv = process
       res.status(503).json({ error: 'EXAMPLE_API_KEY is not set where the API runs' });
       return;
     }
-    const text = typeof req.body?.text === 'string' ? req.body.text : '';
+    const body: unknown = req.body;
+    const text = typeof body === 'object' && body !== null && 'text' in body && typeof body.text === 'string' ? body.text : '';
     // call the outside service here with `key`; never send the key back or log it
     res.json({ length: text.length });
   });

@@ -64,9 +64,14 @@ Both need a decision from the user (a sign-in he makes himself); neither is buil
 
 - One event per session, `UID:<series>-<season>-<session id>@rawe-ceek`. The UID never holds the time, so a moved
   session is the same event at a new time, never a second one.
-- `SEQUENCE` and `LAST-MODIFIED` come from the season's last write by the PC's sync (`round.source.fetchedAt`; the sync
-  writes a season only when its content changes). They only ever rise. `DTSTAMP` is the moment the feed was made
-  (RFC 5545 3.8.7.2, for a calendar with a METHOD).
+- `SEQUENCE` is a stable hash of the event's own lines (its time, name, place, description, status and link), so it
+  changes only when that event changes, never when another round of the season does. It is a hash, not a counter: it
+  tells a calendar "this event changed", and does not only rise. `LAST-MODIFIED` comes from the season's last write by
+  the PC's sync (`round.source.fetchedAt`; the sync writes a season only when its content changes), so it follows the
+  season, not the one event. `DTSTAMP` is the moment the feed was made (RFC 5545 3.8.7.2, for a calendar with a METHOD).
+- A session whose date cannot be read (a `startUtc` or `localDate` that is no date) is left out of the feed and logged
+  with its series, season, round and session; the other sessions are served. Only when every session of the feed is
+  left out for that reason is it an error (503), as an empty feed would look like a deleted calendar.
 - Times in UTC (`DTSTART:20261206T130000Z`), so every calendar shows its owner's zone; the track's own time and zone are
   in the description ("Track time: Sun 6 Dec, 17:00 (Asia/Dubai)"). The end is the source's end, or a length by kind
   (a WEC race from its name: "8 Hours of Bahrain").
@@ -91,7 +96,8 @@ Both need a decision from the user (a sign-in he makes himself); neither is buil
   0-9 - _. Without it every feed answers 404.
 - `PUBLIC_ORIGIN`, optional, server: the site's address for each event's link back to its day.
 - `VITE_PUBLIC_ORIGIN`, optional, page: only for the page run from this PC (127.0.0.1, the dev server the desktop app
-  opens by default), since Google cannot fetch a feed from this PC. The deployed site needs nothing.
+  opens by default, or a LAN address: 192.168.x, 10.x, 172.16 to 172.31), since Google cannot fetch a feed from this PC.
+  The deployed site needs nothing.
 
 ## 6. Desktop app, Chrome app and phone
 

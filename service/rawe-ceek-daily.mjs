@@ -128,8 +128,13 @@ export function syncRunner(o) {
       o.log?.warn(`the ${kind} run failed: ${publicMessage(e)}`);
     }
     const errors = [...reports.flatMap((r) => r.errors), ...failures].map((e) => ({ ...e, message: publicMessage(e.message) }));
-    // What a source kept or left out and said so (a result row with no driver name): listed, not counted as errors
-    const warnings = reports.flatMap((r) => r.warnings ?? []).map((e) => ({ ...e, message: publicMessage(e.message) }));
+    // What a source kept or left out and said so (a result row with no driver name): listed, not counted as errors; a row
+    // the calendar step and the results step both said is listed once per run (RW.SYNC.NO-NAME-PARSERS)
+    const seen = new Set();
+    const warnings = reports
+      .flatMap((r) => r.warnings ?? [])
+      .map((e) => ({ ...e, message: publicMessage(e.message) }))
+      .filter((e) => !seen.has(`${e.series}|${e.message}`) && seen.add(`${e.series}|${e.message}`));
     const written = reports.reduce((n, r) => n + r.written.length, 0);
     if (kind === 'results' && written === 0 && errors.length === 0 && warnings.length === 0) return null;
     /** @type {RunRecord} */

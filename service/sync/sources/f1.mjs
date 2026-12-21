@@ -6,7 +6,7 @@
 
 import { findCircuit } from '../circuits.mjs';
 import { ShapeError, okText } from '../http.mjs';
-import { num, roundSpan, sessionId, statusAt } from '../source.mjs';
+import { namelessRow, namelessStanding, num, roundSpan, sessionId, statusAt } from '../source.mjs';
 import { addMinutes, localDateOf, localToUtc, toUtc } from '../time.mjs';
 
 /** @typedef {import('../source.mjs').Round} Round */
@@ -250,8 +250,10 @@ const resultKindOf = (kind) => (kind === 'race' || kind === 'sprint' || kind ===
 /**
  * One Jolpica classification (race, sprint or qualifying) as a ResultDoc, or null while Jolpica has none (an empty
  * Races list). `round`, when given, must be the round the answer is about. The state is always provisional: the sync
- * decides when a result is final.
- * @param {unknown} json @param {ResultKind} kind @param {{ url: string, fetchedAt: string, round?: number }} o
+ * decides when a result is final. A driver with no name is kept or left out by namelessRow (RW.SYNC.NO-NAME-PARSERS).
+ * @param {unknown} json @param {ResultKind} kind
+ * @param {{ url: string, fetchedAt: string, round?: number, warn?: (message: string) => void }} o `warn` is where a row kept
+ *   or left out for want of a driver name is said
  * @returns {ResultDoc | null}
  */
 export function parseResults(json, kind, o) {
@@ -265,21 +267,28 @@ export function parseResults(json, kind, o) {
   const key = RESULTS[kind].list;
   const entries = list(race[key], `${at}.${key}`);
   if (entries.length === 0) return null;
-  const rows = entries.map((v, i) => resultRow(v, kind, `${at}.${key}[${i}]`));
+  const n = String(race.round);
+  const rows = entries.flatMap((v, i) => resultRow(v, kind, `${at}.${key}[${i}]`, `round ${n}, session r${n}-${kind}, row ${i + 1}`, o.warn) ?? []);
+  if (rows.length === 0) return null;
   return { state: 'provisional', fetchedAt: o.fetchedAt, rows, source: { name: NAME, url: o.url } };
 }
 
-/** @param {unknown} v @param {ResultKind} kind @param {string} at @returns {ResultRow} */
-function resultRow(v, kind, at) {
+/**
+ * @param {unknown} v @param {ResultKind} kind @param {string} at @param {string} where the round, session kind and row, for the warning
+ * @param {((message: string) => void) | undefined} warn
+ * @returns {ResultRow | null} null for a car with no driver name, position or car number (namelessRow)
+ */
+function resultRow(v, kind, at, where, warn) {
   const e = rec(v, at);
   const driver = rec(e.Driver, `${at}.Driver`);
   const team = text(rec(e.Constructor, `${at}.Constructor`).name, `${at}.Constructor.name`);
   const driverName = [optText(driver.givenName), optText(driver.familyName)].filter(Boolean).join(' ');
-  if (!driverName) throw new ShapeError(SRC, `${at}.Driver has no name`);
   const carNumber = optText(e.number);
   const driverCode = optText(driver.code);
+  /** @type {ResultRow} */
+  let row;
   if (kind === 'qualifying') {
-    return {
+    row = {
       position: num(e.position),
       ...(carNumber ? { carNumber } : {}),
       ...(driverCode ? { driverCode } : {}),
@@ -288,29 +297,34 @@ function resultRow(v, kind, at) {
       // the time of the last part the driver reached
       timeOrGap: optText(e.Q3) ?? optText(e.Q2) ?? optText(e.Q1) ?? '',
     };
+  } else {
+    // positionText is "R", "D", "W" and the like for an unclassified car: no position then
+    const position = e.positionText !== undefined ? num(e.positionText) : num(e.position);
+    const points = num(e.points);
+    const laps = num(e.laps);
+    row = {
+      position,
+      ...(carNumber ? { carNumber } : {}),
+      ...(driverCode ? { driverCode } : {}),
+      driverName,
+      team,
+      timeOrGap: optText(isRecord(e.Time) ? e.Time.time : null) ?? optText(e.status) ?? '',
+      ...(points !== null ? { points } : {}),
+      ...(laps !== null ? { laps } : {}),
+    };
   }
-  // positionText is "R", "D", "W" and the like for an unclassified car: no position then
-  const position = e.positionText !== undefined ? num(e.positionText) : num(e.position);
-  const points = num(e.points);
-  const laps = num(e.laps);
-  return {
-    position,
-    ...(carNumber ? { carNumber } : {}),
-    ...(driverCode ? { driverCode } : {}),
-    driverName,
-    team,
-    timeOrGap: optText(isRecord(e.Time) ? e.Time.time : null) ?? optText(e.status) ?? '',
-    ...(points !== null ? { points } : {}),
-    ...(laps !== null ? { laps } : {}),
-  };
+  return driverName ? row : namelessRow(row, where, warn);
 }
 
 /**
  * A Jolpica standings answer (driverstandings or constructorstandings) as a StandingsDoc, or null while the season has
- * none (an empty StandingsLists).
- * @param {unknown} json @param {StandingsKind} kind @returns {StandingsDoc | null}
+ * none (an empty StandingsLists). A row with no driver (or team) name is kept or left out by namelessStanding
+ * (RW.SYNC.NO-NAME-PARSERS).
+ * @param {unknown} json @param {StandingsKind} kind @param {(message: string) => void} [warn] where a row kept or left out
+ *   for want of a name is said
+ * @returns {StandingsDoc | null}
  */
-export function parseStandings(json, kind) {
+export function parseStandings(json, kind, warn) {
   const lists = list(rec(mrData(json).StandingsTable, 'MRData.StandingsTable').StandingsLists, 'MRData.StandingsTable.StandingsLists');
   if (lists.length === 0) return null;
   const at = 'MRData.StandingsTable.StandingsLists[0]';
@@ -320,24 +334,26 @@ export function parseStandings(json, kind) {
   const key = kind === 'drivers' ? 'DriverStandings' : 'ConstructorStandings';
   const entries = list(l[key], `${at}.${key}`);
   if (entries.length === 0) return null;
-  const rows = entries.map((v, i) => {
+  const rows = entries.flatMap((v, i) => {
     const p = `${at}.${key}[${i}]`;
+    const where = `${kind} standings row ${i + 1}`;
     const e = rec(v, p);
     const points = num(e.points);
+    const who = kind === 'teams' ? rec(e.Constructor, `${p}.Constructor`) : rec(e.Driver, `${p}.Driver`);
+    const given = kind === 'teams' ? optText(who.name) : [optText(who.givenName), optText(who.familyName)].filter(Boolean).join(' ');
+    const name = given || namelessStanding(kind, points, where, warn);
+    if (name === null) return [];
     if (points === null) throw new ShapeError(SRC, `${p}.points is not a number`);
     const position = num(e.position) ?? num(e.positionText) ?? i + 1;
-    if (kind === 'teams') return { position, name: text(rec(e.Constructor, `${p}.Constructor`).name, `${p}.Constructor.name`), points };
-    const driver = rec(e.Driver, `${p}.Driver`);
-    const name = [optText(driver.givenName), optText(driver.familyName)].filter(Boolean).join(' ');
-    if (!name) throw new ShapeError(SRC, `${p}.Driver has no name`);
+    if (kind === 'teams') return [{ position, name, points }];
     // the team the driver drove for last
     const teams = list(e.Constructors ?? [], `${p}.Constructors`);
     const last = teams.length > 0 ? optText(rec(teams[teams.length - 1], `${p}.Constructors[${teams.length - 1}]`).name) : null;
     // the wins, for the countback of the champion window (RW.CHAMPION)
     const wins = num(e.wins);
-    return { position, name, ...(last ? { team: last } : {}), points, ...(wins !== null ? { wins } : {}) };
+    return [{ position, name, ...(last ? { team: last } : {}), points, ...(wins !== null ? { wins } : {}) }];
   });
-  return { kind, afterRound, rows };
+  return rows.length === 0 ? null : { kind, afterRound, rows };
 }
 
 /**
@@ -379,7 +395,7 @@ async function readOpenF1(season, deps) {
 async function readStandings(season, kind, deps) {
   const url = standingsUrl(season, kind);
   const body = okText(await deps.get(url, JSON_ACCEPT), SRC);
-  return body === null ? null : parseStandings(parseJson(body, url), kind);
+  return body === null ? null : parseStandings(parseJson(body, url), kind, deps.warn);
 }
 
 /** @type {import('../source.mjs').Source} */
@@ -404,7 +420,7 @@ export const source = {
     const url = resultsUrl(season, round.round, kind);
     const body = okText(await deps.get(url, JSON_ACCEPT), SRC);
     if (body === null) return null;
-    return parseResults(parseJson(body, url), kind, { url, fetchedAt: deps.now().toISOString(), round: round.round });
+    return parseResults(parseJson(body, url), kind, { url, fetchedAt: deps.now().toISOString(), round: round.round, warn: deps.warn });
   },
 
   async standings(season, deps) {
