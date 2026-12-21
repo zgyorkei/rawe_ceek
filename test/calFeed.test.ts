@@ -381,7 +381,7 @@ describe('the endpoint', () => {
     const logged = vi.spyOn(console, 'error').mockImplementation(() => undefined);
     try {
       reader = () => (_series, year) => Promise.resolve(year === 2026 ? f1([session('r24-bad', 'practice', 'not a date'), session('r24-race', 'race', '2026-12-06T13:00:00Z')]) : null);
-      const r = await fetch(`${base}/api/cal/f1.ics`);
+      const r = await fetch(feed('f1.ics'));
       expect(r.status).toBe(200);
       expect(events(await r.text()).map((e) => e.UID)).toEqual(['f1-2026-r24-race@rawe-ceek']);
       expect(logged.mock.calls.some((c) => String(c[0]).includes('session r24-bad'))).toBe(true);
@@ -394,7 +394,7 @@ describe('the endpoint', () => {
     const logged = vi.spyOn(console, 'error').mockImplementation(() => undefined);
     try {
       reader = () => () => Promise.resolve(f1([session('r24-bad', 'race', 'not a date')]));
-      expect((await fetch(`${base}/api/cal/f1.ics`)).status).toBe(503);
+      expect((await fetch(feed('f1.ics'))).status).toBe(503);
     } finally {
       logged.mockRestore();
     }
