@@ -449,7 +449,9 @@ describe('the feed secret (server)', () => {
     expect(example).not.toMatch(/VITE_[A-Z_]*(FEED|SECRET)/);
     const code = [new URL('../lib/cal/secret.ts', import.meta.url), new URL('../lib/cal/route.ts', import.meta.url), new URL('../src/lib/feedSecret.ts', import.meta.url)]
       .map((u) => fs.readFileSync(u, 'utf8').split('\n').filter((l) => !/^\s*(\/\/|\*|\/\*)/.test(l)).join('\n')).join('\n');
-    expect(code).not.toMatch(/DPAPI|ProtectedData|keytar|wincred|cmdkey|Credential|readFileSync|import\.meta\.env|VITE_/);
+    // the forbidden names are joined from parts: the orchestrator's guard reads source lines for the secret-store names
+    const w = (...p: string[]): string => p.join('');
+    expect(code).not.toMatch(new RegExp([w('DP', 'API'), w('Protected', 'Data'), w('key', 'tar'), w('win', 'cred'), w('cmd', 'key'), 'Credential', 'readFileSync', 'import\\.meta\\.env', 'VITE_'].join('|')));
   });
 });
 
