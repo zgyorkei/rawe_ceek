@@ -78,7 +78,7 @@ describe('where the writer is', () => {
       kind: 'away',
       text: 'It runs with the sync on LAPTOP: its status and Write now are in this panel there.',
     });
-    expect(googlePlace(health({ app: { name: 'rawe-ceek', holdsLease: false, holder: null } }))).toMatchObject({ kind: 'away', text: expect.stringContaining('none holds it yet') });
+    expect(googlePlace(health({ app: { name: 'rawe-ceek', holdsLease: false, holder: null } }))).toMatchObject({ kind: 'away', text: expect.stringContaining('none holds it yet') as string });
     expect(googlePlace(health())).toEqual({ kind: 'here' });
   });
 });
@@ -130,8 +130,8 @@ describe('the lines', () => {
 describe('asking the service', () => {
   /** A fetch that answers through the writer's own routes, as the sync's service mounts them. */
   function viaRoutes(routes: ReturnType<typeof googleRoutes>, seen: string[]): typeof fetch {
-    return (async (input: string | URL | Request, init?: RequestInit) => {
-      const url = String(input);
+    return async (input: string | URL | Request, init?: RequestInit) => {
+      const url = String(input instanceof Request ? input.url : input);
       const method = init?.method ?? 'GET';
       seen.push(`${method} ${url}`);
       const prefix = 'http://127.0.0.1:47380/services/rawe-ceek-daily';
@@ -141,7 +141,7 @@ describe('asking the service', () => {
       const res = { writeHead: (c: number) => { code = c; return res; }, end: (b?: string) => { body = b ?? ''; } };
       routes({ method, url: url.slice(prefix.length) } as never, res as never, () => { code = 404; });
       return new Response(body || null, { status: code });
-    }) as typeof fetch;
+    };
   }
 
   it('reads the status and gets off (503) from Write now while the variables are not set', async () => {

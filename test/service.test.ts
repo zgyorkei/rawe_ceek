@@ -480,7 +480,7 @@ describe("the tray's Fetch now", () => {
       log: { info: (m: string) => logged.push(m), warn() {}, error() {} }, signal: signal(), dataDir: '.', daily() {},
       every: (ms: number, _fn: unknown, o?: { name?: string }) => every.push([ms, o?.name]),
     };
-    const http = service.start(ctx as never)!.http!;
+    const http = service.start(ctx as never).http;
     expect(every).toContainEqual([15 * 60_000, 'google-calendar']);
     // on or off, it says which at the start (off names the variables missing, never a value)
     expect(logged.some((m) => /^Google Calendar is (on|off)/.test(m))).toBe(true);
