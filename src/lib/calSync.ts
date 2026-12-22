@@ -1,10 +1,13 @@
 import { useSyncExternalStore } from 'react';
+import { feedSecretStore } from './feedSecret';
 import { SERIES_IDS, SERIES_NAMES, type SeriesId } from './ids';
 import { viteEnv } from './viteEnv';
 
 // RW.CAL-SYNC, the page's side: the one-click links that subscribe the user's own calendar to a series' feed (or to
 // all the series he shows), and the calendar app they open, picked once per device. The feeds are lib/cal/feed.ts;
-// how often each calendar app fetches them is docs/research/RW.CAL-SYNC.md.
+// how often each calendar app fetches them is docs/research/RW.CAL-SYNC.md. RW.CAL-SYNC.FEED-PRIVATE: the feed is behind
+// a secret link, so each link is built here, on this device, from the secret kept on it (src/lib/feedSecret.ts); the
+// secret is never in the page's code or sent to the site.
 
 export type CalApp = 'google' | 'apple' | 'outlook';
 
@@ -22,8 +25,8 @@ export const REFRESH_NOTE: Record<CalApp, string> = {
 };
 export const LATEST_NOTE = 'The calendar here and its notifications always have the latest time.';
 
-/** The feed's path: `/api/cal/f1.ics`, `/api/cal/wec.ics?wec=lmgt3`, `/api/cal/all.ics?series=f1,f2`. */
-export function feedPath(name: SeriesId | 'all', opts: { series?: readonly SeriesId[]; wecClass: 'hypercar' | 'lmgt3' }): string {
+/** The feed's path: `/api/cal/<secret>/f1.ics`, `/api/cal/<secret>/wec.ics?wec=lmgt3`, `/api/cal/<secret>/all.ics?series=f1,f2`. */
+export function feedPath(name: SeriesId | 'all', opts: { series?: readonly SeriesId[]; wecClass: 'hypercar' | 'lmgt3'; secret: string }): string {
   const q = new URLSearchParams();
   if (name === 'all') {
     const series = SERIES_IDS.filter((id) => (opts.series ?? SERIES_IDS).includes(id));
@@ -31,19 +34,29 @@ export function feedPath(name: SeriesId | 'all', opts: { series?: readonly Serie
   }
   if ((name === 'wec' || (name === 'all' && (opts.series ?? SERIES_IDS).includes('wec'))) && opts.wecClass === 'lmgt3') q.set('wec', 'lmgt3');
   const query = q.toString().replace(/%2C/g, ',');
-  return `/api/cal/${name}.ics${query ? `?${query}` : ''}`;
+  return `/api/cal/${opts.secret}/${name}.ics${query ? `?${query}` : ''}`;
 }
 
-const LOCAL = /^(localhost|127\.\d+\.\d+\.\d+|\[::1\])$/;
+/** The private ranges of a home or office network (RFC 1918): 10.x, 172.16 to 172.31, 192.168.x. */
+const LAN = /^(10\.\d{1,3}\.\d{1,3}\.\d{1,3}|192\.168\.\d{1,3}\.\d{1,3}|172\.(1[6-9]|2\d|3[01])\.\d{1,3}\.\d{1,3})$/;
+const LOOPBACK = /^(localhost|127\.\d{1,3}\.\d{1,3}\.\d{1,3}|\[::1\])$/;
+
+/**
+ * A page address only this PC or its own network can open: localhost, 127.x, ::1, and a LAN address (192.168.x, 10.x,
+ * 172.16 to 172.31, such as the dev server opened from a phone on the home Wi-Fi). A calendar app on the internet
+ * cannot fetch a feed from there.
+ */
+export const isLocalHost = (hostname: string): boolean => LOOPBACK.test(hostname) || LAN.test(hostname);
 
 /**
  * The address a calendar app on the internet can fetch the feed from: the site itself, or, when this page runs from
- * this PC (127.0.0.1, the dev server the desktop app opens by default), VITE_PUBLIC_ORIGIN. Null when there is none.
+ * this PC or its network (127.0.0.1, the dev server the desktop app opens by default; a LAN address), VITE_PUBLIC_ORIGIN.
+ * Null when there is none.
  */
 export function feedOrigin(loc: { origin: string; hostname: string }, configured: string | undefined = viteEnv().VITE_PUBLIC_ORIGIN): string | null {
   const set = configured?.trim().replace(/\/+$/, '');
   if (set && /^https:\/\/[^/]+$/.test(set)) return set;
-  if (LOCAL.test(loc.hostname)) return null;
+  if (isLocalHost(loc.hostname)) return null;
   return loc.origin;
 }
 
@@ -101,3 +114,6 @@ export const calAppStore = {
 };
 
 export const useCalApp = (): CalApp => useSyncExternalStore(calAppStore.subscribe, calAppStore.now, () => 'google');
+
+/** The feed's secret kept on this device, or null when none is (the buttons then ask for it). */
+export const useFeedSecret = (): string | null => useSyncExternalStore(feedSecretStore.subscribe, feedSecretStore.now, () => null);

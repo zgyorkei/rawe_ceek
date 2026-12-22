@@ -40,6 +40,8 @@ try {
   // PC
   const pc = await browser.newPage({ viewport: { width: 1400, height: 900 } });
   pc.on('pageerror', (e) => errors.push(`pc: ${e.message}`));
+  // the calendar buttons wait for the feed's secret (RW.CAL-SYNC.FEED-PRIVATE), kept on the device: a stand-in, not a real one
+  await pc.addInitScript(() => localStorage.setItem('rw.feedsecret.v1', 'stand-in-secret-for-the-screens-0000'));
   await pc.goto(`${BASE}/?demo`);
   await pc.waitForSelector('.rw .si .cal-add', { timeout: 60_000 });
   await pc.waitForTimeout(800);
@@ -68,6 +70,7 @@ try {
   // phone
   const phone = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
   phone.on('pageerror', (e) => errors.push(`phone: ${e.message}`));
+  await phone.addInitScript(() => localStorage.setItem('rw.feedsecret.v1', 'stand-in-secret-for-the-screens-0000'));
   await phone.goto(`${BASE}/?demo`);
   await phone.waitForSelector('.rw .fab', { timeout: 60_000 });
   await phone.waitForTimeout(800);

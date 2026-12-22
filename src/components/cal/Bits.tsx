@@ -1,6 +1,7 @@
 import { createContext, useContext, useEffect, useState, type CSSProperties } from 'react';
 import { artOf, flagSrc } from '../../lib/circuitArt';
 import { kindClass, resultsControl, sessionNotes, stateClass, type DayItem, type Entry, type Prefs, type Weekend } from '../../lib/calendar';
+import { namesDriver } from '../../lib/driverName';
 import type { ResultDoc, Round, SeriesId, Session } from '../../lib/raceData';
 import { SERIES } from '../../lib/series';
 import { clocks, fmtDay, shiftLabel, zoneName } from '../../lib/time';
@@ -116,7 +117,9 @@ function useWinner(item: Entry, session: Session, enabled: boolean): string | nu
         const first = [...rows].sort((a, b) => (a.position ?? 999) - (b.position ?? 999))[0];
         if (!first) return null;
         if (item.series === 'wec') return first.carNumber ? `#${first.carNumber}` : first.team;
-        return first.driverCode ?? first.driverName.split(' ').pop() ?? first.driverName;
+        // a winner its source gave no name ("Unknown driver") names nobody: no chip, not "driver" (RW.SYNC.NO-NAME-PARSERS)
+        if (first.driverCode) return first.driverCode;
+        return namesDriver(first) ? first.driverName.split(' ').pop() ?? first.driverName : null;
       });
       winners.set(key, p);
     }

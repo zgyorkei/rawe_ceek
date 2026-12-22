@@ -400,6 +400,42 @@ describe('syncResults', () => {
     expect(report.written).toContain(paths.result('f1', 2026, 'r22-fp1'));
   });
 
+  it('writes a result whose winner has no name with no summary: never "Unknown driver ... won" (RW.SYNC.NO-NAME-PARSERS)', async () => {
+    const f1 = fakeSource('f1', { rounds: { 2026: season2026() }, results: resultOf('Unknown driver') });
+    const { store, deps } = setup([f1.source]);
+    await syncCalendar(deps);
+    const report = await syncResults(deps);
+    expect(report.errors).toEqual([]);
+    const doc = store.docs.get(paths.result('f1', 2026, 'r22-fp1')) as unknown as ResultDoc;
+    expect(doc.rows[0].driverName).toBe('Unknown driver');
+    expect(doc.summary).toBeUndefined();
+  });
+
+  it('lists a warning once per run, however many times the source says it (RW.SYNC.NO-NAME-PARSERS)', async () => {
+    const f1 = fakeSource('f1', { rounds: { 2026: season2026() } });
+    const f2 = fakeSource('f2', { rounds: { 2026: season2026() } });
+    const row = 'round 22, session r22-race, row 3 has no driver name: kept as "Unknown driver"';
+    for (const s of [f1, f2]) {
+      const calendar = s.source.calendar;
+      s.source.calendar = async (season, deps) => {
+        deps.warn?.(row);
+        deps.warn?.(row);
+        deps.warn?.('round 22, session r22-race, row 4 has no driver name: kept as "Unknown driver"');
+        return calendar(season, deps);
+      };
+    }
+    const { deps } = setup([f1.source, f2.source]);
+    const cal = await syncCalendar(deps, [2026]);
+    expect(cal.errors).toEqual([]);
+    // the same text from another series is another warning; the same text twice from one series is one
+    expect(cal.warnings.map((w) => [w.series, w.message])).toEqual([
+      ['f1', row],
+      ['f1', 'round 22, session r22-race, row 4 has no driver name: kept as "Unknown driver"'],
+      ['f2', row],
+      ['f2', 'round 22, session r22-race, row 4 has no driver name: kept as "Unknown driver"'],
+    ]);
+  });
+
   it('names the series and the session of a failed result, and goes on', async () => {
     const f1 = fakeSource('f1', { rounds: { 2026: season2026() } });
     f1.source.results = async () => {

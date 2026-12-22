@@ -242,6 +242,73 @@ describe('f1 results', () => {
     ]);
   });
 
+  // RW.SYNC.NO-NAME-PARSERS: the same rule as the Formula 2 result (RW.SYNC.F2-RESULT-NO-NAME), for the Jolpica rows
+  type NameRow = { number?: string; position?: string; positionText?: string; Driver: { givenName?: string; familyName?: string }; Constructor?: { name?: string } };
+  const noName = (r: NameRow) => {
+    delete r.Driver.givenName;
+    delete r.Driver.familyName;
+  };
+  async function resultWith(n: number, slug: string, file: string, url: string, edit: (rows: NameRow[]) => void) {
+    const answer = jolpica(file);
+    const race = answer.MRData.RaceTable.Races[0] as unknown as { Results?: NameRow[]; QualifyingResults?: NameRow[] };
+    edit((race.Results ?? race.QualifyingResults)!);
+    const warnings: string[] = [];
+    const f = fake({ [url]: ok(answer) });
+    const round = roundOf((await source.calendar(2026, f.deps))!, n);
+    const doc = await source.results(2026, round, sessionOf(round, slug), { ...f.deps, warn: (m) => warnings.push(m) });
+    return { doc, warnings };
+  }
+  const RACE_21 = 'https://api.jolpi.ca/ergast/f1/2026/21/results.json?limit=100';
+  const QUALI_21 = 'https://api.jolpi.ca/ergast/f1/2026/21/qualifying.json?limit=100';
+
+  it('keeps a race car with no driver name as "Unknown driver" and leaves out a bare one: the other rows, one warning each', async () => {
+    const { doc, warnings } = await resultWith(21, 'race', 'jolpica-2026-21-results.json', RACE_21, (rows) => {
+      noName(rows[1]);
+      // a car with no name, no classification and no car number: nothing to show
+      noName(rows[6]);
+      delete rows[6].number;
+    });
+    expect(doc!.rows).toHaveLength(6);
+    expect(doc!.rows[0]).toMatchObject({ position: 1, driverName: 'Max Verstappen' });
+    expect(doc!.rows[1]).toEqual({
+      position: 2,
+      carNumber: '1',
+      driverCode: 'NOR',
+      driverName: 'Unknown driver',
+      team: 'McLaren',
+      timeOrGap: '+0.639',
+      points: 18,
+      laps: 50,
+    });
+    expect(doc!.rows.slice(2).map((r) => r.driverName)).not.toContain('');
+    expect(warnings).toEqual([
+      'round 21, session r21-race, row 2 has no driver name: kept as "Unknown driver"',
+      'round 21, session r21-race, row 7 has no driver name, position or car number: left out',
+    ]);
+  });
+
+  it('keeps a qualifying car with no driver name as "Unknown driver", with a warning', async () => {
+    const { doc, warnings } = await resultWith(21, 'qualifying', 'jolpica-2026-21-qualifying.json', QUALI_21, (rows) => noName(rows[1]));
+    expect(doc!.rows).toHaveLength(7);
+    expect(doc!.rows[1]).toMatchObject({ position: 2, driverName: 'Unknown driver' });
+    expect(typeof doc!.rows[1].driverCode).toBe('string');
+    expect(doc!.rows[0].driverName).toBe('Andrea Kimi Antonelli');
+    expect(warnings).toEqual(['round 21, session r21-qualifying, row 2 has no driver name: kept as "Unknown driver"']);
+  });
+
+  it('answers null when every row is left out, and still throws a ShapeError for a row with no team', async () => {
+    const none = await resultWith(21, 'race', 'jolpica-2026-21-results.json', RACE_21, (rows) =>
+      rows.forEach((r) => {
+        noName(r);
+        delete r.number;
+        r.positionText = 'R';
+      }),
+    );
+    expect(none.doc).toBeNull();
+    expect(none.warnings).toHaveLength(7);
+    await expect(resultWith(21, 'race', 'jolpica-2026-21-results.json', RACE_21, (rows) => { noName(rows[1]); delete rows[1].Constructor!.name; })).rejects.toThrow(ShapeError);
+  });
+
   it('answers null while Jolpica has no result: an empty Races list or a 404', async () => {
     expect((await resultOf(22, 'race')).doc).toBeNull();
     expect((await resultOf(22, 'qualifying')).doc).toBeNull();
@@ -272,6 +339,61 @@ describe('f1 standings', () => {
     expect(drivers!.rows[5]).toEqual({ position: 6, name: 'Charles Leclerc', team: 'Ferrari', points: 250, wins: 1 });
     expect(teams).toMatchObject({ kind: 'teams', afterRound: 21 });
     expect(teams!.rows[0]).toEqual({ position: 1, name: 'Mercedes', points: 666 });
+  });
+
+  // RW.SYNC.NO-NAME-PARSERS: a row with no name is kept while it has points, else left out; the table is still written
+  type Standing = { points?: string; Driver?: { givenName?: string; familyName?: string }; Constructor?: { name?: string } };
+  const listOf = (answer: JolpicaFixture, key: 'DriverStandings' | 'ConstructorStandings') =>
+    (answer.MRData.StandingsTable.StandingsLists[0] as Record<string, Standing[]>)[key];
+
+  it('keeps a driver with no name as "Unknown driver" while he has points, else leaves him out: the table and the warnings', async () => {
+    const answer = jolpica('jolpica-2026-driverstandings.json');
+    const rows = listOf(answer, 'DriverStandings');
+    for (const i of [1, 6]) {
+      delete rows[i].Driver!.givenName;
+      delete rows[i].Driver!.familyName;
+    }
+    delete rows[6].points;
+    const warnings: string[] = [];
+    const url = 'https://api.jolpi.ca/ergast/f1/2026/driverstandings.json?limit=100';
+    const { drivers } = await source.standings(2026, { ...fake({ [url]: ok(answer) }).deps, warn: (m) => warnings.push(m) });
+    expect(drivers!.rows).toHaveLength(6);
+    expect(drivers!.rows[0].name).toBe('Andrea Kimi Antonelli');
+    expect(drivers!.rows[1]).toMatchObject({ position: 2, name: 'Unknown driver' });
+    expect(typeof drivers!.rows[1].points).toBe('number');
+    expect(drivers!.rows.map((r) => r.name)).not.toContain('Oscar Piastri');
+    expect(warnings).toEqual([
+      'drivers standings row 2 has no driver name: kept as "Unknown driver"',
+      'drivers standings row 7 has no driver name or points: left out',
+    ]);
+  });
+
+  it('keeps a team with no name as "Unknown team" while it has points, else leaves it out', () => {
+    const answer = jolpica('jolpica-2026-constructorstandings.json');
+    const rows = listOf(answer, 'ConstructorStandings');
+    delete rows[0].Constructor!.name;
+    delete rows[4].Constructor!.name;
+    delete rows[4].points;
+    const warnings: string[] = [];
+    const doc = parseStandings(answer, 'teams', (m) => warnings.push(m));
+    expect(doc!.rows).toHaveLength(4);
+    expect(doc!.rows[0]).toEqual({ position: 1, name: 'Unknown team', points: 666 });
+    expect(warnings).toEqual([
+      'teams standings row 1 has no team name: kept as "Unknown team"',
+      'teams standings row 5 has no team name or points: left out',
+    ]);
+  });
+
+  it('still throws a ShapeError for a named row with no points, and answers null when every row is left out', () => {
+    const named = jolpica('jolpica-2026-driverstandings.json');
+    delete listOf(named, 'DriverStandings')[2].points;
+    expect(() => parseStandings(named, 'drivers')).toThrow(ShapeError);
+    const bare = jolpica('jolpica-2026-constructorstandings.json');
+    for (const r of listOf(bare, 'ConstructorStandings')) {
+      delete r.Constructor!.name;
+      delete r.points;
+    }
+    expect(parseStandings(bare, 'teams')).toBeNull();
   });
 
   it('answers null for a table Jolpica does not have', async () => {

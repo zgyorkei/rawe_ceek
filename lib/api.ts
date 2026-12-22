@@ -1,6 +1,6 @@
 import type { Express, Request, Response } from 'express';
 import express from 'express';
-import { registerCalendarRoute } from './cal/route.js';
+import { noSuchRoute, registerCalendarRoute } from './cal/route.js';
 import { registerNotifyRoute } from './notify/route.js';
 
 // The app's server routes, the same on Vercel (api/index.ts) and on this PC (server.ts). A key the routes need is
@@ -28,7 +28,8 @@ export function registerApiRoutes(app: Express, env: NodeJS.ProcessEnv = process
       res.status(503).json({ error: 'EXAMPLE_API_KEY is not set where the API runs' });
       return;
     }
-    const text = typeof req.body?.text === 'string' ? req.body.text : '';
+    const body: unknown = req.body;
+    const text = typeof body === 'object' && body !== null && 'text' in body && typeof body.text === 'string' ? body.text : '';
     // call the outside service here with `key`; never send the key back or log it
     res.json({ length: text.length });
   });
@@ -36,10 +37,12 @@ export function registerApiRoutes(app: Express, env: NodeJS.ProcessEnv = process
   // POST /api/notify/run: the notification sender, called every 15 minutes by SmakMal's one schedule (lib/notify/route.ts, RW.NOTIFY, RW.SCHEDULE.VERCEL-LIMIT)
   registerNotifyRoute(app, env);
 
-  // GET /api/cal/<series>.ics and /api/cal/all.ics: the subscribed calendar feeds (lib/cal/route.ts, RW.CAL-SYNC)
+  // GET /api/cal/<secret>/<series>.ics and /api/cal/<secret>/all.ics: the subscribed calendar feeds, private behind
+  // RAWE_FEED_SECRET (lib/cal/route.ts, RW.CAL-SYNC, RW.CAL-SYNC.FEED-PRIVATE)
   registerCalendarRoute(app, env);
 
+  // the same answer, byte for byte, as a feed asked without its secret (lib/cal/route.ts): that 404 tells nothing
   app.use('/api', (_req: Request, res: Response) => {
-    res.status(404).json({ error: 'no such route' });
+    noSuchRoute(res);
   });
 }

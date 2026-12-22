@@ -54,7 +54,9 @@ const FILES = {
   [wecStandings()]: 'wec/classification-2026.html',
 };
 
+// async on purpose: a missing fixture file rejects, as a failed fetch does
 /** @type {import('../service/sync/http.mjs').Get} */
+// eslint-disable-next-line @typescript-eslint/require-await
 const get = async (url) => {
   const file = FILES[url];
   return file ? { status: 200, text: fs.readFileSync(path.join(FIX, file), 'utf8'), url } : { status: 404, text: '', url };

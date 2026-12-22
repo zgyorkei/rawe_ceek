@@ -5,8 +5,15 @@
 //
 // What keeps a changed time in step: every session is one event with a UID that never changes (the series, the season
 // and the session's own id, never its time), so a calendar app that fetches the feed again moves the same event instead
-// of adding a second one; SEQUENCE and LAST-MODIFIED rise with each write of the season by the PC's sync. Times are UTC
-// (a trailing Z), so each calendar shows them in its owner's zone; the track's own time is in the description.
+// of adding a second one. SEQUENCE is a stable hash of the event's own lines (RW.REVIEW1.NITS): it stays the same while
+// the event is the same and changes when the time, name, place, status or link changes, never because another session
+// of the season did. (A hash is not a counter: it does not only rise. A subscribed feed is read whole by the calendar
+// app, which takes what it finds; a counter would need the sync to store one on each session.) LAST-MODIFIED is when the
+// source was read. Times are UTC (a trailing Z), so each calendar shows them in its owner's zone; the track's own time
+// is in the description.
+//
+// A session whose own data is unreadable (a date that is no date) is left out of the feed and logged, never the whole
+// feed: only when every session is left out is it an error, since the calendar app would delete them all.
 //
 // What it never carries: a result, a position or a winner's name (winners are hidden by default, the user's answer to
 // RW.DESIGN Q2). The builder is not even handed a result document.
@@ -24,8 +31,8 @@ export interface FeedRequest {
 
 /** What the calendar apps are asked to keep to (Apple and Outlook's desktop app read these; Google keeps its own pace). */
 export const REFRESH = 'PT1H';
-/** Minutes of SEQUENCE are counted from here, so the number stays small and only ever rises. */
-const SEQUENCE_EPOCH = Date.UTC(2026, 0, 1);
+/** The LAST-MODIFIED of a round whose fetch time is not a date. */
+const EPOCH = Date.UTC(2026, 0, 1);
 const DOMAIN = 'rawe-ceek';
 
 /** `f1.ics`, `all.ics?series=f1,wec&wec=lmgt3` as a request, or null for a name that is no feed. */
@@ -126,10 +133,20 @@ export function trackTime(startUtc: string, timeZone: string): string {
 
 const nextDay = (localDate: string) => new Date(Date.parse(`${localDate}T00:00:00Z`) + 86_400_000).toISOString().slice(0, 10);
 
-/** The session's event: the stable UID, the times, and words without any result. */
+/** A 31-bit FNV-1a hash of the text's UTF-8: the same text gives the same number in every process and every run. */
+export function stableHash(text: string): number {
+  let h = 0x811c9dc5;
+  for (const byte of Buffer.from(text, 'utf8')) {
+    h ^= byte;
+    h = Math.imul(h, 0x01000193);
+  }
+  return h & 0x7fffffff;
+}
+
+/** The session's event: the stable UID, the times, and words without any result. Throws on a date that is no date. */
 function event(series: SeriesId, season: number, round: Round, s: Session, ctx: { stamp: string; origin: string | null }): string[] {
   const modifiedAt = Date.parse(round.source.fetchedAt);
-  const modified = Number.isFinite(modifiedAt) ? modifiedAt : SEQUENCE_EPOCH;
+  const modified = Number.isFinite(modifiedAt) ? modifiedAt : EPOCH;
   const placeholder = s.timeConfidence === 'placeholder';
   const tentative = placeholder || s.timeConfidence === 'tbc';
   const cancelled = s.status === 'cancelled' || round.status === 'cancelled';
@@ -143,12 +160,9 @@ function event(series: SeriesId, season: number, round: Round, s: Session, ctx: 
     placeholder ? `The day is set; the time is not out yet.` : `Track time: ${trackTime(s.startUtc, round.timeZone)}.`,
     'Times can still move: this calendar follows them. No results here.',
   ].join('\n');
-  return [
-    'BEGIN:VEVENT',
-    `UID:${series}-${season}-${s.id}@${DOMAIN}`,
-    `DTSTAMP:${ctx.stamp}`,
-    `LAST-MODIFIED:${icsTime(modified)}`,
-    `SEQUENCE:${Math.max(0, Math.floor((modified - SEQUENCE_EPOCH) / 60_000))}`,
+  const uid = `UID:${series}-${season}-${s.id}@${DOMAIN}`;
+  // the event's own lines: all but the three that follow the fetch (the stamp, the fetch time, the sequence)
+  const own = [
     ...(placeholder ? [`DTSTART;VALUE=DATE:${icsDate(s.localDate)}`, `DTEND;VALUE=DATE:${icsDate(nextDay(s.localDate))}`] : [`DTSTART:${icsTime(start)}`, `DTEND:${icsTime(end)}`]),
     `SUMMARY:${escapeText(`${what}: ${round.name}${note}`)}`,
     ...(place ? [`LOCATION:${escapeText(place)}`] : []),
@@ -157,6 +171,14 @@ function event(series: SeriesId, season: number, round: Round, s: Session, ctx: 
     `STATUS:${cancelled ? 'CANCELLED' : tentative ? 'TENTATIVE' : 'CONFIRMED'}`,
     'TRANSP:TRANSPARENT',
     ...(ctx.origin ? [`URL:${ctx.origin}/?day=${s.localDate}`] : []),
+  ];
+  return [
+    'BEGIN:VEVENT',
+    uid,
+    `DTSTAMP:${ctx.stamp}`,
+    `LAST-MODIFIED:${icsTime(modified)}`,
+    `SEQUENCE:${stableHash([uid, ...own].join('\n'))}`,
+    ...own,
     'END:VEVENT',
   ];
 }
@@ -168,22 +190,33 @@ export interface FeedInput {
   now: number;
   /** The site's address, for each event's link back to its day; null to leave the link out. */
   origin: string | null;
+  /** Where a session left out for unreadable data is told (default: the server's error log). */
+  log?: (message: string) => void;
 }
 
-/** The whole feed as text, CRLF lines, folded. */
-export function buildFeed({ req, seasons, now, origin }: FeedInput): string {
+/** The whole feed as text, CRLF lines, folded. A session with an unreadable date is left out and logged. */
+export function buildFeed({ req, seasons, now, origin, log = (m) => console.error(m) }: FeedInput): string {
   const stamp = icsTime(now);
   const title = feedTitle(req);
   const events: { start: string; lines: string[] }[] = [];
+  let skipped = 0;
   for (const doc of seasons) {
     if (!doc || !req.series.includes(doc.series)) continue;
     for (const round of doc.rounds) {
       for (const s of round.sessions) {
         if (!shown(doc.series, s, req.wecClass)) continue;
-        events.push({ start: s.startUtc, lines: event(doc.series, doc.season, round, s, { stamp, origin }) });
+        try {
+          // the sort key is text, and stays text for a placeholder whose startUtc is missing or not a string
+          events.push({ start: typeof s.startUtc === 'string' ? s.startUtc : '', lines: event(doc.series, doc.season, round, s, { stamp, origin }) });
+        } catch (e) {
+          skipped++;
+          log(`A calendar feed leaves out ${doc.series} ${doc.season} round ${round.round} session ${s.id}: ${e instanceof Error ? e.message : String(e)} (startUtc ${JSON.stringify(s.startUtc)}, localDate ${JSON.stringify(s.localDate)})`);
+        }
       }
     }
   }
+  // every session unreadable would be an empty feed, and the calendar app would delete the events it has
+  if (skipped > 0 && events.length === 0) throw new Error(`Every session of ${req.name} has an unreadable date (${skipped})`);
   events.sort((a, b) => a.start.localeCompare(b.start));
   const lines = [
     'BEGIN:VCALENDAR',

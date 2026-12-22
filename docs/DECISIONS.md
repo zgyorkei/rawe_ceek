@@ -33,7 +33,15 @@ Each entry holds the user's words verbatim (a quote is the user's own, never an 
 - Applies to: README.md, section "2. The Vercel project"; vercel.json; lib/notify/route.ts; test/notify.test.ts
 - Status: live
 
-## D-RAWECE-0004: RW.CAL-SYNC.GOOGLE-API: the sessions written into the user's Google Calendar through its API
+## D-RAWECE-0004: RW.CAL-SYNC.FEED-PRIVATE: the calendar feed only behind a secret link
+
+- Date: 2026-12-12
+- The user: "I recommend keeping the feed private, behind a secret link. - ok"
+- Decision: The iCalendar feed is private: it answers only on /api/cal/<secret>/<series>.ics, where the secret is RAWE_FEED_SECRET (an environment variable, at least 128 bits, compared in constant time), and with no secret or a wrong one it answers 404, never 401. Why: the feed republishes the race schedule publicly, and the sources' terms limit redistribution (firestore.rules); a private feed is the user's own copy for the user's own calendar.
+- Applies to: README.md, The calendar feed is private; lib/cal/route.ts; lib/cal/secret.ts; src/lib/feedSecret.ts; src/lib/calSync.ts
+- Status: live
+
+## D-RAWECE-0005: RW.CAL-SYNC.GOOGLE-API: the sessions written into the user's Google Calendar through its API
 
 - Date: 2026-12-12
 - The user: "raweceek proposal: Write the events into the user's Google Calendar through the Google Calendar API - okay"

@@ -10,7 +10,7 @@ const task = { series: 'wec' as const, what: 'results' as const, url: 'https://w
 function fakeGemini(answer: () => Response) {
   const calls: { url: string; init: RequestInit }[] = [];
   const fetch = (async (url: string | URL | Request, init: RequestInit = {}) => {
-    calls.push({ url: String(url), init });
+    calls.push({ url: typeof url === 'string' ? url : url instanceof URL ? url.href : url.url, init });
     return answer();
   }) as typeof globalThis.fetch;
   return { fetch, calls };
@@ -43,10 +43,12 @@ describe('geminiRepair', () => {
     expect(calls[0].url).toBe(`https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`);
     expect(calls[0].url).not.toContain(KEY);
     expect((calls[0].init.headers as Record<string, string>)['x-goog-api-key']).toBe(KEY);
-    const body = JSON.parse(String(calls[0].init.body));
+    const sent = calls[0].init.body;
+    expect(typeof sent).toBe('string');
+    const body = JSON.parse(sent as string) as { generationConfig: unknown; contents: { parts: { text: string }[] }[] };
     expect(body.generationConfig).toEqual({ responseMimeType: 'application/json', temperature: 0 });
     expect(body.contents[0].parts[0].text).toContain('Pos 1 #7 Toyota');
-    expect(String(calls[0].init.body)).not.toContain(KEY);
+    expect(sent as string).not.toContain(KEY);
   });
 
   it('reads the key again at each call, so a key removed later turns the step off', async () => {

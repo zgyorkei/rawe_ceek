@@ -2,6 +2,7 @@ import { initializeApp, type FirebaseApp } from 'firebase/app';
 import { GoogleAuthProvider, getAuth, onAuthStateChanged, signInWithPopup, signOut, type Auth, type User } from 'firebase/auth';
 import * as firestore from 'firebase/firestore';
 import { openFirestore, parseFirebaseConfig, type Db, type FirebaseWebConfig } from 'desktop-kit/sync';
+import { viteEnv } from './viteEnv';
 
 // Firebase from the VITE_FIREBASE_* variables (.env here, the project's settings on Vercel). Without them the app
 // still opens and says what is missing. Firestore comes through desktop-kit/sync: the app's own SDK passed in, the
@@ -37,7 +38,7 @@ export function firebase(): Firebase | null {
   const { config } = firebaseConfig();
   if (!config) return null;
   const app = initializeApp(config);
-  const databaseId = import.meta.env.VITE_FIREBASE_DATABASE_ID || undefined;
+  const databaseId = viteEnv().VITE_FIREBASE_DATABASE_ID || undefined;
   opened = { app, auth: getAuth(app), db: openFirestore(firestore, app, { databaseId }) };
   return opened;
 }

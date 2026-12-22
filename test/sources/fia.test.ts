@@ -331,6 +331,27 @@ describe('F2 and F3 results', () => {
     expect(warnings).toEqual(['round 4, session r4-feature, row 6 has no driver name, position or car number: left out']);
   });
 
+  it("says a nameless row once per sync: a session's fetch does not repeat the rows of the page's other sessions (RW.SYNC.NO-NAME-PARSERS)", async () => {
+    const page = fixture('f2/monte-carlo.html');
+    const nameless = page.replace(TSOLOV, 'driverFirstName\\":\\"\\",\\"driverLastName\\":null,\\"driverShortName\\":\\"\\"');
+    const said = (extra: { warnSession?: string }) => {
+      const warnings: string[] = [];
+      parseRoundPage(nameless, { site: SITES.f2, round: 4, url: MONACO, now: NOW, warn: (m) => warnings.push(m), ...extra });
+      return warnings;
+    };
+    expect(said({})).toEqual(['round 4, session r4-feature, row 1 has no driver name: kept as "Unknown driver"']);
+    expect(said({ warnSession: 'r4-feature' })).toHaveLength(1);
+    expect(said({ warnSession: 'r4-sprint' })).toEqual([]);
+
+    // the sprint's own fetch reads the same page: it says nothing of the feature race's row
+    const { deps, warnings } = withMonaco(nameless);
+    const monaco = ((await f2Source.calendar(2026, deps)) ?? [])[0];
+    expect(warnings).toHaveLength(1);
+    warnings.length = 0;
+    expect(await f2Source.results(2026, monaco, sessionOf(monaco, 'r4-sprint'), deps)).toBeNull();
+    expect(warnings).toEqual([]);
+  });
+
   it('still throws a ShapeError for a result row that is not an object', async () => {
     const page = fixture('f2/monte-carlo.html');
     const list = '\\"results\\":[';
@@ -361,6 +382,48 @@ describe('F2 and F3 standings', () => {
     expect(f3.drivers?.afterRound).toBe(9);
     expect(f3.drivers?.rows[0]).toEqual({ position: 1, name: 'U. Ugochukwu', points: 159 });
     expect(f3.teams?.rows[0]).toEqual({ position: 1, name: 'Campos Racing', points: 334 });
+  });
+
+  // RW.SYNC.NO-NAME-PARSERS: a row with no name is kept while it has points, else left out; the table is still written
+  function tableWith(file: string, edit: (tr: string, i: number) => string): string {
+    const html = fixture(file);
+    const from = html.indexOf('<tbody');
+    let i = 0;
+    return html.slice(0, from) + html.slice(from).replace(/<tr\b[^>]*>[\s\S]*?<\/tr>/gi, (tr) => edit(tr, i++));
+  }
+  const NAME_SPAN = /(<span class="e-Wj0W_text_trim">)[^<]*(<\/span>)/;
+  const noName = (tr: string) => tr.replace(NAME_SPAN, '$1$2');
+  const noPoints = (tr: string) => tr.replace(/(<th\b[^>]*e-Wj0W_sticky_right[^>]*>)[^<]*(<\/th>)/, '$1$2');
+
+  it('keeps a driver with no name as "Unknown driver" while he has points, else leaves him out: the table and the warnings', async () => {
+    const base = parseStandingsTable(fixture('f2/standings-drivers.html'), 'drivers')!;
+    const page = tableWith('f2/standings-drivers.html', (tr, i) => (i === 1 ? noName(tr) : i === 2 ? noPoints(noName(tr)) : tr));
+    const warnings: string[] = [];
+    const { drivers } = await f2Source.standings(2026, { ...fake({ [`${F2}/en/standings/2026/drivers`]: { status: 200, text: page } }).deps, warn: (m) => warnings.push(m) });
+    expect(drivers?.afterRound).toBe(base.afterRound);
+    expect(drivers?.rows).toHaveLength(base.rows.length - 1);
+    expect(drivers?.rows[0]).toEqual(base.rows[0]);
+    expect(drivers?.rows[1]).toEqual({ ...base.rows[1], name: 'Unknown driver' });
+    expect(drivers?.rows.map((r) => r.position)).not.toContain(base.rows[2].position);
+    expect(drivers?.rows[2]).toEqual(base.rows[3]);
+    expect(warnings).toEqual([
+      'drivers standings row 2 has no driver name: kept as "Unknown driver"',
+      'drivers standings row 3 has no driver name or points: left out',
+    ]);
+  });
+
+  it('keeps a team with no name as "Unknown team" while it has points', () => {
+    const base = parseStandingsTable(fixture('f3/standings-teams.html'), 'teams')!;
+    const warnings: string[] = [];
+    const teams = parseStandingsTable(tableWith('f3/standings-teams.html', (tr, i) => (i === 0 ? noName(tr) : tr)), 'teams', 'f3', (m) => warnings.push(m));
+    expect(teams?.rows[0]).toEqual({ ...base.rows[0], name: 'Unknown team' });
+    expect(teams?.rows.slice(1)).toEqual(base.rows.slice(1));
+    expect(warnings).toEqual(['teams standings row 1 has no team name: kept as "Unknown team"']);
+  });
+
+  it('still throws a ShapeError for a named row with no points', () => {
+    const page = tableWith('f2/standings-drivers.html', (tr, i) => (i === 1 ? noPoints(tr) : tr));
+    expect(() => parseStandingsTable(page, 'drivers')).toThrow(ShapeError);
   });
 
   it('answers null for a season with no tables, and throws a ShapeError on a page without one', async () => {

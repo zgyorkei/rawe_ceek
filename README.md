@@ -35,6 +35,12 @@ npm run check
 
 The type check, the tests and the web build (`dist/`). `npm run preview` serves the build on the same port.
 
+```powershell
+npm run lint
+```
+
+ESLint with typescript-eslint's type-aware rules (`eslint.config.mjs`). It fails on an error. The plain `.mjs` code (the sync service, the scripts) has no types, so its `any` findings show as warnings until that code gets JSDoc types.
+
 ## The data
 
 The race data is in Firestore, so the phone and every PC see the same calendar and the same results (`src/lib/raceData.ts` has the types and the paths; RW.RESEARCH 6.2 has the reasons):
@@ -93,7 +99,7 @@ The service's routes, at `http://127.0.0.1:47380/services/rawe-ceek-daily/` (the
 | `GET /google/status` | the Google Calendar writer: on, or off and why (the variables missing, by name), the series and the WEC class, the schedule, the write under way, the last write and the last error, the calendars it made; never a secret |
 | `POST /google/write-now` | `202` when a write started, `409` while one is under way, `503` with `{ started: false, why }` while it is off |
 
-A leased service's routes answer only on the machine holding the lease. The page's This PC view reads them as the sync panel (the last fetch, the last daily run, the schedule, the errors and the warnings, **Fetch now**); on a PC without the lease it says where the sync runs. A warning is a result row its source names no driver for: it is kept as "Unknown driver" while it has a position or a car number, else left out, and the rest of the series is written (RW.SYNC.F2-RESULT-NO-NAME).
+A leased service's routes answer only on the machine holding the lease. The page's This PC view reads them as the sync panel (the last fetch, the last daily run, the schedule, the errors and the warnings, **Fetch now**); on a PC without the lease it says where the sync runs. A warning is a result row its source names no driver for, in any series' results (RW.SYNC.F2-RESULT-NO-NAME, RW.SYNC.NO-NAME-PARSERS): it is kept as "Unknown driver" while it has a position or a car number, else left out. A standings row with no driver or team name is kept as "Unknown driver" or "Unknown team" while it has points, else left out. The rest of the series is written either way, and a row said once is listed once per run. A race summary never names an "Unknown driver" as a winner: the line is left out, and a notification with the winners shown then only says the results are in (with the winners hidden, the default, it names nobody).
 
 **The tray (RW.TRAY.FETCH-NOW).** On the PC that runs the sync, the app's tray menu has **Fetch now** (the same run as the This PC button, greyed while a run is under way) and below it the last fetch on a greyed line; a balloon says how the run ended (the documents written, the errors to read on This PC, or why it failed), and the icon's tooltip shows a run under way. The menu is desktop-kit's tray (its README, "A service's own entries on the tray menu"), from the desktop-kit that runs the service; desktop-kit 0.1.0, vendored here, has no tray, and with it the menu stays as it was. The tray shows the app once it is named on the PC, with the app id from `chrome://apps`, in desktop-kit's folder:
 
@@ -119,6 +125,23 @@ Beside the iCalendar feed, which stays as it is, the sync can write the sessions
 ## Your settings: export and import (RW.BACKUP)
 
 The About page's **Your settings** saves the user's own settings as one JSON file, and reads one back: this device's choices (the series shown, the WEC class, Hide winners, the view, the menu, the theme, the calendar app) and, while signed in, the notification settings. The file (`rawe-ceek-settings-<day>.json`) is `{ "format": "rawe-ceek-settings", "version": 1, "exportedAt", "device": { "prefs", "calApp" }, "notifications"? }`: settings only, never a key, token, push subscription or credential. Import shows what it would change and applies it on Apply; a file of another format, a newer version, an unknown key or a value the app cannot use is refused whole, with the reason (`src/lib/backup.ts`). The notification settings' **Name the winners** (`resultNames`) came after the format was set: a version 1 file may leave it out, and is then read with it off, which the list of changes shows. On a PC Chrome asks where to save; a phone downloads the file.
+
+## The calendar feed is private (RW.CAL-SYNC.FEED-PRIVATE)
+
+**The feed is private by the user's decision** (12 Dec 2026: "I recommend keeping the feed private, behind a secret link. - ok"; `docs/DECISIONS.md`, D-RAWECE-0004). The subscribed calendar (RW.CAL-SYNC, `lib/cal/route.ts`) republishes the race schedule, and the sources' terms limit redistribution (the note in `firestore.rules`), so the feed is the owner's own copy for the owner's own calendar, not a public page.
+
+- **The link:** `https://<the site>/api/cal/<secret>/<series>.ics` and `/api/cal/<secret>/all.ics?series=f1,wec&wec=lmgt3`. The old public links (`/api/cal/f1.ics`) no longer answer: add the calendar again.
+- **The answer:** without the secret, with a wrong one, with a secret that is too short, or with no secret set on the server, the answer is `404` (never `401`, so the feed's existence is not told), the same bytes as any `/api` route that does not exist, and never cached. The secret is compared in constant time (both sides are hashed with SHA-256, then `crypto.timingSafeEqual`).
+- **The cache:** the right secret gets `Cache-Control: private, max-age=900` (no shared cache or CDN keeps it, and the secret in the path makes every URL its own cache key), `Referrer-Policy: no-referrer` and `X-Robots-Tag: noindex, nofollow`. A wrong secret gets `no-store`, so a `404` is never kept for the right link.
+- **Making the secret:** at least 32 characters of `A-Z a-z 0-9 - _` (128 bits or more). It is set only as the environment variable `RAWE_FEED_SECRET`: in Vercel's Environment Variables (Production and Preview) and in the local `.env` for `npm run dev`. Never in a file of the repository, never a `VITE_` variable (it would be baked into the public page), never in an OS key store.
+
+  ```powershell
+  node -e "console.log(require('crypto').randomBytes(32).toString('base64url'))"
+  ```
+
+- **On each device:** under **Your calendar** the buttons stay off until the secret is pasted once on that device. It is kept in that device's own storage (the same in the desktop app and in the Chrome app), builds the link there, and is never sent to the site's server, never part of **Your settings**'s export and never in the page's code. The calendar app you then choose (Google, Apple, Outlook) necessarily sees the link, and so does Vercel's request log: treat the secret as a password for the schedule, not for anything else.
+- **Rotation:** set the new value of `RAWE_FEED_SECRET` in Vercel (and in `.env`), redeploy, paste the new secret on each device (**Forget** the old one first), add the calendar again, and remove the old subscription from the calendar app. The old link answers `404` from the redeploy on.
+- **Not needed for writing into a calendar directly:** RW.CAL-SYNC.GOOGLE-API writes into the user's own Google calendar and needs no public or private feed.
 
 ## The icon (RW.ICON.MAKE)
 
@@ -160,7 +183,7 @@ Nothing below is done by the code: you create the projects and set the variables
 ### 2. The Vercel project
 
 1. In Vercel, **Add New** > Project, and import this repository (GitHub, `origin`). The framework is Vite; `vercel.json` sends `/api/*` to `api/index.ts` and every other path to the page.
-2. **Settings** > Environment Variables: the same `VITE_FIREBASE_*` values as in `.env`, and each server key the app adds (`EXAMPLE_API_KEY` is the template's example; RW.NOTIFY replaces it) for Production and Preview. A server key is read at run time by `lib/api.ts`: it is never a `VITE_` variable, never in `src/` and never in the page.
+2. **Settings** > Environment Variables: the same `VITE_FIREBASE_*` values as in `.env`, and each server key the app adds (`EXAMPLE_API_KEY` is the template's example; RW.NOTIFY replaces it) for Production and Preview. A server key is read at run time by `lib/api.ts`: it is never a `VITE_` variable, never in `src/` and never in the page. The calendar feed's secret `RAWE_FEED_SECRET` is one of them (see "The calendar feed is private"); without it the feed answers 404.
 3. Deploy. The site's address is the app's address from now on: `https://raweceek.gykovacszoltan.hu` (the domain added in the project's Settings > Domains), and `https://rawe-ceek.vercel.app`, which Vercel keeps answering.
 
 **What calls the notification sender: SmakMal's one schedule** (RW.SCHEDULE.VERCEL-LIMIT, the user's pick of 12 Dec 2026: "one schedule calling both apps"). The sender is `POST /api/notify/run` with `Authorization: Bearer <CRON_SECRET>` (`lib/notify/route.ts`), and this app's `vercel.json` declares **no schedule** (a spec in `test/notify.test.ts` keeps it so). Why: Vercel gives a team 5,000 scheduled runs a billing period, scheduled and manual runs both count, and it skips every run past the cap ([Schedules limits](https://vercel.com/docs/schedules/limits), page updated 2026-12-16, read 2026-12-18). A 15-minute schedule is 96 runs a day: 2,976 in a 31-day period (2,880 in 30 days, 2,688 in 28). Rawe Ceek's and SmakMal's together are 5,952 on one team, so notifications would stop about the 26th of a 31-day period. SmakMal's one schedule runs its own reminders and then calls this route, so the pair costs **2,976 runs a period, 60 % of the cap**, with 2,024 left for manual runs.

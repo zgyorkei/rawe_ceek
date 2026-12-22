@@ -24,6 +24,8 @@ await vite.listen();
 const browser = await chromium.launch({ channel: 'chrome', headless: true });
 const ctx = await browser.newContext({ viewport: { width: 1400, height: 900 } });
 const page = await ctx.newPage();
+// the calendar buttons wait for the feed's secret (RW.CAL-SYNC.FEED-PRIVATE), kept on the device: a stand-in, not a real one
+await ctx.addInitScript(() => localStorage.setItem('rw.feedsecret.v1', 'stand-in-secret-for-the-screens-0000'));
 /** @type {string[]} */
 const errors = [];
 page.on('pageerror', (e) => errors.push(e.message));
