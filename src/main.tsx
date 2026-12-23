@@ -6,6 +6,7 @@ import { registerServiceWorker, shouldRegister } from 'pwa-kit/update';
 import App from './App';
 import { prefsStore } from './lib/prefs';
 import { followTheme } from './lib/theme';
+import './fonts.css';
 import './styles.css';
 
 // Chrome's install event fires once, often before the page that offers the install is open: kept from the start.

@@ -56,7 +56,13 @@ export default function About() {
           (the text ships in /flags/LICENSE.txt).
         </li>
         <li>
-          Weather: <ExternalLink href={CREDIT_URL}>Weather data by Open-Meteo.com</ExternalLink>, CC BY 4.0.
+          Font: <ExternalLink href="https://fonts.google.com/specimen/Titillium+Web">Titillium Web</ExternalLink>, Copyright (c) 2009-2011 Accademia di
+          Belle Arti di Urbino and students of MA course of Visual design,{' '}
+          <ExternalLink href="https://openfontlicense.org">SIL Open Font License 1.1</ExternalLink> (the text ships in /fonts/titillium-web/OFL.txt). An open
+          font that gives no right to any Formula 1 or FIA mark.
+        </li>
+        <li>
+          Weather:<ExternalLink href={CREDIT_URL}>Weather data by Open-Meteo.com</ExternalLink>, CC BY 4.0.
         </li>
         {credits.pictures.map(({ key, corner, picture }) => (
           <li key={key}>
