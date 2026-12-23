@@ -1,0 +1,1421 @@
+{
+ "errors": [],
+ "failures": [],
+ "shots": [
+  {
+   "shot": "phone-calendar-closed.jpg",
+   "device": "phone",
+   "page": "calendar",
+   "path": "/",
+   "mode": "narrow",
+   "menu": "closed",
+   "pages": [
+    "Calendar",
+    "Series settings",
+    "About"
+   ],
+   "pagesVisible": [],
+   "current": [
+    "Calendar"
+   ],
+   "nav": [
+    "Calendar",
+    "Series",
+    "About"
+   ],
+   "thisPcAnywhere": false,
+   "hb": {
+    "w": 40,
+    "h": 40,
+    "inView": true
+   },
+   "menuBox": {
+    "x": -306,
+    "w": 300,
+    "visible": false
+   },
+   "h1": null,
+   "overflow": false
+  },
+  {
+   "shot": "phone-calendar-open.jpg",
+   "device": "phone",
+   "page": "calendar",
+   "path": "/",
+   "mode": "narrow",
+   "menu": "open",
+   "pages": [
+    "Calendar",
+    "Series settings",
+    "About"
+   ],
+   "pagesVisible": [
+    "Calendar",
+    "Series settings",
+    "About"
+   ],
+   "current": [
+    "Calendar"
+   ],
+   "nav": [
+    "Calendar",
+    "Series",
+    "About"
+   ],
+   "thisPcAnywhere": false,
+   "hb": {
+    "w": 40,
+    "h": 40,
+    "inView": true
+   },
+   "menuBox": {
+    "x": 0,
+    "w": 300,
+    "visible": true
+   },
+   "h1": null,
+   "overflow": false
+  },
+  {
+   "shot": "phone-series-closed.jpg",
+   "device": "phone",
+   "page": "series",
+   "path": "/series",
+   "mode": "narrow",
+   "menu": "closed",
+   "pages": [
+    "Calendar",
+    "Series settings",
+    "About"
+   ],
+   "pagesVisible": [],
+   "current": [
+    "Series settings"
+   ],
+   "nav": [
+    "Calendar",
+    "Series",
+    "About"
+   ],
+   "thisPcAnywhere": false,
+   "hb": {
+    "w": 40,
+    "h": 40,
+    "inView": true
+   },
+   "menuBox": {
+    "x": -306,
+    "w": 300,
+    "visible": false
+   },
+   "h1": "Series settings",
+   "overflow": false
+  },
+  {
+   "shot": "phone-series-open.jpg",
+   "device": "phone",
+   "page": "series",
+   "path": "/series",
+   "mode": "narrow",
+   "menu": "open",
+   "pages": [
+    "Calendar",
+    "Series settings",
+    "About"
+   ],
+   "pagesVisible": [
+    "Calendar",
+    "Series settings",
+    "About"
+   ],
+   "current": [
+    "Series settings"
+   ],
+   "nav": [
+    "Calendar",
+    "Series",
+    "About"
+   ],
+   "thisPcAnywhere": false,
+   "hb": {
+    "w": 40,
+    "h": 40,
+    "inView": true
+   },
+   "menuBox": {
+    "x": 0,
+    "w": 300,
+    "visible": true
+   },
+   "h1": "Series settings",
+   "overflow": false
+  },
+  {
+   "shot": "phone-about-closed.jpg",
+   "device": "phone",
+   "page": "about",
+   "path": "/about",
+   "mode": "narrow",
+   "menu": "closed",
+   "pages": [
+    "Calendar",
+    "Series settings",
+    "About"
+   ],
+   "pagesVisible": [],
+   "current": [
+    "About"
+   ],
+   "nav": [
+    "Calendar",
+    "Series",
+    "About"
+   ],
+   "thisPcAnywhere": false,
+   "hb": {
+    "w": 40,
+    "h": 40,
+    "inView": true
+   },
+   "menuBox": {
+    "x": -306,
+    "w": 300,
+    "visible": false
+   },
+   "h1": "Rawe Ceek",
+   "overflow": false
+  },
+  {
+   "shot": "phone-about-open.jpg",
+   "device": "phone",
+   "page": "about",
+   "path": "/about",
+   "mode": "narrow",
+   "menu": "open",
+   "pages": [
+    "Calendar",
+    "Series settings",
+    "About"
+   ],
+   "pagesVisible": [
+    "Calendar",
+    "Series settings",
+    "About"
+   ],
+   "current": [
+    "About"
+   ],
+   "nav": [
+    "Calendar",
+    "Series",
+    "About"
+   ],
+   "thisPcAnywhere": false,
+   "hb": {
+    "w": 40,
+    "h": 40,
+    "inView": true
+   },
+   "menuBox": {
+    "x": 0,
+    "w": 300,
+    "visible": true
+   },
+   "h1": "Rawe Ceek",
+   "overflow": false
+  },
+  {
+   "shot": "tablet-portrait-calendar-closed.jpg",
+   "device": "tablet-portrait",
+   "page": "calendar",
+   "path": "/",
+   "mode": "narrow",
+   "menu": "closed",
+   "pages": [
+    "Calendar",
+    "Series settings",
+    "About"
+   ],
+   "pagesVisible": [],
+   "current": [
+    "Calendar"
+   ],
+   "nav": [
+    "Calendar",
+    "Series",
+    "About"
+   ],
+   "thisPcAnywhere": false,
+   "hb": {
+    "w": 40,
+    "h": 40,
+    "inView": true
+   },
+   "menuBox": {
+    "x": -218,
+    "w": 300,
+    "visible": false
+   },
+   "h1": null,
+   "overflow": false
+  },
+  {
+   "shot": "tablet-portrait-calendar-open.jpg",
+   "device": "tablet-portrait",
+   "page": "calendar",
+   "path": "/",
+   "mode": "narrow",
+   "menu": "open",
+   "pages": [
+    "Calendar",
+    "Series settings",
+    "About"
+   ],
+   "pagesVisible": [
+    "Calendar",
+    "Series settings",
+    "About"
+   ],
+   "current": [
+    "Calendar"
+   ],
+   "nav": [
+    "Calendar",
+    "Series",
+    "About"
+   ],
+   "thisPcAnywhere": false,
+   "hb": {
+    "w": 40,
+    "h": 40,
+    "inView": true
+   },
+   "menuBox": {
+    "x": 88,
+    "w": 300,
+    "visible": true
+   },
+   "h1": null,
+   "overflow": false
+  },
+  {
+   "shot": "tablet-portrait-series-closed.jpg",
+   "device": "tablet-portrait",
+   "page": "series",
+   "path": "/series",
+   "mode": "narrow",
+   "menu": "closed",
+   "pages": [
+    "Calendar",
+    "Series settings",
+    "About"
+   ],
+   "pagesVisible": [],
+   "current": [
+    "Series settings"
+   ],
+   "nav": [
+    "Calendar",
+    "Series",
+    "About"
+   ],
+   "thisPcAnywhere": false,
+   "hb": {
+    "w": 40,
+    "h": 40,
+    "inView": true
+   },
+   "menuBox": {
+    "x": -218,
+    "w": 300,
+    "visible": false
+   },
+   "h1": "Series settings",
+   "overflow": false
+  },
+  {
+   "shot": "tablet-portrait-series-open.jpg",
+   "device": "tablet-portrait",
+   "page": "series",
+   "path": "/series",
+   "mode": "narrow",
+   "menu": "open",
+   "pages": [
+    "Calendar",
+    "Series settings",
+    "About"
+   ],
+   "pagesVisible": [
+    "Calendar",
+    "Series settings",
+    "About"
+   ],
+   "current": [
+    "Series settings"
+   ],
+   "nav": [
+    "Calendar",
+    "Series",
+    "About"
+   ],
+   "thisPcAnywhere": false,
+   "hb": {
+    "w": 40,
+    "h": 40,
+    "inView": true
+   },
+   "menuBox": {
+    "x": 88,
+    "w": 300,
+    "visible": true
+   },
+   "h1": "Series settings",
+   "overflow": false
+  },
+  {
+   "shot": "tablet-portrait-about-closed.jpg",
+   "device": "tablet-portrait",
+   "page": "about",
+   "path": "/about",
+   "mode": "narrow",
+   "menu": "closed",
+   "pages": [
+    "Calendar",
+    "Series settings",
+    "About"
+   ],
+   "pagesVisible": [],
+   "current": [
+    "About"
+   ],
+   "nav": [
+    "Calendar",
+    "Series",
+    "About"
+   ],
+   "thisPcAnywhere": false,
+   "hb": {
+    "w": 40,
+    "h": 40,
+    "inView": true
+   },
+   "menuBox": {
+    "x": -218,
+    "w": 300,
+    "visible": false
+   },
+   "h1": "Rawe Ceek",
+   "overflow": false
+  },
+  {
+   "shot": "tablet-portrait-about-open.jpg",
+   "device": "tablet-portrait",
+   "page": "about",
+   "path": "/about",
+   "mode": "narrow",
+   "menu": "open",
+   "pages": [
+    "Calendar",
+    "Series settings",
+    "About"
+   ],
+   "pagesVisible": [
+    "Calendar",
+    "Series settings",
+    "About"
+   ],
+   "current": [
+    "About"
+   ],
+   "nav": [
+    "Calendar",
+    "Series",
+    "About"
+   ],
+   "thisPcAnywhere": false,
+   "hb": {
+    "w": 40,
+    "h": 40,
+    "inView": true
+   },
+   "menuBox": {
+    "x": 88,
+    "w": 300,
+    "visible": true
+   },
+   "h1": "Rawe Ceek",
+   "overflow": false
+  },
+  {
+   "shot": "tablet-landscape-calendar-open.jpg",
+   "device": "tablet-landscape",
+   "page": "calendar",
+   "path": "/",
+   "mode": "wide",
+   "menu": "open",
+   "pages": [
+    "Calendar",
+    "Series settings",
+    "About"
+   ],
+   "pagesVisible": [
+    "Calendar",
+    "Series settings",
+    "About"
+   ],
+   "current": [
+    "Calendar"
+   ],
+   "nav": [
+    "Calendar",
+    "Series",
+    "About"
+   ],
+   "thisPcAnywhere": false,
+   "hb": {
+    "w": 40,
+    "h": 40,
+    "inView": true
+   },
+   "menuBox": {
+    "x": 88,
+    "w": 236,
+    "visible": true
+   },
+   "h1": null,
+   "overflow": false
+  },
+  {
+   "shot": "tablet-landscape-calendar-closed.jpg",
+   "device": "tablet-landscape",
+   "page": "calendar",
+   "path": "/",
+   "mode": "wide",
+   "menu": "closed",
+   "pages": [
+    "Calendar",
+    "Series settings",
+    "About"
+   ],
+   "pagesVisible": [],
+   "current": [
+    "Calendar"
+   ],
+   "nav": [
+    "Calendar",
+    "Series",
+    "About"
+   ],
+   "thisPcAnywhere": false,
+   "hb": {
+    "w": 40,
+    "h": 40,
+    "inView": true
+   },
+   "menuBox": {
+    "x": 88,
+    "w": 66,
+    "visible": true
+   },
+   "h1": null,
+   "overflow": false
+  },
+  {
+   "shot": "tablet-landscape-series-open.jpg",
+   "device": "tablet-landscape",
+   "page": "series",
+   "path": "/series",
+   "mode": "wide",
+   "menu": "open",
+   "pages": [
+    "Calendar",
+    "Series settings",
+    "About"
+   ],
+   "pagesVisible": [
+    "Calendar",
+    "Series settings",
+    "About"
+   ],
+   "current": [
+    "Series settings"
+   ],
+   "nav": [
+    "Calendar",
+    "Series",
+    "About"
+   ],
+   "thisPcAnywhere": false,
+   "hb": {
+    "w": 40,
+    "h": 40,
+    "inView": true
+   },
+   "menuBox": {
+    "x": 88,
+    "w": 236,
+    "visible": true
+   },
+   "h1": "Series settings",
+   "overflow": false
+  },
+  {
+   "shot": "tablet-landscape-series-closed.jpg",
+   "device": "tablet-landscape",
+   "page": "series",
+   "path": "/series",
+   "mode": "wide",
+   "menu": "closed",
+   "pages": [
+    "Calendar",
+    "Series settings",
+    "About"
+   ],
+   "pagesVisible": [],
+   "current": [
+    "Series settings"
+   ],
+   "nav": [
+    "Calendar",
+    "Series",
+    "About"
+   ],
+   "thisPcAnywhere": false,
+   "hb": {
+    "w": 40,
+    "h": 40,
+    "inView": true
+   },
+   "menuBox": {
+    "x": 88,
+    "w": 66,
+    "visible": true
+   },
+   "h1": "Series settings",
+   "overflow": false
+  },
+  {
+   "shot": "tablet-landscape-about-open.jpg",
+   "device": "tablet-landscape",
+   "page": "about",
+   "path": "/about",
+   "mode": "wide",
+   "menu": "open",
+   "pages": [
+    "Calendar",
+    "Series settings",
+    "About"
+   ],
+   "pagesVisible": [
+    "Calendar",
+    "Series settings",
+    "About"
+   ],
+   "current": [
+    "About"
+   ],
+   "nav": [
+    "Calendar",
+    "Series",
+    "About"
+   ],
+   "thisPcAnywhere": false,
+   "hb": {
+    "w": 40,
+    "h": 40,
+    "inView": true
+   },
+   "menuBox": {
+    "x": 88,
+    "w": 236,
+    "visible": true
+   },
+   "h1": "Rawe Ceek",
+   "overflow": false
+  },
+  {
+   "shot": "tablet-landscape-about-closed.jpg",
+   "device": "tablet-landscape",
+   "page": "about",
+   "path": "/about",
+   "mode": "wide",
+   "menu": "closed",
+   "pages": [
+    "Calendar",
+    "Series settings",
+    "About"
+   ],
+   "pagesVisible": [],
+   "current": [
+    "About"
+   ],
+   "nav": [
+    "Calendar",
+    "Series",
+    "About"
+   ],
+   "thisPcAnywhere": false,
+   "hb": {
+    "w": 40,
+    "h": 40,
+    "inView": true
+   },
+   "menuBox": {
+    "x": 88,
+    "w": 66,
+    "visible": true
+   },
+   "h1": "Rawe Ceek",
+   "overflow": false
+  },
+  {
+   "shot": "pc-calendar-open.jpg",
+   "device": "pc",
+   "page": "calendar",
+   "path": "/",
+   "mode": "wide",
+   "menu": "open",
+   "pages": [
+    "Calendar",
+    "Series settings",
+    "This PC",
+    "About"
+   ],
+   "pagesVisible": [
+    "Calendar",
+    "Series settings",
+    "This PC",
+    "About"
+   ],
+   "current": [
+    "Calendar"
+   ],
+   "nav": [
+    "Calendar",
+    "Series",
+    "This PC",
+    "About"
+   ],
+   "thisPcAnywhere": true,
+   "hb": {
+    "w": 40,
+    "h": 40,
+    "inView": true
+   },
+   "menuBox": {
+    "x": 0,
+    "w": 236,
+    "visible": true
+   },
+   "h1": null,
+   "overflow": false
+  },
+  {
+   "shot": "pc-calendar-closed.jpg",
+   "device": "pc",
+   "page": "calendar",
+   "path": "/",
+   "mode": "wide",
+   "menu": "closed",
+   "pages": [
+    "Calendar",
+    "Series settings",
+    "This PC",
+    "About"
+   ],
+   "pagesVisible": [],
+   "current": [
+    "Calendar"
+   ],
+   "nav": [
+    "Calendar",
+    "Series",
+    "This PC",
+    "About"
+   ],
+   "thisPcAnywhere": true,
+   "hb": {
+    "w": 40,
+    "h": 40,
+    "inView": true
+   },
+   "menuBox": {
+    "x": 0,
+    "w": 66,
+    "visible": true
+   },
+   "h1": null,
+   "overflow": false
+  },
+  {
+   "shot": "pc-series-open.jpg",
+   "device": "pc",
+   "page": "series",
+   "path": "/series",
+   "mode": "wide",
+   "menu": "open",
+   "pages": [
+    "Calendar",
+    "Series settings",
+    "This PC",
+    "About"
+   ],
+   "pagesVisible": [
+    "Calendar",
+    "Series settings",
+    "This PC",
+    "About"
+   ],
+   "current": [
+    "Series settings"
+   ],
+   "nav": [
+    "Calendar",
+    "Series",
+    "This PC",
+    "About"
+   ],
+   "thisPcAnywhere": true,
+   "hb": {
+    "w": 40,
+    "h": 40,
+    "inView": true
+   },
+   "menuBox": {
+    "x": 0,
+    "w": 236,
+    "visible": true
+   },
+   "h1": "Series settings",
+   "overflow": false
+  },
+  {
+   "shot": "pc-series-closed.jpg",
+   "device": "pc",
+   "page": "series",
+   "path": "/series",
+   "mode": "wide",
+   "menu": "closed",
+   "pages": [
+    "Calendar",
+    "Series settings",
+    "This PC",
+    "About"
+   ],
+   "pagesVisible": [],
+   "current": [
+    "Series settings"
+   ],
+   "nav": [
+    "Calendar",
+    "Series",
+    "This PC",
+    "About"
+   ],
+   "thisPcAnywhere": true,
+   "hb": {
+    "w": 40,
+    "h": 40,
+    "inView": true
+   },
+   "menuBox": {
+    "x": 0,
+    "w": 66,
+    "visible": true
+   },
+   "h1": "Series settings",
+   "overflow": false
+  },
+  {
+   "shot": "pc-about-open.jpg",
+   "device": "pc",
+   "page": "about",
+   "path": "/about",
+   "mode": "wide",
+   "menu": "open",
+   "pages": [
+    "Calendar",
+    "Series settings",
+    "This PC",
+    "About"
+   ],
+   "pagesVisible": [
+    "Calendar",
+    "Series settings",
+    "This PC",
+    "About"
+   ],
+   "current": [
+    "About"
+   ],
+   "nav": [
+    "Calendar",
+    "Series",
+    "This PC",
+    "About"
+   ],
+   "thisPcAnywhere": true,
+   "hb": {
+    "w": 40,
+    "h": 40,
+    "inView": true
+   },
+   "menuBox": {
+    "x": 0,
+    "w": 236,
+    "visible": true
+   },
+   "h1": "Rawe Ceek",
+   "overflow": false
+  },
+  {
+   "shot": "pc-about-closed.jpg",
+   "device": "pc",
+   "page": "about",
+   "path": "/about",
+   "mode": "wide",
+   "menu": "closed",
+   "pages": [
+    "Calendar",
+    "Series settings",
+    "This PC",
+    "About"
+   ],
+   "pagesVisible": [],
+   "current": [
+    "About"
+   ],
+   "nav": [
+    "Calendar",
+    "Series",
+    "This PC",
+    "About"
+   ],
+   "thisPcAnywhere": true,
+   "hb": {
+    "w": 40,
+    "h": 40,
+    "inView": true
+   },
+   "menuBox": {
+    "x": 0,
+    "w": 66,
+    "visible": true
+   },
+   "h1": "Rawe Ceek",
+   "overflow": false
+  },
+  {
+   "shot": "pc-pc-open.jpg",
+   "device": "pc",
+   "page": "pc",
+   "path": "/pc",
+   "mode": "wide",
+   "menu": "open",
+   "pages": [
+    "Calendar",
+    "Series settings",
+    "This PC",
+    "About"
+   ],
+   "pagesVisible": [
+    "Calendar",
+    "Series settings",
+    "This PC",
+    "About"
+   ],
+   "current": [
+    "This PC"
+   ],
+   "nav": [
+    "Calendar",
+    "Series",
+    "This PC",
+    "About"
+   ],
+   "thisPcAnywhere": true,
+   "hb": {
+    "w": 40,
+    "h": 40,
+    "inView": true
+   },
+   "menuBox": {
+    "x": 0,
+    "w": 236,
+    "visible": true
+   },
+   "h1": "This PC",
+   "overflow": false
+  },
+  {
+   "shot": "pc-pc-closed.jpg",
+   "device": "pc",
+   "page": "pc",
+   "path": "/pc",
+   "mode": "wide",
+   "menu": "closed",
+   "pages": [
+    "Calendar",
+    "Series settings",
+    "This PC",
+    "About"
+   ],
+   "pagesVisible": [],
+   "current": [
+    "This PC"
+   ],
+   "nav": [
+    "Calendar",
+    "Series",
+    "This PC",
+    "About"
+   ],
+   "thisPcAnywhere": true,
+   "hb": {
+    "w": 40,
+    "h": 40,
+    "inView": true
+   },
+   "menuBox": {
+    "x": 0,
+    "w": 66,
+    "visible": true
+   },
+   "h1": "This PC",
+   "overflow": false
+  },
+  {
+   "shot": "pc-narrow-calendar-closed.jpg",
+   "device": "pc-narrow",
+   "page": "calendar",
+   "path": "/",
+   "mode": "narrow",
+   "menu": "closed",
+   "pages": [
+    "Calendar",
+    "Series settings",
+    "This PC",
+    "About"
+   ],
+   "pagesVisible": [],
+   "current": [
+    "Calendar"
+   ],
+   "nav": [
+    "Calendar",
+    "Series",
+    "This PC",
+    "About"
+   ],
+   "thisPcAnywhere": true,
+   "hb": {
+    "w": 40,
+    "h": 40,
+    "inView": true
+   },
+   "menuBox": {
+    "x": -306,
+    "w": 300,
+    "visible": false
+   },
+   "h1": null,
+   "overflow": false
+  },
+  {
+   "shot": "pc-narrow-calendar-open.jpg",
+   "device": "pc-narrow",
+   "page": "calendar",
+   "path": "/",
+   "mode": "narrow",
+   "menu": "open",
+   "pages": [
+    "Calendar",
+    "Series settings",
+    "This PC",
+    "About"
+   ],
+   "pagesVisible": [
+    "Calendar",
+    "Series settings",
+    "This PC",
+    "About"
+   ],
+   "current": [
+    "Calendar"
+   ],
+   "nav": [
+    "Calendar",
+    "Series",
+    "This PC",
+    "About"
+   ],
+   "thisPcAnywhere": true,
+   "hb": {
+    "w": 40,
+    "h": 40,
+    "inView": true
+   },
+   "menuBox": {
+    "x": 0,
+    "w": 300,
+    "visible": true
+   },
+   "h1": null,
+   "overflow": false
+  },
+  {
+   "shot": "pc-narrow-series-closed.jpg",
+   "device": "pc-narrow",
+   "page": "series",
+   "path": "/series",
+   "mode": "narrow",
+   "menu": "closed",
+   "pages": [
+    "Calendar",
+    "Series settings",
+    "This PC",
+    "About"
+   ],
+   "pagesVisible": [],
+   "current": [
+    "Series settings"
+   ],
+   "nav": [
+    "Calendar",
+    "Series",
+    "This PC",
+    "About"
+   ],
+   "thisPcAnywhere": true,
+   "hb": {
+    "w": 40,
+    "h": 40,
+    "inView": true
+   },
+   "menuBox": {
+    "x": -306,
+    "w": 300,
+    "visible": false
+   },
+   "h1": "Series settings",
+   "overflow": false
+  },
+  {
+   "shot": "pc-narrow-series-open.jpg",
+   "device": "pc-narrow",
+   "page": "series",
+   "path": "/series",
+   "mode": "narrow",
+   "menu": "open",
+   "pages": [
+    "Calendar",
+    "Series settings",
+    "This PC",
+    "About"
+   ],
+   "pagesVisible": [
+    "Calendar",
+    "Series settings",
+    "This PC",
+    "About"
+   ],
+   "current": [
+    "Series settings"
+   ],
+   "nav": [
+    "Calendar",
+    "Series",
+    "This PC",
+    "About"
+   ],
+   "thisPcAnywhere": true,
+   "hb": {
+    "w": 40,
+    "h": 40,
+    "inView": true
+   },
+   "menuBox": {
+    "x": 0,
+    "w": 300,
+    "visible": true
+   },
+   "h1": "Series settings",
+   "overflow": false
+  },
+  {
+   "shot": "pc-narrow-about-closed.jpg",
+   "device": "pc-narrow",
+   "page": "about",
+   "path": "/about",
+   "mode": "narrow",
+   "menu": "closed",
+   "pages": [
+    "Calendar",
+    "Series settings",
+    "This PC",
+    "About"
+   ],
+   "pagesVisible": [],
+   "current": [
+    "About"
+   ],
+   "nav": [
+    "Calendar",
+    "Series",
+    "This PC",
+    "About"
+   ],
+   "thisPcAnywhere": true,
+   "hb": {
+    "w": 40,
+    "h": 40,
+    "inView": true
+   },
+   "menuBox": {
+    "x": -306,
+    "w": 300,
+    "visible": false
+   },
+   "h1": "Rawe Ceek",
+   "overflow": false
+  },
+  {
+   "shot": "pc-narrow-about-open.jpg",
+   "device": "pc-narrow",
+   "page": "about",
+   "path": "/about",
+   "mode": "narrow",
+   "menu": "open",
+   "pages": [
+    "Calendar",
+    "Series settings",
+    "This PC",
+    "About"
+   ],
+   "pagesVisible": [
+    "Calendar",
+    "Series settings",
+    "This PC",
+    "About"
+   ],
+   "current": [
+    "About"
+   ],
+   "nav": [
+    "Calendar",
+    "Series",
+    "This PC",
+    "About"
+   ],
+   "thisPcAnywhere": true,
+   "hb": {
+    "w": 40,
+    "h": 40,
+    "inView": true
+   },
+   "menuBox": {
+    "x": 0,
+    "w": 300,
+    "visible": true
+   },
+   "h1": "Rawe Ceek",
+   "overflow": false
+  },
+  {
+   "shot": "pc-narrow-pc-closed.jpg",
+   "device": "pc-narrow",
+   "page": "pc",
+   "path": "/pc",
+   "mode": "narrow",
+   "menu": "closed",
+   "pages": [
+    "Calendar",
+    "Series settings",
+    "This PC",
+    "About"
+   ],
+   "pagesVisible": [],
+   "current": [
+    "This PC"
+   ],
+   "nav": [
+    "Calendar",
+    "Series",
+    "This PC",
+    "About"
+   ],
+   "thisPcAnywhere": true,
+   "hb": {
+    "w": 40,
+    "h": 40,
+    "inView": true
+   },
+   "menuBox": {
+    "x": -306,
+    "w": 300,
+    "visible": false
+   },
+   "h1": "This PC",
+   "overflow": false
+  },
+  {
+   "shot": "pc-narrow-pc-open.jpg",
+   "device": "pc-narrow",
+   "page": "pc",
+   "path": "/pc",
+   "mode": "narrow",
+   "menu": "open",
+   "pages": [
+    "Calendar",
+    "Series settings",
+    "This PC",
+    "About"
+   ],
+   "pagesVisible": [
+    "Calendar",
+    "Series settings",
+    "This PC",
+    "About"
+   ],
+   "current": [
+    "This PC"
+   ],
+   "nav": [
+    "Calendar",
+    "Series",
+    "This PC",
+    "About"
+   ],
+   "thisPcAnywhere": true,
+   "hb": {
+    "w": 40,
+    "h": 40,
+    "inView": true
+   },
+   "menuBox": {
+    "x": 0,
+    "w": 300,
+    "visible": true
+   },
+   "h1": "This PC",
+   "overflow": false
+  },
+  {
+   "shot": "pc-series-markup.jpg",
+   "styles": {
+    "seriesType": "none",
+    "seriesPad": "0px",
+    "plainType": "disc",
+    "plainPad": "40px",
+    "h2Margin": "18.675px",
+    "pMargin": "15px"
+   }
+  },
+  {
+   "shot": "light-phone-about.jpg"
+  },
+  {
+   "shot": "light-pc-about.jpg"
+  },
+  {
+   "shot": "ipados-desktop-site-series-open.jpg",
+   "device": "ipados-desktop-site",
+   "page": "series",
+   "path": "/series",
+   "mode": "wide",
+   "menu": "open",
+   "pages": [
+    "Calendar",
+    "Series settings",
+    "About"
+   ],
+   "pagesVisible": [
+    "Calendar",
+    "Series settings",
+    "About"
+   ],
+   "current": [
+    "Series settings"
+   ],
+   "nav": [
+    "Calendar",
+    "Series",
+    "About"
+   ],
+   "thisPcAnywhere": false,
+   "hb": {
+    "w": 40,
+    "h": 40,
+    "inView": true
+   },
+   "menuBox": {
+    "x": 88,
+    "w": 236,
+    "visible": true
+   },
+   "h1": "Series settings",
+   "overflow": false
+  },
+  {
+   "extra": "ipados-desktop-site",
+   "media": {
+    "coarse": true,
+    "noHover": true,
+    "touch": 5
+   },
+   "pages": [
+    "Calendar",
+    "Series settings",
+    "About"
+   ]
+  },
+  {
+   "shot": null,
+   "device": "linux-touch",
+   "page": "series",
+   "path": "/series",
+   "mode": "narrow",
+   "menu": "closed",
+   "pages": [
+    "Calendar",
+    "Series settings",
+    "About"
+   ],
+   "pagesVisible": [],
+   "current": [
+    "Series settings"
+   ],
+   "nav": [
+    "Calendar",
+    "Series",
+    "About"
+   ],
+   "thisPcAnywhere": false,
+   "hb": {
+    "w": 40,
+    "h": 40,
+    "inView": true
+   },
+   "menuBox": {
+    "x": -306,
+    "w": 300,
+    "visible": false
+   },
+   "h1": "Series settings",
+   "overflow": false
+  },
+  {
+   "extra": "linux-touch",
+   "media": {
+    "coarse": true,
+    "noHover": true,
+    "touch": 1
+   },
+   "pages": [
+    "Calendar",
+    "Series settings",
+    "About"
+   ]
+  }
+ ]
+}
