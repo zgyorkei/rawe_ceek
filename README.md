@@ -219,7 +219,7 @@ The desktop service writes the race data as a service account, never with a kept
 
 ### 5. The first install
 
-Open the Vercel site in Chrome on the PC and choose **Install** (the button on This PC, or the install icon in the address bar). On an Android phone, Chrome's menu > **Add to home screen**. From then on the app updates itself: a new deployment shows the update line, and **Reload** takes it.
+Open the Vercel site in Chrome on the PC and choose **Install** (the button on This PC or on About, or the install icon in the address bar). On an Android phone, Chrome's menu > **Add to home screen**. From then on the app updates itself: a new deployment shows the update line, and **Reload** takes it.
 
 ### 6. The local service, on each PC
 
@@ -255,4 +255,6 @@ On the PC holding the sync's lease, follow [docs/GOOGLE-CALENDAR-SETUP.md](docs/
 - No DPAPI, no Electron safeStorage, no Windows Credential Manager, no OS key store, anywhere. The template does not wire desktop-kit/google-signin's kept session; nothing here uses it.
 - Links to other sites open in a Chrome tab (`src/components/ExternalLink.tsx`), never inside the app window.
 - The navigation (`src/lib/nav.ts`, pwa-kit/nav) is a bar under 600 px, a rail from 600 and the expanded rail from 1200; every quick action in `pwa.config.ts` is one of its routes (the tests check it).
+- The hamburger menu (`src/components/cal/SeriesMenu.tsx`) is on every page, not only the calendar (`src/components/PageFrame.tsx` puts it round Series settings, This PC and About): its Pages section at the top lists Calendar, Series settings and About (and This PC on a PC), marks the current page and, as a drawer on a phone or tablet, closes when a page is tapped; the series switches and the theme follow it. The foot bar, the rail and the top bar still show the same places, so they duplicate the Pages section.
+- This PC is hidden completely on a phone or a tablet (`src/lib/device.ts`): not in the bar, the rail, the menu or any text, and `/pc` there opens the calendar. The device decides, not the window's width: `navigator.userAgentData.mobile`, an iPhone, iPad or Android user agent (also an iPad that says Mac but has touch), or, where the user agent names no operating system, a coarse pointer with no hover; a Windows, ChromeOS or Mac user agent is a PC even with a touch screen. A PC keeps This PC at any window width, and so does the desktop app.
 - No AI on Formula 1 group content (decision D3): the texts are templated.

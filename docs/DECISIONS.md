@@ -57,6 +57,14 @@ Each entry holds the user's words verbatim (a quote is the user's own, never an 
 - Applies to: docs/RW.VIEWS.md, The place under the flag, over the date; src/calendar.css (.rw .hd, .rw .loc); src/components/cal/Bits.tsx (Place)
 - Status: live
 
+## D-RAWECE-0007: RW.MENU.PAGES-IN-HAMBURGER: the pages in the hamburger menu on every page, This PC hidden on a phone or tablet
+
+- Date: 2026-12-21
+- The user: "the series settings screen, about and the calendar should be accessible via the hamburger menu, a phone or tablet should hide the this pc section completely"
+- Decision: The hamburger button and its menu are on every page (Calendar, Series settings, About and This PC), and the menu starts with a Pages section: Calendar, Series settings, About, and This PC on a PC, the current page marked, a tap closing the drawer on a phone or tablet. A phone or tablet hides This PC completely (the bar, the rail, the menu, any text), and /pc there opens the calendar; the device decides (user agent, userAgentData, touch, pointer), not the window's width, so a narrow PC window still shows This PC.
+- Applies to: README.md, The rules this app keeps; docs/RW.VIEWS.md, What is there (point 1); src/lib/device.ts; src/lib/nav.ts; src/components/PageFrame.tsx; src/components/cal/SeriesMenu.tsx
+- Status: live
+
 ## Left out
 
 Quotes the extractor found that are not the user's own words (a template, an agent's example, a quote of someone else), kept so a re-run does not add them again.
