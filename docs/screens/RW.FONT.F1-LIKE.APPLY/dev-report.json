@@ -1,0 +1,2256 @@
+{
+ "mode": "dev",
+ "errors": [],
+ "outside": [],
+ "problems": [],
+ "shots": [
+  {
+   "shot": "phone-month.jpg",
+   "size": "phone",
+   "faces": [
+    "400:unloaded",
+    "400:loaded",
+    "600:unloaded",
+    "600:loaded",
+    "700:unloaded",
+    "700:loaded",
+    "900:unloaded",
+    "900:loaded"
+   ],
+   "families": {
+    "rw": "\"Titillium Web\", \"Segoe UI\", system-ui, sans-serif",
+    "locB": "\"Titillium Web\", \"Segoe UI\", system-ui, sans-serif",
+    "rn": "\"Titillium Web\", \"Segoe UI\", system-ui, sans-serif",
+    "tm": "\"Titillium Web\", \"Segoe UI\", system-ui, sans-serif",
+    "body": "\"Titillium Web\", \"Segoe UI\", system-ui, sans-serif"
+   },
+   "monospaceLeft": [],
+   "overflow": false,
+   "cut": [],
+   "tabular": "tabular-nums",
+   "platform": {
+    ".rw .loc b": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 6
+     }
+    ],
+    ".rw .loc em": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 5
+     }
+    ],
+    ".rw .rn": [
+     {
+      "family": "Titillium Web Black",
+      "custom": true,
+      "glyphs": 16
+     }
+    ],
+    ".rw .tm": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 44
+     },
+     {
+      "family": "Titillium Web SemiBold",
+      "custom": true,
+      "glyphs": 20
+     }
+    ],
+    ".rw .dn": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 12
+     }
+    ],
+    ".rw .seg button": [
+     {
+      "family": "Titillium Web SemiBold",
+      "custom": true,
+      "glyphs": 20
+     }
+    ],
+    ".rw .brand": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 9
+     }
+    ]
+   }
+  },
+  {
+   "shot": "phone-weekend.jpg",
+   "size": "phone",
+   "faces": [
+    "400:unloaded",
+    "400:loaded",
+    "600:unloaded",
+    "600:loaded",
+    "700:unloaded",
+    "700:loaded",
+    "900:unloaded",
+    "900:loaded"
+   ],
+   "families": {
+    "rw": "\"Titillium Web\", \"Segoe UI\", system-ui, sans-serif",
+    "locB": "\"Titillium Web\", \"Segoe UI\", system-ui, sans-serif",
+    "rn": "\"Titillium Web\", \"Segoe UI\", system-ui, sans-serif",
+    "tm": "\"Titillium Web\", \"Segoe UI\", system-ui, sans-serif",
+    "body": "\"Titillium Web\", \"Segoe UI\", system-ui, sans-serif"
+   },
+   "monospaceLeft": [],
+   "overflow": false,
+   "cut": [],
+   "tabular": "tabular-nums",
+   "platform": {
+    ".rw .loc b": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 6
+     }
+    ],
+    ".rw .loc em": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 5
+     }
+    ],
+    ".rw .rn": [
+     {
+      "family": "Titillium Web Black",
+      "custom": true,
+      "glyphs": 16
+     }
+    ],
+    ".rw .tm": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 66
+     },
+     {
+      "family": "Titillium Web SemiBold",
+      "custom": true,
+      "glyphs": 30
+     }
+    ],
+    ".rw .seg button": [
+     {
+      "family": "Titillium Web SemiBold",
+      "custom": true,
+      "glyphs": 29
+     }
+    ],
+    ".rw .brand": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 9
+     }
+    ],
+    ".rw .wd": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 17
+     }
+    ]
+   }
+  },
+  {
+   "shot": "phone-list.jpg",
+   "size": "phone",
+   "faces": [
+    "400:unloaded",
+    "400:loaded",
+    "600:unloaded",
+    "600:loaded",
+    "700:unloaded",
+    "700:loaded",
+    "900:unloaded",
+    "900:loaded"
+   ],
+   "families": {
+    "rw": "\"Titillium Web\", \"Segoe UI\", system-ui, sans-serif",
+    "locB": "\"Titillium Web\", \"Segoe UI\", system-ui, sans-serif",
+    "rn": "\"Titillium Web\", \"Segoe UI\", system-ui, sans-serif",
+    "tm": "\"Titillium Web\", \"Segoe UI\", system-ui, sans-serif",
+    "body": "\"Titillium Web\", \"Segoe UI\", system-ui, sans-serif"
+   },
+   "monospaceLeft": [],
+   "overflow": false,
+   "cut": [],
+   "tabular": "tabular-nums",
+   "platform": {
+    ".rw .loc b": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 48
+     }
+    ],
+    ".rw .loc em": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 42
+     }
+    ],
+    ".rw .rn": [
+     {
+      "family": "Titillium Web Black",
+      "custom": true,
+      "glyphs": 89
+     }
+    ],
+    ".rw .tm": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 66
+     },
+     {
+      "family": "Titillium Web SemiBold",
+      "custom": true,
+      "glyphs": 30
+     }
+    ],
+    ".rw .seg button": [
+     {
+      "family": "Titillium Web SemiBold",
+      "custom": true,
+      "glyphs": 20
+     }
+    ],
+    ".rw .brand": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 9
+     }
+    ],
+    ".rw .wd": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 99
+     }
+    ]
+   }
+  },
+  {
+   "shot": "phone-daysheet.jpg",
+   "size": "phone",
+   "faces": [
+    "400:unloaded",
+    "400:loaded",
+    "600:unloaded",
+    "600:loaded",
+    "700:unloaded",
+    "700:loaded",
+    "900:unloaded",
+    "900:loaded"
+   ],
+   "families": {
+    "rw": "\"Titillium Web\", \"Segoe UI\", system-ui, sans-serif",
+    "locB": "\"Titillium Web\", \"Segoe UI\", system-ui, sans-serif",
+    "rn": "\"Titillium Web\", \"Segoe UI\", system-ui, sans-serif",
+    "tm": "\"Titillium Web\", \"Segoe UI\", system-ui, sans-serif",
+    "body": "\"Titillium Web\", \"Segoe UI\", system-ui, sans-serif"
+   },
+   "monospaceLeft": [],
+   "overflow": false,
+   "cut": [],
+   "tabular": "tabular-nums",
+   "platform": {
+    ".rw .loc b": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 12
+     }
+    ],
+    ".rw .loc em": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 10
+     }
+    ],
+    ".rw .rn": [
+     {
+      "family": "Titillium Web Black",
+      "custom": true,
+      "glyphs": 32
+     }
+    ],
+    ".rw .tm": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 96
+     },
+     {
+      "family": "Titillium Web SemiBold",
+      "custom": true,
+      "glyphs": 30
+     }
+    ],
+    ".rw .dn": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 12
+     }
+    ],
+    ".rw .seg button": [
+     {
+      "family": "Titillium Web SemiBold",
+      "custom": true,
+      "glyphs": 20
+     }
+    ],
+    ".rw .brand": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 9
+     }
+    ],
+    ".rw .pd": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 53
+     }
+    ]
+   }
+  },
+  {
+   "shot": "phone-results.jpg",
+   "size": "phone",
+   "faces": [
+    "400:unloaded",
+    "400:loaded",
+    "600:unloaded",
+    "600:loaded",
+    "700:unloaded",
+    "700:loaded",
+    "900:unloaded",
+    "900:loaded"
+   ],
+   "families": {
+    "rw": "\"Titillium Web\", \"Segoe UI\", system-ui, sans-serif",
+    "locB": "\"Titillium Web\", \"Segoe UI\", system-ui, sans-serif",
+    "rn": "\"Titillium Web\", \"Segoe UI\", system-ui, sans-serif",
+    "tm": "\"Titillium Web\", \"Segoe UI\", system-ui, sans-serif",
+    "body": "\"Titillium Web\", \"Segoe UI\", system-ui, sans-serif"
+   },
+   "monospaceLeft": [],
+   "overflow": false,
+   "cut": [],
+   "tabular": "tabular-nums",
+   "platform": {
+    ".rw .loc b": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 10
+     }
+    ],
+    ".rw .loc em": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 10
+     }
+    ],
+    ".rw .rn": [
+     {
+      "family": "Titillium Web Black",
+      "custom": true,
+      "glyphs": 24
+     }
+    ],
+    ".rw .tm": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 11
+     },
+     {
+      "family": "Titillium Web SemiBold",
+      "custom": true,
+      "glyphs": 5
+     }
+    ],
+    ".rw .dn": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 12
+     }
+    ],
+    ".rw .seg button": [
+     {
+      "family": "Titillium Web SemiBold",
+      "custom": true,
+      "glyphs": 20
+     }
+    ],
+    ".rw .brand": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 9
+     }
+    ],
+    ".rw .rt td": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 47
+     }
+    ],
+    ".rw .pd": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 40
+     }
+    ]
+   }
+  },
+  {
+   "shot": "tablet-portrait-month.jpg",
+   "size": "tablet-portrait",
+   "faces": [
+    "400:unloaded",
+    "400:loaded",
+    "600:unloaded",
+    "600:loaded",
+    "700:unloaded",
+    "700:loaded",
+    "900:unloaded",
+    "900:loaded"
+   ],
+   "families": {
+    "rw": "\"Titillium Web\", \"Segoe UI\", system-ui, sans-serif",
+    "locB": "\"Titillium Web\", \"Segoe UI\", system-ui, sans-serif",
+    "rn": "\"Titillium Web\", \"Segoe UI\", system-ui, sans-serif",
+    "tm": "\"Titillium Web\", \"Segoe UI\", system-ui, sans-serif",
+    "body": "\"Titillium Web\", \"Segoe UI\", system-ui, sans-serif"
+   },
+   "monospaceLeft": [],
+   "overflow": false,
+   "cut": [],
+   "tabular": "tabular-nums",
+   "platform": {
+    ".rw .loc b": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 6
+     }
+    ],
+    ".rw .loc em": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 5
+     }
+    ],
+    ".rw .rn": [
+     {
+      "family": "Titillium Web Black",
+      "custom": true,
+      "glyphs": 16
+     }
+    ],
+    ".rw .tm": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 44
+     },
+     {
+      "family": "Titillium Web SemiBold",
+      "custom": true,
+      "glyphs": 20
+     }
+    ],
+    ".rw .dn": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 12
+     }
+    ],
+    ".rw .seg button": [
+     {
+      "family": "Titillium Web SemiBold",
+      "custom": true,
+      "glyphs": 20
+     }
+    ],
+    ".rw .brand": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 9
+     }
+    ]
+   }
+  },
+  {
+   "shot": "tablet-portrait-weekend.jpg",
+   "size": "tablet-portrait",
+   "faces": [
+    "400:unloaded",
+    "400:loaded",
+    "600:unloaded",
+    "600:loaded",
+    "700:unloaded",
+    "700:loaded",
+    "900:unloaded",
+    "900:loaded"
+   ],
+   "families": {
+    "rw": "\"Titillium Web\", \"Segoe UI\", system-ui, sans-serif",
+    "locB": "\"Titillium Web\", \"Segoe UI\", system-ui, sans-serif",
+    "rn": "\"Titillium Web\", \"Segoe UI\", system-ui, sans-serif",
+    "tm": "\"Titillium Web\", \"Segoe UI\", system-ui, sans-serif",
+    "body": "\"Titillium Web\", \"Segoe UI\", system-ui, sans-serif"
+   },
+   "monospaceLeft": [],
+   "overflow": false,
+   "cut": [],
+   "tabular": "tabular-nums",
+   "platform": {
+    ".rw .loc b": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 6
+     }
+    ],
+    ".rw .loc em": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 5
+     }
+    ],
+    ".rw .rn": [
+     {
+      "family": "Titillium Web Black",
+      "custom": true,
+      "glyphs": 16
+     }
+    ],
+    ".rw .tm": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 66
+     },
+     {
+      "family": "Titillium Web SemiBold",
+      "custom": true,
+      "glyphs": 30
+     }
+    ],
+    ".rw .seg button": [
+     {
+      "family": "Titillium Web SemiBold",
+      "custom": true,
+      "glyphs": 29
+     }
+    ],
+    ".rw .brand": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 9
+     }
+    ],
+    ".rw .wd": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 17
+     }
+    ]
+   }
+  },
+  {
+   "shot": "tablet-portrait-list.jpg",
+   "size": "tablet-portrait",
+   "faces": [
+    "400:unloaded",
+    "400:loaded",
+    "600:unloaded",
+    "600:loaded",
+    "700:unloaded",
+    "700:loaded",
+    "900:unloaded",
+    "900:loaded"
+   ],
+   "families": {
+    "rw": "\"Titillium Web\", \"Segoe UI\", system-ui, sans-serif",
+    "locB": "\"Titillium Web\", \"Segoe UI\", system-ui, sans-serif",
+    "rn": "\"Titillium Web\", \"Segoe UI\", system-ui, sans-serif",
+    "tm": "\"Titillium Web\", \"Segoe UI\", system-ui, sans-serif",
+    "body": "\"Titillium Web\", \"Segoe UI\", system-ui, sans-serif"
+   },
+   "monospaceLeft": [],
+   "overflow": false,
+   "cut": [],
+   "tabular": "tabular-nums",
+   "platform": {
+    ".rw .loc b": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 48
+     }
+    ],
+    ".rw .loc em": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 42
+     }
+    ],
+    ".rw .rn": [
+     {
+      "family": "Titillium Web Black",
+      "custom": true,
+      "glyphs": 89
+     }
+    ],
+    ".rw .tm": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 66
+     },
+     {
+      "family": "Titillium Web SemiBold",
+      "custom": true,
+      "glyphs": 30
+     }
+    ],
+    ".rw .seg button": [
+     {
+      "family": "Titillium Web SemiBold",
+      "custom": true,
+      "glyphs": 20
+     }
+    ],
+    ".rw .brand": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 9
+     }
+    ],
+    ".rw .wd": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 99
+     }
+    ]
+   }
+  },
+  {
+   "shot": "tablet-portrait-daysheet.jpg",
+   "size": "tablet-portrait",
+   "faces": [
+    "400:unloaded",
+    "400:loaded",
+    "600:unloaded",
+    "600:loaded",
+    "700:unloaded",
+    "700:loaded",
+    "900:unloaded",
+    "900:loaded"
+   ],
+   "families": {
+    "rw": "\"Titillium Web\", \"Segoe UI\", system-ui, sans-serif",
+    "locB": "\"Titillium Web\", \"Segoe UI\", system-ui, sans-serif",
+    "rn": "\"Titillium Web\", \"Segoe UI\", system-ui, sans-serif",
+    "tm": "\"Titillium Web\", \"Segoe UI\", system-ui, sans-serif",
+    "body": "\"Titillium Web\", \"Segoe UI\", system-ui, sans-serif"
+   },
+   "monospaceLeft": [],
+   "overflow": false,
+   "cut": [],
+   "tabular": "tabular-nums",
+   "platform": {
+    ".rw .loc b": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 12
+     }
+    ],
+    ".rw .loc em": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 10
+     }
+    ],
+    ".rw .rn": [
+     {
+      "family": "Titillium Web Black",
+      "custom": true,
+      "glyphs": 32
+     }
+    ],
+    ".rw .tm": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 96
+     },
+     {
+      "family": "Titillium Web SemiBold",
+      "custom": true,
+      "glyphs": 30
+     }
+    ],
+    ".rw .dn": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 12
+     }
+    ],
+    ".rw .seg button": [
+     {
+      "family": "Titillium Web SemiBold",
+      "custom": true,
+      "glyphs": 20
+     }
+    ],
+    ".rw .brand": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 9
+     }
+    ],
+    ".rw .pd": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 53
+     }
+    ]
+   }
+  },
+  {
+   "shot": "tablet-portrait-results.jpg",
+   "size": "tablet-portrait",
+   "faces": [
+    "400:unloaded",
+    "400:loaded",
+    "600:unloaded",
+    "600:loaded",
+    "700:unloaded",
+    "700:loaded",
+    "900:unloaded",
+    "900:loaded"
+   ],
+   "families": {
+    "rw": "\"Titillium Web\", \"Segoe UI\", system-ui, sans-serif",
+    "locB": "\"Titillium Web\", \"Segoe UI\", system-ui, sans-serif",
+    "rn": "\"Titillium Web\", \"Segoe UI\", system-ui, sans-serif",
+    "tm": "\"Titillium Web\", \"Segoe UI\", system-ui, sans-serif",
+    "body": "\"Titillium Web\", \"Segoe UI\", system-ui, sans-serif"
+   },
+   "monospaceLeft": [],
+   "overflow": false,
+   "cut": [],
+   "tabular": "tabular-nums",
+   "platform": {
+    ".rw .loc b": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 10
+     }
+    ],
+    ".rw .loc em": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 10
+     }
+    ],
+    ".rw .rn": [
+     {
+      "family": "Titillium Web Black",
+      "custom": true,
+      "glyphs": 24
+     }
+    ],
+    ".rw .tm": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 11
+     },
+     {
+      "family": "Titillium Web SemiBold",
+      "custom": true,
+      "glyphs": 5
+     }
+    ],
+    ".rw .dn": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 12
+     }
+    ],
+    ".rw .seg button": [
+     {
+      "family": "Titillium Web SemiBold",
+      "custom": true,
+      "glyphs": 20
+     }
+    ],
+    ".rw .brand": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 9
+     }
+    ],
+    ".rw .rt td": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 49
+     }
+    ],
+    ".rw .pd": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 40
+     }
+    ]
+   }
+  },
+  {
+   "shot": "tablet-landscape-month.jpg",
+   "size": "tablet-landscape",
+   "faces": [
+    "400:unloaded",
+    "400:loaded",
+    "600:unloaded",
+    "600:loaded",
+    "700:unloaded",
+    "700:loaded",
+    "900:unloaded",
+    "900:loaded"
+   ],
+   "families": {
+    "rw": "\"Titillium Web\", \"Segoe UI\", system-ui, sans-serif",
+    "locB": "\"Titillium Web\", \"Segoe UI\", system-ui, sans-serif",
+    "rn": "\"Titillium Web\", \"Segoe UI\", system-ui, sans-serif",
+    "tm": "\"Titillium Web\", \"Segoe UI\", system-ui, sans-serif",
+    "body": "\"Titillium Web\", \"Segoe UI\", system-ui, sans-serif"
+   },
+   "monospaceLeft": [],
+   "overflow": false,
+   "cut": [],
+   "tabular": "tabular-nums",
+   "platform": {
+    ".rw .loc b": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 42
+     }
+    ],
+    ".rw .loc em": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 54
+     }
+    ],
+    ".rw .rn": [
+     {
+      "family": "Titillium Web SemiBold",
+      "custom": true,
+      "glyphs": 105
+     }
+    ],
+    ".rw .tm": [
+     {
+      "family": "Titillium Web SemiBold",
+      "custom": true,
+      "glyphs": 30
+     }
+    ],
+    ".rw .dn": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 12
+     }
+    ],
+    ".rw .seg button": [
+     {
+      "family": "Titillium Web SemiBold",
+      "custom": true,
+      "glyphs": 20
+     }
+    ],
+    ".rw .brand": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 9
+     }
+    ]
+   }
+  },
+  {
+   "shot": "tablet-landscape-weekend.jpg",
+   "size": "tablet-landscape",
+   "faces": [
+    "400:unloaded",
+    "400:loaded",
+    "600:unloaded",
+    "600:loaded",
+    "700:unloaded",
+    "700:loaded",
+    "900:unloaded",
+    "900:loaded"
+   ],
+   "families": {
+    "rw": "\"Titillium Web\", \"Segoe UI\", system-ui, sans-serif",
+    "locB": "\"Titillium Web\", \"Segoe UI\", system-ui, sans-serif",
+    "rn": "\"Titillium Web\", \"Segoe UI\", system-ui, sans-serif",
+    "tm": "\"Titillium Web\", \"Segoe UI\", system-ui, sans-serif",
+    "body": "\"Titillium Web\", \"Segoe UI\", system-ui, sans-serif"
+   },
+   "monospaceLeft": [],
+   "overflow": false,
+   "cut": [],
+   "tabular": "tabular-nums",
+   "platform": {
+    ".rw .loc b": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 6
+     }
+    ],
+    ".rw .loc em": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 5
+     }
+    ],
+    ".rw .rn": [
+     {
+      "family": "Titillium Web Black",
+      "custom": true,
+      "glyphs": 16
+     }
+    ],
+    ".rw .tm": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 66
+     },
+     {
+      "family": "Titillium Web SemiBold",
+      "custom": true,
+      "glyphs": 30
+     }
+    ],
+    ".rw .seg button": [
+     {
+      "family": "Titillium Web SemiBold",
+      "custom": true,
+      "glyphs": 29
+     }
+    ],
+    ".rw .brand": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 9
+     }
+    ],
+    ".rw .wd": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 17
+     }
+    ]
+   }
+  },
+  {
+   "shot": "tablet-landscape-list.jpg",
+   "size": "tablet-landscape",
+   "faces": [
+    "400:unloaded",
+    "400:loaded",
+    "600:unloaded",
+    "600:loaded",
+    "700:unloaded",
+    "700:loaded",
+    "900:unloaded",
+    "900:loaded"
+   ],
+   "families": {
+    "rw": "\"Titillium Web\", \"Segoe UI\", system-ui, sans-serif",
+    "locB": "\"Titillium Web\", \"Segoe UI\", system-ui, sans-serif",
+    "rn": "\"Titillium Web\", \"Segoe UI\", system-ui, sans-serif",
+    "tm": "\"Titillium Web\", \"Segoe UI\", system-ui, sans-serif",
+    "body": "\"Titillium Web\", \"Segoe UI\", system-ui, sans-serif"
+   },
+   "monospaceLeft": [],
+   "overflow": false,
+   "cut": [],
+   "tabular": "tabular-nums",
+   "platform": {
+    ".rw .loc b": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 48
+     }
+    ],
+    ".rw .loc em": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 42
+     }
+    ],
+    ".rw .rn": [
+     {
+      "family": "Titillium Web Black",
+      "custom": true,
+      "glyphs": 89
+     }
+    ],
+    ".rw .tm": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 66
+     },
+     {
+      "family": "Titillium Web SemiBold",
+      "custom": true,
+      "glyphs": 30
+     }
+    ],
+    ".rw .seg button": [
+     {
+      "family": "Titillium Web SemiBold",
+      "custom": true,
+      "glyphs": 20
+     }
+    ],
+    ".rw .brand": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 9
+     }
+    ],
+    ".rw .wd": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 99
+     }
+    ]
+   }
+  },
+  {
+   "shot": "tablet-landscape-daysheet.jpg",
+   "size": "tablet-landscape",
+   "faces": [
+    "400:unloaded",
+    "400:loaded",
+    "600:unloaded",
+    "600:loaded",
+    "700:unloaded",
+    "700:loaded",
+    "900:unloaded",
+    "900:loaded"
+   ],
+   "families": {
+    "rw": "\"Titillium Web\", \"Segoe UI\", system-ui, sans-serif",
+    "locB": "\"Titillium Web\", \"Segoe UI\", system-ui, sans-serif",
+    "rn": "\"Titillium Web\", \"Segoe UI\", system-ui, sans-serif",
+    "tm": "\"Titillium Web\", \"Segoe UI\", system-ui, sans-serif",
+    "body": "\"Titillium Web\", \"Segoe UI\", system-ui, sans-serif"
+   },
+   "monospaceLeft": [],
+   "overflow": false,
+   "cut": [],
+   "tabular": "tabular-nums",
+   "platform": {
+    ".rw .loc b": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 42
+     }
+    ],
+    ".rw .loc em": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 54
+     }
+    ],
+    ".rw .rn": [
+     {
+      "family": "Titillium Web SemiBold",
+      "custom": true,
+      "glyphs": 105
+     }
+    ],
+    ".rw .tm": [
+     {
+      "family": "Titillium Web SemiBold",
+      "custom": true,
+      "glyphs": 30
+     }
+    ],
+    ".rw .dn": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 12
+     }
+    ],
+    ".rw .seg button": [
+     {
+      "family": "Titillium Web SemiBold",
+      "custom": true,
+      "glyphs": 20
+     }
+    ],
+    ".rw .brand": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 9
+     }
+    ],
+    ".rw .pd": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 49
+     }
+    ]
+   }
+  },
+  {
+   "shot": "tablet-landscape-results.jpg",
+   "size": "tablet-landscape",
+   "faces": [
+    "400:unloaded",
+    "400:loaded",
+    "600:unloaded",
+    "600:loaded",
+    "700:unloaded",
+    "700:loaded",
+    "900:unloaded",
+    "900:loaded"
+   ],
+   "families": {
+    "rw": "\"Titillium Web\", \"Segoe UI\", system-ui, sans-serif",
+    "locB": "\"Titillium Web\", \"Segoe UI\", system-ui, sans-serif",
+    "rn": "\"Titillium Web\", \"Segoe UI\", system-ui, sans-serif",
+    "tm": "\"Titillium Web\", \"Segoe UI\", system-ui, sans-serif",
+    "body": "\"Titillium Web\", \"Segoe UI\", system-ui, sans-serif"
+   },
+   "monospaceLeft": [],
+   "overflow": false,
+   "cut": [],
+   "tabular": "tabular-nums",
+   "platform": {
+    ".rw .loc b": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 42
+     }
+    ],
+    ".rw .loc em": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 54
+     }
+    ],
+    ".rw .rn": [
+     {
+      "family": "Titillium Web SemiBold",
+      "custom": true,
+      "glyphs": 105
+     }
+    ],
+    ".rw .tm": [
+     {
+      "family": "Titillium Web SemiBold",
+      "custom": true,
+      "glyphs": 30
+     }
+    ],
+    ".rw .dn": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 12
+     }
+    ],
+    ".rw .seg button": [
+     {
+      "family": "Titillium Web SemiBold",
+      "custom": true,
+      "glyphs": 20
+     }
+    ],
+    ".rw .brand": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 9
+     }
+    ],
+    ".rw .rt td": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 49
+     }
+    ],
+    ".rw .pd": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 40
+     }
+    ]
+   }
+  },
+  {
+   "shot": "pc-month.jpg",
+   "size": "pc",
+   "faces": [
+    "400:unloaded",
+    "400:loaded",
+    "600:unloaded",
+    "600:loaded",
+    "700:unloaded",
+    "700:loaded",
+    "900:unloaded",
+    "900:loaded"
+   ],
+   "families": {
+    "rw": "\"Titillium Web\", \"Segoe UI\", system-ui, sans-serif",
+    "locB": "\"Titillium Web\", \"Segoe UI\", system-ui, sans-serif",
+    "rn": "\"Titillium Web\", \"Segoe UI\", system-ui, sans-serif",
+    "tm": "\"Titillium Web\", \"Segoe UI\", system-ui, sans-serif",
+    "body": "\"Titillium Web\", \"Segoe UI\", system-ui, sans-serif"
+   },
+   "monospaceLeft": [],
+   "overflow": false,
+   "cut": [],
+   "tabular": "tabular-nums",
+   "platform": {
+    ".rw .loc b": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 42
+     }
+    ],
+    ".rw .loc em": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 54
+     }
+    ],
+    ".rw .rn": [
+     {
+      "family": "Titillium Web SemiBold",
+      "custom": true,
+      "glyphs": 108
+     }
+    ],
+    ".rw .tm": [
+     {
+      "family": "Titillium Web SemiBold",
+      "custom": true,
+      "glyphs": 30
+     }
+    ],
+    ".rw .dn": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 12
+     }
+    ],
+    ".rw .seg button": [
+     {
+      "family": "Titillium Web SemiBold",
+      "custom": true,
+      "glyphs": 20
+     }
+    ],
+    ".rw .brand": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 9
+     }
+    ]
+   }
+  },
+  {
+   "shot": "pc-weekend.jpg",
+   "size": "pc",
+   "faces": [
+    "400:unloaded",
+    "400:loaded",
+    "600:unloaded",
+    "600:loaded",
+    "700:unloaded",
+    "700:loaded",
+    "900:unloaded",
+    "900:loaded"
+   ],
+   "families": {
+    "rw": "\"Titillium Web\", \"Segoe UI\", system-ui, sans-serif",
+    "locB": "\"Titillium Web\", \"Segoe UI\", system-ui, sans-serif",
+    "rn": "\"Titillium Web\", \"Segoe UI\", system-ui, sans-serif",
+    "tm": "\"Titillium Web\", \"Segoe UI\", system-ui, sans-serif",
+    "body": "\"Titillium Web\", \"Segoe UI\", system-ui, sans-serif"
+   },
+   "monospaceLeft": [],
+   "overflow": false,
+   "cut": [],
+   "tabular": "tabular-nums",
+   "platform": {
+    ".rw .loc b": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 6
+     }
+    ],
+    ".rw .loc em": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 5
+     }
+    ],
+    ".rw .rn": [
+     {
+      "family": "Titillium Web Black",
+      "custom": true,
+      "glyphs": 16
+     }
+    ],
+    ".rw .tm": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 66
+     },
+     {
+      "family": "Titillium Web SemiBold",
+      "custom": true,
+      "glyphs": 30
+     }
+    ],
+    ".rw .seg button": [
+     {
+      "family": "Titillium Web SemiBold",
+      "custom": true,
+      "glyphs": 29
+     }
+    ],
+    ".rw .brand": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 9
+     }
+    ],
+    ".rw .wd": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 17
+     }
+    ]
+   }
+  },
+  {
+   "shot": "pc-list.jpg",
+   "size": "pc",
+   "faces": [
+    "400:unloaded",
+    "400:loaded",
+    "600:unloaded",
+    "600:loaded",
+    "700:unloaded",
+    "700:loaded",
+    "900:unloaded",
+    "900:loaded"
+   ],
+   "families": {
+    "rw": "\"Titillium Web\", \"Segoe UI\", system-ui, sans-serif",
+    "locB": "\"Titillium Web\", \"Segoe UI\", system-ui, sans-serif",
+    "rn": "\"Titillium Web\", \"Segoe UI\", system-ui, sans-serif",
+    "tm": "\"Titillium Web\", \"Segoe UI\", system-ui, sans-serif",
+    "body": "\"Titillium Web\", \"Segoe UI\", system-ui, sans-serif"
+   },
+   "monospaceLeft": [],
+   "overflow": false,
+   "cut": [],
+   "tabular": "tabular-nums",
+   "platform": {
+    ".rw .loc b": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 48
+     }
+    ],
+    ".rw .loc em": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 42
+     }
+    ],
+    ".rw .rn": [
+     {
+      "family": "Titillium Web Black",
+      "custom": true,
+      "glyphs": 89
+     }
+    ],
+    ".rw .tm": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 66
+     },
+     {
+      "family": "Titillium Web SemiBold",
+      "custom": true,
+      "glyphs": 30
+     }
+    ],
+    ".rw .seg button": [
+     {
+      "family": "Titillium Web SemiBold",
+      "custom": true,
+      "glyphs": 20
+     }
+    ],
+    ".rw .brand": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 9
+     }
+    ],
+    ".rw .wd": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 99
+     }
+    ]
+   }
+  },
+  {
+   "shot": "pc-daysheet.jpg",
+   "size": "pc",
+   "faces": [
+    "400:unloaded",
+    "400:loaded",
+    "600:unloaded",
+    "600:loaded",
+    "700:unloaded",
+    "700:loaded",
+    "900:unloaded",
+    "900:loaded"
+   ],
+   "families": {
+    "rw": "\"Titillium Web\", \"Segoe UI\", system-ui, sans-serif",
+    "locB": "\"Titillium Web\", \"Segoe UI\", system-ui, sans-serif",
+    "rn": "\"Titillium Web\", \"Segoe UI\", system-ui, sans-serif",
+    "tm": "\"Titillium Web\", \"Segoe UI\", system-ui, sans-serif",
+    "body": "\"Titillium Web\", \"Segoe UI\", system-ui, sans-serif"
+   },
+   "monospaceLeft": [],
+   "overflow": false,
+   "cut": [],
+   "tabular": "tabular-nums",
+   "platform": {
+    ".rw .loc b": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 42
+     }
+    ],
+    ".rw .loc em": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 54
+     }
+    ],
+    ".rw .rn": [
+     {
+      "family": "Titillium Web SemiBold",
+      "custom": true,
+      "glyphs": 108
+     }
+    ],
+    ".rw .tm": [
+     {
+      "family": "Titillium Web SemiBold",
+      "custom": true,
+      "glyphs": 30
+     }
+    ],
+    ".rw .dn": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 12
+     }
+    ],
+    ".rw .seg button": [
+     {
+      "family": "Titillium Web SemiBold",
+      "custom": true,
+      "glyphs": 20
+     }
+    ],
+    ".rw .brand": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 9
+     }
+    ],
+    ".rw .pd": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 49
+     }
+    ]
+   }
+  },
+  {
+   "shot": "pc-results.jpg",
+   "size": "pc",
+   "faces": [
+    "400:unloaded",
+    "400:loaded",
+    "600:unloaded",
+    "600:loaded",
+    "700:unloaded",
+    "700:loaded",
+    "900:unloaded",
+    "900:loaded"
+   ],
+   "families": {
+    "rw": "\"Titillium Web\", \"Segoe UI\", system-ui, sans-serif",
+    "locB": "\"Titillium Web\", \"Segoe UI\", system-ui, sans-serif",
+    "rn": "\"Titillium Web\", \"Segoe UI\", system-ui, sans-serif",
+    "tm": "\"Titillium Web\", \"Segoe UI\", system-ui, sans-serif",
+    "body": "\"Titillium Web\", \"Segoe UI\", system-ui, sans-serif"
+   },
+   "monospaceLeft": [],
+   "overflow": false,
+   "cut": [],
+   "tabular": "tabular-nums",
+   "platform": {
+    ".rw .loc b": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 42
+     }
+    ],
+    ".rw .loc em": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 54
+     }
+    ],
+    ".rw .rn": [
+     {
+      "family": "Titillium Web SemiBold",
+      "custom": true,
+      "glyphs": 108
+     }
+    ],
+    ".rw .tm": [
+     {
+      "family": "Titillium Web SemiBold",
+      "custom": true,
+      "glyphs": 30
+     }
+    ],
+    ".rw .dn": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 12
+     }
+    ],
+    ".rw .seg button": [
+     {
+      "family": "Titillium Web SemiBold",
+      "custom": true,
+      "glyphs": 20
+     }
+    ],
+    ".rw .brand": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 9
+     }
+    ],
+    ".rw .rt td": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 49
+     }
+    ],
+    ".rw .pd": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 40
+     }
+    ]
+   }
+  },
+  {
+   "shot": "phone-page-series.jpg",
+   "size": "phone",
+   "faces": [
+    "400:unloaded",
+    "400:loaded",
+    "600:unloaded",
+    "600:loaded",
+    "700:unloaded",
+    "700:loaded",
+    "900:unloaded",
+    "900:unloaded"
+   ],
+   "families": {
+    "rw": "\"Titillium Web\", \"Segoe UI\", system-ui, sans-serif",
+    "locB": null,
+    "rn": null,
+    "tm": null,
+    "body": "\"Titillium Web\", \"Segoe UI\", system-ui, sans-serif"
+   },
+   "monospaceLeft": [],
+   "overflow": false,
+   "cut": [],
+   "tabular": "tabular-nums",
+   "platform": {
+    ".rw .brand": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 9
+     }
+    ],
+    ".rw h1": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 15
+     }
+    ]
+   }
+  },
+  {
+   "shot": "phone-page-about.jpg",
+   "size": "phone",
+   "faces": [
+    "400:unloaded",
+    "400:loaded",
+    "600:unloaded",
+    "600:loaded",
+    "700:unloaded",
+    "700:loaded",
+    "900:unloaded",
+    "900:unloaded"
+   ],
+   "families": {
+    "rw": "\"Titillium Web\", \"Segoe UI\", system-ui, sans-serif",
+    "locB": null,
+    "rn": null,
+    "tm": null,
+    "body": "\"Titillium Web\", \"Segoe UI\", system-ui, sans-serif"
+   },
+   "monospaceLeft": [],
+   "overflow": false,
+   "cut": [],
+   "tabular": "tabular-nums",
+   "platform": {
+    ".rw .brand": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 9
+     }
+    ],
+    ".rw h1": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 9
+     }
+    ],
+    ".rw .about p": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 1147
+     }
+    ]
+   }
+  },
+  {
+   "shot": "pc-page-series.jpg",
+   "size": "pc",
+   "faces": [
+    "400:unloaded",
+    "400:loaded",
+    "600:unloaded",
+    "600:loaded",
+    "700:unloaded",
+    "700:loaded",
+    "900:unloaded",
+    "900:unloaded"
+   ],
+   "families": {
+    "rw": "\"Titillium Web\", \"Segoe UI\", system-ui, sans-serif",
+    "locB": null,
+    "rn": null,
+    "tm": null,
+    "body": "\"Titillium Web\", \"Segoe UI\", system-ui, sans-serif"
+   },
+   "monospaceLeft": [],
+   "overflow": false,
+   "cut": [],
+   "tabular": "tabular-nums",
+   "platform": {
+    ".rw .brand": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 9
+     }
+    ],
+    ".rw h1": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 15
+     }
+    ]
+   }
+  },
+  {
+   "shot": "pc-page-about.jpg",
+   "size": "pc",
+   "faces": [
+    "400:unloaded",
+    "400:loaded",
+    "600:unloaded",
+    "600:loaded",
+    "700:unloaded",
+    "700:loaded",
+    "900:unloaded",
+    "900:unloaded"
+   ],
+   "families": {
+    "rw": "\"Titillium Web\", \"Segoe UI\", system-ui, sans-serif",
+    "locB": null,
+    "rn": null,
+    "tm": null,
+    "body": "\"Titillium Web\", \"Segoe UI\", system-ui, sans-serif"
+   },
+   "monospaceLeft": [],
+   "overflow": false,
+   "cut": [],
+   "tabular": "tabular-nums",
+   "platform": {
+    ".rw .brand": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 9
+     }
+    ],
+    ".rw h1": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 9
+     }
+    ],
+    ".rw .about p": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 1162
+     }
+    ]
+   }
+  }
+ ],
+ "accents": {
+  "pc-weekend": {
+   "changed": 2,
+   "platform": {
+    ".rw .loc b": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 9
+     }
+    ],
+    ".rw .loc em": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 6
+     }
+    ],
+    ".rw .rn": [
+     {
+      "family": "Titillium Web Black",
+      "custom": true,
+      "glyphs": 54
+     }
+    ],
+    ".rw .tm": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 66
+     },
+     {
+      "family": "Titillium Web SemiBold",
+      "custom": true,
+      "glyphs": 30
+     }
+    ],
+    ".rw .seg button": [
+     {
+      "family": "Titillium Web SemiBold",
+      "custom": true,
+      "glyphs": 29
+     }
+    ],
+    ".rw .brand": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 9
+     }
+    ],
+    ".rw .wd": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 17
+     }
+    ]
+   },
+   "loaded": [
+    "400 U+0-FF, U+131,",
+    "600 U+0-FF, U+131,",
+    "700 U+0-FF, U+131,",
+    "900 U+100-2BA, U+2",
+    "900 U+0-FF, U+131,"
+   ]
+  },
+  "phone-weekend": {
+   "changed": 2,
+   "platform": {
+    ".rw .loc b": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 9
+     }
+    ],
+    ".rw .loc em": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 6
+     }
+    ],
+    ".rw .rn": [
+     {
+      "family": "Titillium Web Black",
+      "custom": true,
+      "glyphs": 52
+     }
+    ],
+    ".rw .tm": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 66
+     },
+     {
+      "family": "Titillium Web SemiBold",
+      "custom": true,
+      "glyphs": 30
+     }
+    ],
+    ".rw .seg button": [
+     {
+      "family": "Titillium Web SemiBold",
+      "custom": true,
+      "glyphs": 29
+     }
+    ],
+    ".rw .brand": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 9
+     }
+    ],
+    ".rw .wd": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 17
+     }
+    ]
+   },
+   "loaded": [
+    "400 U+0-FF, U+131,",
+    "600 U+0-FF, U+131,",
+    "700 U+0-FF, U+131,",
+    "900 U+100-2BA, U+2",
+    "900 U+0-FF, U+131,"
+   ]
+  },
+  "pc-month": {
+   "changed": 3,
+   "platform": {
+    ".rw .loc b": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 50
+     }
+    ],
+    ".rw .loc em": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 56
+     }
+    ],
+    ".rw .rn": [
+     {
+      "family": "Titillium Web SemiBold",
+      "custom": true,
+      "glyphs": 144
+     }
+    ],
+    ".rw .tm": [
+     {
+      "family": "Titillium Web SemiBold",
+      "custom": true,
+      "glyphs": 30
+     }
+    ],
+    ".rw .dn": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 12
+     }
+    ],
+    ".rw .seg button": [
+     {
+      "family": "Titillium Web SemiBold",
+      "custom": true,
+      "glyphs": 20
+     }
+    ],
+    ".rw .brand": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 9
+     }
+    ]
+   },
+   "loaded": [
+    "400 U+0-FF, U+131,",
+    "600 U+100-2BA, U+2",
+    "600 U+0-FF, U+131,",
+    "700 U+0-FF, U+131,",
+    "900 U+0-FF, U+131,"
+   ]
+  }
+ },
+ "parity": {
+  "chrome": {
+   "version": "159.0.8154.113",
+   "platform": {
+    ".rw .loc b": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 42
+     }
+    ],
+    ".rw .loc em": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 54
+     }
+    ],
+    ".rw .rn": [
+     {
+      "family": "Titillium Web SemiBold",
+      "custom": true,
+      "glyphs": 108
+     }
+    ],
+    ".rw .tm": [
+     {
+      "family": "Titillium Web SemiBold",
+      "custom": true,
+      "glyphs": 30
+     }
+    ],
+    ".rw .dn": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 12
+     }
+    ],
+    ".rw .seg button": [
+     {
+      "family": "Titillium Web SemiBold",
+      "custom": true,
+      "glyphs": 20
+     }
+    ],
+    ".rw .brand": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 9
+     }
+    ]
+   }
+  },
+  "msedge": {
+   "version": "159.0.4402.78",
+   "platform": {
+    ".rw .loc b": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 42
+     }
+    ],
+    ".rw .loc em": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 54
+     }
+    ],
+    ".rw .rn": [
+     {
+      "family": "Titillium Web SemiBold",
+      "custom": true,
+      "glyphs": 108
+     }
+    ],
+    ".rw .tm": [
+     {
+      "family": "Titillium Web SemiBold",
+      "custom": true,
+      "glyphs": 30
+     }
+    ],
+    ".rw .dn": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 12
+     }
+    ],
+    ".rw .seg button": [
+     {
+      "family": "Titillium Web SemiBold",
+      "custom": true,
+      "glyphs": 20
+     }
+    ],
+    ".rw .brand": [
+     {
+      "family": "Titillium Web",
+      "custom": true,
+      "glyphs": 9
+     }
+    ]
+   }
+  },
+  "sameBoxes": true,
+  "boxes": {
+   "chrome": [
+    [
+     ".rw .bar",
+     [
+      1400,
+      53
+     ]
+    ],
+    [
+     ".rw .month",
+     [
+      1140,
+      1078.8
+     ]
+    ],
+    [
+     ".rw .cell.ev .loc b",
+     [
+      40.3,
+      14.9
+     ]
+    ],
+    [
+     ".rw .cell.ev .rn",
+     [
+      151.7,
+      11.9
+     ]
+    ],
+    [
+     ".rw .cell.ev .sr .tm",
+     [
+      27.3,
+      16
+     ]
+    ],
+    [
+     ".rw .brand",
+     [
+      87.9,
+      20
+     ]
+    ]
+   ],
+   "msedge": [
+    [
+     ".rw .bar",
+     [
+      1400,
+      53
+     ]
+    ],
+    [
+     ".rw .month",
+     [
+      1140,
+      1078.8
+     ]
+    ],
+    [
+     ".rw .cell.ev .loc b",
+     [
+      40.3,
+      14.9
+     ]
+    ],
+    [
+     ".rw .cell.ev .rn",
+     [
+      151.7,
+      11.9
+     ]
+    ],
+    [
+     ".rw .cell.ev .sr .tm",
+     [
+      27.3,
+      16
+     ]
+    ],
+    [
+     ".rw .brand",
+     [
+      87.9,
+      20
+     ]
+    ]
+   ]
+  }
+ }
+}

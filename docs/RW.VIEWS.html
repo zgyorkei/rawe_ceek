@@ -63,6 +63,13 @@
 <p>Screens (tablet landscape 1180 x 820, portrait 820 x 1180, PC 1366 x 768, phone 390 x 844; Mexico City, Austin, Miami, Las Vegas) and their measures: <code>docs/screens/RW.PLACE-NAME.UNDER-FLAG/</code>. Details: <code>docs/RW.VIEWS.md</code>.</p>
 </div>
 
+<h2>The font (RW.FONT.F1-LIKE.APPLY)</h2>
+<div class="box">
+<p>The user, 23 Dec 2026, on the four choices of RW.FONT.F1-LIKE.CHOICES: "A Titillium Web", times, dates and tables "the same font everywhere", headlines "wide (expanded)". Every view and page is set in Titillium Web (self-hosted in <code>public/fonts/titillium-web/</code>, SIL Open Font License, credited on About) through one <code>--sans</code> stack in <code>src/calendar.css</code>; the pit wall's monospace is gone and the figures are tabular.</p>
+<p><b>Wide names.</b> Titillium Web has no width axis, so the race names (weekend card, list banner, day sheet: weight 900, <code>.07em</code> tracking, capitals; the day card <code>.05em</code>) are as wide as choice A showed them. The wider tracking cuts no place name and does not break the 118 px month cell.</p>
+<p>Screens at a phone, tablet portrait and landscape and a PC window, the accented names (México, São Paulo, őű), Chrome against Edge at 1400 x 900, and the offline About page, with the browser's own report of the fonts it used: <code>docs/screens/RW.FONT.F1-LIKE.APPLY/</code>. Details: <code>docs/RW.VIEWS.md</code> and the README.</p>
+</div>
+
 <h2>Gates</h2>
 <p>Type check, the whole unit suite (with <code>test/views.test.ts</code>, 23 cases) and the production build, through <code>aao run --heavy</code>. Results: see the chat report and the note on RW.VIEWS.</p>
 

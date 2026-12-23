@@ -92,6 +92,28 @@ views (landscape and portrait)".
 - The Chrome app and the desktop app draw this one page from the same `src/calendar.css`, so a PC shows no difference
   between them: `docs/CHROME-PARITY.html` says so.
 
+## The font (RW.FONT.F1-LIKE.APPLY)
+
+The user, 23 Dec 2026, on the four choices of RW.FONT.F1-LIKE.CHOICES: "A Titillium Web", times, dates and tables "the same
+font everywhere", headlines "wide (expanded)". Every view and page is now set in Titillium Web (self-hosted, OFL), through
+one `--sans` stack in `src/calendar.css`; the pit wall's monospace is gone.
+
+- Month cell and day card: the place (the city bold with `.04em` tracking, the country in small capitals), the date, the
+  race name in weight 900 with `.05em` tracking on the day card (`.cell.card .rn`), the sessions' times in the same font
+  with tabular figures.
+- Weekend card (`.wh .rn`), list banner (`.lt > .rn`) and day sheet (`.ph .rn`): the race name in weight 900, `.07em`
+  tracking, in capitals: the wide look. Titillium Web has no width axis, so tracking is how "wide" is met.
+- The results table (`.rt`), the weather table (`.wxt`) and the champion ladder (`.ladder`): 13 to 13.5 px, tabular figures.
+- Checked at a phone (390 x 844), a tablet in portrait (820 x 1180) and landscape (1180 x 820) and a PC window
+  (1366 x 768), over the month, the weekend, the list, the day sheet and the results, and the Series settings and About
+  pages: `docs/screens/RW.FONT.F1-LIKE.APPLY/` (Edge launched by Playwright itself, no debugging port). In every shot the
+  browser reported Titillium Web (the Black, SemiBold, Bold and Regular faces) for the names, labels, times and tables, no
+  element was left in a monospace, nothing came from outside, and there was no sideways scroll. The wider tracking cuts no
+  place name and does not break the 118 px month cell.
+- Accents: México, São Paulo and the Hungarian "Magyar Nagydíj, Mogyoród: őű ŐŰ árvíztűrő tükörfúrógép" put into the real
+  name elements render in Titillium Web, the Latin Extended file loading for ő and ű (`accents-*.jpg`).
+- Chrome and Edge at 1400 x 900 draw the same boxes (`parity-1400-*.jpg`): the desktop app window is that page.
+
 ## Looking at it without Firebase
 
 A development build opened with `?demo` reads `test/fixtures/demo/race-data.json`: the real sync

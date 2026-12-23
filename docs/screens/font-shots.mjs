@@ -53,6 +53,8 @@ const SCENES = { nov: { at: null }, jan: { at: '2027-01-16T12:00:00Z' } };
 /** what the page must be set in: the selectors probed with the platform fonts of the first nodes they match */
 const PROBES = ['.rw .loc b', '.rw .loc em', '.rw .rn', '.rw .tm', '.rw .dn', '.rw .seg button', '.rw .brand', '.rw .rt td', '.rw .ladder td', '.rw .wd', '.rw .pd', '.rw h1', '.rw .about p'];
 const OUTSIDE_FONT = /fonts\.(googleapis|gstatic)|fontsource|jsdelivr|typekit|use\.fontawesome|cdnjs|unpkg/i;
+/** CDP names the face it used by its face name ('Titillium Web Black', 'Titillium Web SemiBold'), so the family test is on the start of the name */
+const isTitillium = (/** @type {{ family: string, custom: boolean }} */ f) => /^Titillium Web/.test(f.family) && f.custom;
 
 /** @type {string[]} */
 const errors = [];
@@ -138,7 +140,7 @@ async function shot(page, name, size) {
   await page.screenshot({ path: path.join(OUT, `${name}.jpg`), type: 'jpeg', quality: 82 });
   const st = await page.evaluate(STATE);
   const fonts = await platformFonts(page);
-  const wrong = Object.entries(fonts).filter(([, list]) => list.some((f) => f.family !== 'Titillium Web' || !f.custom)).map(([sel, list]) => `${sel}: ${list.map((f) => f.family + (f.custom ? '' : ' (system)')).join(', ')}`);
+  const wrong = Object.entries(fonts).filter(([, list]) => list.some((f) => !isTitillium(f))).map(([sel, list]) => `${sel}: ${list.map((f) => f.family + (f.custom ? '' : ' (system)')).join(', ')}`);
   if (wrong.length) problems.push(`${name}: not Titillium Web: ${wrong.join('; ')}`);
   if (st.monospaceLeft.length) problems.push(`${name}: still a monospace: ${st.monospaceLeft.join('; ')}`);
   if (st.overflow) problems.push(`${name}: sideways scroll`);
@@ -248,10 +250,11 @@ async function accents() {
       await page.evaluate(() => document.fonts.ready);
       const fonts = await platformFonts(page);
       // every glyph of the three strings must come from Titillium Web: no system font in the list of the nodes that hold them
-      const bad = Object.entries(fonts).filter(([sel, list]) => /\.loc b|\.loc em|\.rn/.test(sel) && list.some((f) => f.family !== 'Titillium Web'));
+      const bad = Object.entries(fonts).filter(([sel, list]) => /\.loc b|\.loc em|\.rn/.test(sel) && list.some((f) => !isTitillium(f)));
       if (bad.length) problems.push(`accents ${size} ${view}: a name is not all in Titillium Web: ${JSON.stringify(bad)}`);
       const loaded = await page.evaluate(() => [...document.fonts].filter((f) => f.status === 'loaded').map((f) => `${f.weight} ${f.unicodeRange.slice(0, 14)}`));
-      if (!loaded.some((l) => l.includes('U+0100'))) problems.push(`accents ${size} ${view}: the Latin Extended file (ő, ű) was not loaded`);
+      // Chrome writes the unicode-range of the Latin Extended file as 'U+100-2BA, ...'
+      if (!loaded.some((l) => l.includes('U+100-'))) problems.push(`accents ${size} ${view}: the Latin Extended file (ő, ű) was not loaded`);
       await page.screenshot({ path: path.join(OUT, `accents-${size}-${view}.jpg`), type: 'jpeg', quality: 82 });
       result[`${size}-${view}`] = { changed, platform: fonts, loaded };
       await ctx.close();
@@ -284,7 +287,7 @@ async function parity() {
       await page.evaluate(() => document.fonts.ready);
       await page.screenshot({ path: path.join(OUT, `parity-1400-${channel}.jpg`), type: 'jpeg', quality: 82 });
       const fonts = await platformFonts(page);
-      const wrong = Object.entries(fonts).filter(([, list]) => list.some((f) => f.family !== 'Titillium Web'));
+      const wrong = Object.entries(fonts).filter(([, list]) => list.some((f) => !isTitillium(f)));
       if (wrong.length) problems.push(`parity ${channel}: not Titillium Web: ${JSON.stringify(wrong)}`);
       boxes[channel] = await page.evaluate(() => ['.rw .bar', '.rw .month', '.rw .cell.ev .loc b', '.rw .cell.ev .rn', '.rw .cell.ev .sr .tm', '.rw .brand'].map((s) => {
         const e = document.querySelector(s); const r = e?.getBoundingClientRect();
@@ -339,7 +342,7 @@ async function offline() {
     await page.waitForSelector('.rw main.page h1', { timeout: 30_000 });
     await page.evaluate(() => document.fonts.ready);
     const fonts = await platformFonts(page);
-    const wrong = Object.entries(fonts).filter(([, list]) => list.some((f) => f.family !== 'Titillium Web' || !f.custom));
+    const wrong = Object.entries(fonts).filter(([, list]) => list.some((f) => !isTitillium(f)));
     if (!Object.keys(fonts).length || wrong.length) problems.push(`offline: the About page is not in Titillium Web: ${JSON.stringify(wrong)}`);
     await page.screenshot({ path: path.join(OUT, 'offline-about-pc.jpg'), type: 'jpeg', quality: 82 });
     res.offlinePlatform = fonts;

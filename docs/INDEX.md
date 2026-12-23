@@ -7,24 +7,26 @@ with the orchestrator, `aao docs find <words>`, then `aao docs get <id>#<section
 
 ## Live documents
 
-- [README.md](../README.md) (7.4k): Rawe Ceek is a racing calendar PWA for Formula 1, Formula 2, Formula 3, F1 Academy, the FIA WEC and Formula E, for private use.
+- [README.md](../README.md) (8.1k): Rawe Ceek is a racing calendar PWA for Formula 1, Formula 2, Formula 3, F1 Academy, the FIA WEC and Formula E, for private use.
   - [Every day](../README.md#every-day) 210
   - [The data](../README.md#the-data) 480
   - [The sync](../README.md#the-sync) 1.8k
   - [Your settings: export and import (RW.BACKUP)](../README.md#your-settings-export-and-import-rwbackup) 250
   - [The calendar feed is private (RW.CAL-SYNC.FEED-PRIVATE)](../README.md#the-calendar-feed-is-private-rwcal-syncfeed-private) 710
   - [The icon (RW.ICON.MAKE)](../README.md#the-icon-rwiconmake) 350
+  - [The font (RW.FONT.F1-LIKE.APPLY)](../README.md#the-font-rwfontf1-likeapply) 650
   - [The kits](../README.md#the-kits) 540
   - [The first setup, once (your steps)](../README.md#the-first-setup-once-your-steps) 2k
   - [The rules this app keeps](../README.md#the-rules-this-app-keeps) 520
-- [docs/DECISIONS.md](DECISIONS.md) (1.6k): The user's decisions on rawe_ceek, each with the user's own words verbatim, the decision in one line, where it applies and its status.
+- [docs/DECISIONS.md](DECISIONS.md) (2k): The user's decisions on rawe_ceek, each with the user's own words verbatim, the decision in one line, where it applies and its status.
   - [D-RAWECE-0001: RW.CAL-SYNC: each series in the user's own calendar, in one click, kept in step](DECISIONS.md#d-rawece-0001-rwcal-sync-each-series-in-the-users-own-calendar-in-one-click-kept-in-step) 130
   - [D-RAWECE-0002: Hungaroring: the corner is the last one onto the start/finish straight](DECISIONS.md#d-rawece-0002-hungaroring-the-corner-is-the-last-one-onto-the-startfinish-straight) 130
   - [D-RAWECE-0003: RW.SCHEDULE.VERCEL-LIMIT: one schedule calls both apps' job routes](DECISIONS.md#d-rawece-0003-rwschedulevercel-limit-one-schedule-calls-both-apps-job-routes) 230
   - [D-RAWECE-0004: RW.CAL-SYNC.FEED-PRIVATE: the calendar feed only behind a secret link](DECISIONS.md#d-rawece-0004-rwcal-syncfeed-private-the-calendar-feed-only-behind-a-secret-link) 200
   - [D-RAWECE-0005: RW.CAL-SYNC.GOOGLE-API: the sessions written into the user's Google Calendar through its API](DECISIONS.md#d-rawece-0005-rwcal-syncgoogle-api-the-sessions-written-into-the-users-google-calendar-through-its-api) 220
-  - [D-RAWECE-0006: RW.PLACE-NAME.UNDER-FLAG: the place name under the flag and over the date, in every view](DECISIONS.md#d-rawece-0006-rwplace-nameunder-flag-the-place-name-under-the-flag-and-over-the-date-in-every-view) 290
-  - [D-RAWECE-0007: RW.MENU.PAGES-IN-HAMBURGER: the pages in the hamburger menu on every page, This PC hidden on a phone or tablet](DECISIONS.md#d-rawece-0007-rwmenupages-in-hamburger-the-pages-in-the-hamburger-menu-on-every-page-this-pc-hidden-on-a-phone-or-tablet) 350
+  - [D-RAWECE-0006: RW.PLACE-NAME.UNDER-FLAG: the place name under the flag and over the date, in every view](DECISIONS.md#d-rawece-0006-rwplace-nameunder-flag-the-place-name-under-the-flag-and-over-the-date-in-every-view) 240
+  - [D-RAWECE-0007: RW.MENU.PAGES-IN-HAMBURGER: the pages in the hamburger menu on every page, This PC hidden on a phone or tablet](DECISIONS.md#d-rawece-0007-rwmenupages-in-hamburger-the-pages-in-the-hamburger-menu-on-every-page-this-pc-hidden-on-a-phone-or-tablet) 270
+  - [D-RAWECE-0008: RW.FONT.F1-LIKE.APPLY: Titillium Web in the whole app, the same font for times and tables, wide headlines](DECISIONS.md#d-rawece-0008-rwfontf1-likeapply-titillium-web-in-the-whole-app-the-same-font-for-times-and-tables-wide-headlines) 340
   - [Left out](DECISIONS.md#left-out) 40
 - [docs/GOOGLE-CALENDAR-SETUP.md](GOOGLE-CALENDAR-SETUP.md) (3.9k): Rawe Ceek, item RW.CAL-SYNC.GOOGLE-API, written 17 Dec 2026.
   - [What this sets up](GOOGLE-CALENDAR-SETUP.md#what-this-sets-up) 450
@@ -41,11 +43,12 @@ with the orchestrator, `aao docs find <words>`, then `aao docs get <id>#<section
   - [How to turn it off](GOOGLE-CALENDAR-SETUP.md#how-to-turn-it-off) 160
   - [The fallback: External, In production](GOOGLE-CALENDAR-SETUP.md#the-fallback-external-in-production) 220
   - [For reference](GOOGLE-CALENDAR-SETUP.md#for-reference) 190
-- [docs/RW.VIEWS.md](RW.VIEWS.md) (3.7k): What item RW.VIEWS built on item/RW.VIEWS (base 99b7516, item/RW.ART.FINAL), in the look the user picked on RW.DESIGN:
-  - [What is there](RW.VIEWS.md#what-is-there) 1.2k
-  - [The photo credit (RW.VIEWS.PHOTO-CREDITS.MAKE)](RW.VIEWS.md#the-photo-credit-rwviewsphoto-creditsmake) 660
-  - [Q's follow-up on RW.DESIGN](RW.VIEWS.md#qs-follow-up-on-rwdesign) 230
+- [docs/RW.VIEWS.md](RW.VIEWS.md) (4.2k): What item RW.VIEWS built on item/RW.VIEWS (base 99b7516, item/RW.ART.FINAL), in the look the user picked on RW.DESIGN:
+  - [What is there](RW.VIEWS.md#what-is-there) 1.1k
+  - [The photo credit (RW.VIEWS.PHOTO-CREDITS.MAKE)](RW.VIEWS.md#the-photo-credit-rwviewsphoto-creditsmake) 720
+  - [Q's follow-up on RW.DESIGN](RW.VIEWS.md#qs-follow-up-on-rwdesign) 250
   - [The place under the flag, over the date (RW.PLACE-NAME.UNDER-FLAG)](RW.VIEWS.md#the-place-under-the-flag-over-the-date-rwplace-nameunder-flag) 680
+  - [The font (RW.FONT.F1-LIKE.APPLY)](RW.VIEWS.md#the-font-rwfontf1-likeapply) 500
   - [Looking at it without Firebase](RW.VIEWS.md#looking-at-it-without-firebase) 110
   - [Gates](RW.VIEWS.md#gates) 70
   - [Screens (Edge, launched by Playwright itself; PC 1400 x 900, phone 390 x 844)](RW.VIEWS.md#screens-edge-launched-by-playwright-itself-pc-1400-x-900-phone-390-x-844) 110
@@ -58,7 +61,7 @@ with the orchestrator, `aao docs find <words>`, then `aao docs get <id>#<section
   - [5. Settings](research/RW.CAL-SYNC.md#5-settings) 190
   - [6. Desktop app, Chrome app and phone](research/RW.CAL-SYNC.md#6-desktop-app-chrome-app-and-phone) 110
   - [7. Open](research/RW.CAL-SYNC.md#7-open) 70
-- [docs/research/RW.FONT.F1-LIKE.md](research/RW.FONT.F1-LIKE.md) (4.2k): Research for the work item RW.FONT.F1-LIKE.CHOICES, 2026-12-23. The same content as RW.FONT.F1-LIKE.html (which is self-contained).
+- [docs/research/RW.FONT.F1-LIKE.md](research/RW.FONT.F1-LIKE.md) (4.2k): Research for the work item RW.FONT.F1-LIKE.CHOICES, 2026-12-23.
   - [1. The official Formula 1 typeface](research/RW.FONT.F1-LIKE.md#1-the-official-formula-1-typeface) 270
   - [2. What the owner's own rules say](research/RW.FONT.F1-LIKE.md#2-what-the-owners-own-rules-say) 350
   - [3. What the FIA uses](research/RW.FONT.F1-LIKE.md#3-what-the-fia-uses) 180

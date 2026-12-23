@@ -65,6 +65,15 @@ Each entry holds the user's words verbatim (a quote is the user's own, never an 
 - Applies to: README.md, The rules this app keeps; docs/RW.VIEWS.md, What is there (point 1); src/lib/device.ts; src/lib/nav.ts; src/components/PageFrame.tsx; src/components/cal/SeriesMenu.tsx
 - Status: live
 
+## D-RAWECE-0008: RW.FONT.F1-LIKE.APPLY: Titillium Web in the whole app, the same font for times and tables, wide headlines
+
+- Date: 2026-12-23
+- The user: "also try to check and see if the official FIA / F1 font can be used, or something real close to it"
+- The user: "1. Which font do you pick for the whole app? Answer: A Titillium Web. Comment: (none) 2. Times, dates and the tables: the same font as the names, or keep today's monospace for numbers? Answer: the same font everywhere. Comment: (none) 3. Headlines (race and place names): wide, expanded letters, or normal width? Answer: wide (expanded). Comment: (none)"
+- Decision: The official Formula 1 and FIA fonts cannot be used (their licences forbid it), so the app is set in Titillium Web, the open font (SIL OFL) Formula 1 itself names, self-hosted and never loaded from an outside site; the times, dates and tables are in the same font (tabular figures) and the monospace is gone; Titillium Web has no width axis, so the "wide" race and place names are its weight 900 with open tracking (.07em, .05em on a day card), as choice A showed them.
+- Applies to: README.md, The font; docs/RW.VIEWS.md, The font; docs/research/RW.FONT.F1-LIKE.html; public/fonts/titillium-web/; src/fonts.css; src/calendar.css (--sans, .rn rules); src/pages/About.tsx (the credit)
+- Status: live
+
 ## Left out
 
 Quotes the extractor found that are not the user's own words (a template, an agent's example, a quote of someone else), kept so a re-run does not add them again.
