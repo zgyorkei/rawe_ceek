@@ -58,6 +58,15 @@ with the orchestrator, `aao docs find <words>`, then `aao docs get <id>#<section
   - [5. Settings](research/RW.CAL-SYNC.md#5-settings) 190
   - [6. Desktop app, Chrome app and phone](research/RW.CAL-SYNC.md#6-desktop-app-chrome-app-and-phone) 110
   - [7. Open](research/RW.CAL-SYNC.md#7-open) 70
+- [docs/research/RW.FONT.F1-LIKE.md](research/RW.FONT.F1-LIKE.md) (4.2k): Research for the work item RW.FONT.F1-LIKE.CHOICES, 2026-12-23. The same content as RW.FONT.F1-LIKE.html (which is self-contained).
+  - [1. The official Formula 1 typeface](research/RW.FONT.F1-LIKE.md#1-the-official-formula-1-typeface) 270
+  - [2. What the owner's own rules say](research/RW.FONT.F1-LIKE.md#2-what-the-owners-own-rules-say) 350
+  - [3. What the FIA uses](research/RW.FONT.F1-LIKE.md#3-what-the-fia-uses) 180
+  - [4. May either be used in this app?](research/RW.FONT.F1-LIKE.md#4-may-either-be-used-in-this-app) 420
+  - [5. Look-alikes under a licence that allows embedding](research/RW.FONT.F1-LIKE.md#5-look-alikes-under-a-licence-that-allows-embedding) 1.9k
+  - [6. The four choices shown in the app](research/RW.FONT.F1-LIKE.md#6-the-four-choices-shown-in-the-app) 350
+  - [7. What is not verified](research/RW.FONT.F1-LIKE.md#7-what-is-not-verified) 160
+  - [8. Sources](research/RW.FONT.F1-LIKE.md#8-sources) 290
 - [docs/research/RW.RESEARCH.FE.md](research/RW.RESEARCH.FE.md) (24k): Item RW.RESEARCH.FE, researched on 2026-11-29 by John of the Lone Gunmen (helpers read web pages, Wikipedia and Wikimedia Commons; I re-read the terms, the robots file, the calendar, race and resul...
   - [Contents](research/RW.RESEARCH.FE.md#contents) 160
   - [Short answer](research/RW.RESEARCH.FE.md#short-answer) 870
