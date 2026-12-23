@@ -39,10 +39,11 @@ with the orchestrator, `aao docs find <words>`, then `aao docs get <id>#<section
   - [How to turn it off](GOOGLE-CALENDAR-SETUP.md#how-to-turn-it-off) 160
   - [The fallback: External, In production](GOOGLE-CALENDAR-SETUP.md#the-fallback-external-in-production) 220
   - [For reference](GOOGLE-CALENDAR-SETUP.md#for-reference) 190
-- [docs/RW.VIEWS.md](RW.VIEWS.md) (2.8k): What item RW.VIEWS built on item/RW.VIEWS (base 99b7516, item/RW.ART.FINAL), in the look the user picked on RW.DESIGN:
+- [docs/RW.VIEWS.md](RW.VIEWS.md) (3.6k): What item RW.VIEWS built on item/RW.VIEWS (base 99b7516, item/RW.ART.FINAL), in the look the user picked on RW.DESIGN:
   - [What is there](RW.VIEWS.md#what-is-there) 990
   - [The photo credit (RW.VIEWS.PHOTO-CREDITS.MAKE)](RW.VIEWS.md#the-photo-credit-rwviewsphoto-creditsmake) 660
   - [Q's follow-up on RW.DESIGN](RW.VIEWS.md#qs-follow-up-on-rwdesign) 230
+  - [The place under the flag, over the date (RW.PLACE-NAME.UNDER-FLAG)](RW.VIEWS.md#the-place-under-the-flag-over-the-date-rwplace-nameunder-flag) 680
   - [Looking at it without Firebase](RW.VIEWS.md#looking-at-it-without-firebase) 110
   - [Gates](RW.VIEWS.md#gates) 70
   - [Screens (Edge, launched by Playwright itself; PC 1400 x 900, phone 390 x 844)](RW.VIEWS.md#screens-edge-launched-by-playwright-itself-pc-1400-x-900-phone-390-x-844) 110
