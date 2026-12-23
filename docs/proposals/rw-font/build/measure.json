@@ -3885,5 +3885,76 @@
     }
    }
   }
+ },
+ "jost": {
+  "family": "Jost",
+  "license": "OFL-1.1",
+  "weights": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "variable": true,
+  "subsets": [
+   "cyrillic",
+   "latin",
+   "latin-ext"
+  ],
+  "variants": {
+   "vf-wght": {
+    "upm": 1000,
+    "missingHU": "",
+    "missingES": "",
+    "missingPT": "",
+    "missingExtra": "",
+    "digitWidths": [
+     0.6,
+     0.45,
+     0.569,
+     0.546,
+     0.583,
+     0.564,
+     0.576,
+     0.525,
+     0.546,
+     0.576
+    ],
+    "tabularDefault": false,
+    "tnum": true,
+    "lnum": false,
+    "zero": false,
+    "smcp": false,
+    "c2sc": false,
+    "capHeight": 0.7,
+    "xHeight": 0.46,
+    "capsAvgAdvance": 0.609,
+    "widthOfO": 0.79,
+    "capsWideness": 0.871,
+    "mexicoCityEm": 5.89,
+    "axes": {
+     "wght": {
+      "name": "Weight",
+      "min": 100,
+      "default": 400,
+      "max": 900
+     }
+    },
+    "glyphs": 407,
+    "sizeLatin": 26576,
+    "sizeExt": 17104,
+    "names": {
+     "full": "Jost Regular",
+     "version": "Version 3.710",
+     "copyright": "Copyright 2020 The Jost Project Authors (https://github.com/indestructible-type/Jost)",
+     "license": null
+    }
+   }
+  }
  }
 }
