@@ -132,4 +132,8 @@ describe('the credit', () => {
     expect(about).toMatch(/Accademia di\s+Belle Arti di Urbino/);
     expect(about).toMatch(/gives no right to any Formula 1 or FIA\s+mark/);
   });
+
+  it('keeps the space after Weather: (JSX drops whitespace between text and an element on the same line)', () => {
+    expect(about).toContain('Weather: <ExternalLink');
+  });
 });

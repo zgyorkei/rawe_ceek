@@ -46,9 +46,6 @@ const SIZES = {
   'tablet-landscape': { viewport: { width: 1180, height: 820 }, isMobile: true, hasTouch: true },
   pc: { viewport: { width: 1366, height: 768 } },
 };
-// the demo's own month (November 2026) has finished sessions for the results sheet, Las Vegas and, in a month cell, a race
-// weekend; January 2027 has Mexico City (Formula E)
-const SCENES = { nov: { at: null }, jan: { at: '2027-01-16T12:00:00Z' } };
 
 /** what the page must be set in: the selectors probed with the platform fonts of the first nodes they match */
 const PROBES = ['.rw .loc b', '.rw .loc em', '.rw .rn', '.rw .tm', '.rw .dn', '.rw .seg button', '.rw .brand', '.rw .rt td', '.rw .ladder td', '.rw .wd', '.rw .pd', '.rw h1', '.rw .about p'];
@@ -183,6 +180,25 @@ async function openView(page, view, narrow) {
   return true;
 }
 
+/**
+ * About, scrolled to the Credits list so that the Font and Weather lines are in the picture; the rendered text is checked too,
+ * since JSX drops the space between a text and an element on the same line ('Weather:Weather data by ...' once)
+ * @param {import('playwright-core').Page} page @param {string} tag
+ */
+async function showCredits(page, tag) {
+  const text = await page.locator('ul.credits').innerText();
+  if (!/Font: Titillium Web, Copyright/.test(text)) problems.push(`${tag}: the Font credit line is missing or reads wrong: ${JSON.stringify(text.slice(0, 400))}`);
+  if (!/Weather: Weather data by Open-Meteo\.com, CC BY 4\.0\./.test(text)) problems.push(`${tag}: the Weather credit line is missing or reads wrong`);
+  // the Credits heading at the top of the window; when the outline lines above them are too many for the Font and Weather lines to
+  // fit under it (a phone), the Font line goes to the top instead, so that the list's own lines fill the window
+  const inView = () => page.evaluate(() => [...document.querySelectorAll('ul.credits li')]
+    .filter((li) => /^(Font|Weather):/.test(li.textContent ?? ''))
+    .every((li) => { const r = li.getBoundingClientRect(); return r.top >= 0 && r.bottom <= window.innerHeight; }));
+  await page.locator('.rw .about h2', { hasText: 'Credits' }).evaluate((h) => h.scrollIntoView({ block: 'start' }));
+  if (!(await inView())) await page.locator('ul.credits li', { hasText: /^Font:/ }).evaluate((li) => li.scrollIntoView({ block: 'start' }));
+  if (!(await inView())) problems.push(`${tag}: the Font and Weather lines are not both in the picture after scrolling to Credits`);
+}
+
 /** the dev screens: every view at every size */
 async function devViews() {
   const browser = await chromium.launch({ channel: 'msedge', headless: true });
@@ -210,6 +226,7 @@ async function devViews() {
         listen(page, `${size} ${id}`);
         await page.goto(`${BASE}${route}`, { waitUntil: 'domcontentloaded', timeout: 180_000 });
         await page.waitForSelector('.rw main.page h1', { timeout: 180_000 });
+        if (id === 'about') await showCredits(page, `${size} ${id}`);
         await shot(page, `${size}-page-${id}`, size);
         await ctx.close();
       }
@@ -272,8 +289,8 @@ async function parity() {
   /** @type {Record<string, unknown>} */
   const boxes = {};
   for (const channel of ['chrome', 'msedge']) {
-    /** @type {import('playwright-core').Browser | null} */
-    let browser = null;
+    /** @type {import('playwright-core').Browser} */
+    let browser;
     try { browser = await chromium.launch({ channel, headless: true }); } catch (e) { out[channel] = `not launched: ${String(e).split('\n')[0]}`; continue; }
     try {
       const ctx = await browser.newContext({ viewport: { width: 1400, height: 900 } });
@@ -344,6 +361,7 @@ async function offline() {
     const fonts = await platformFonts(page);
     const wrong = Object.entries(fonts).filter(([, list]) => list.some((f) => !isTitillium(f)));
     if (!Object.keys(fonts).length || wrong.length) problems.push(`offline: the About page is not in Titillium Web: ${JSON.stringify(wrong)}`);
+    await showCredits(page, 'offline about');
     await page.screenshot({ path: path.join(OUT, 'offline-about-pc.jpg'), type: 'jpeg', quality: 82 });
     res.offlinePlatform = fonts;
     res.offlineFaces = await page.evaluate(() => [...document.fonts].filter((f) => f.family.replace(/["']/g, '') === 'Titillium Web').map((f) => `${f.weight}:${f.status}`));
@@ -355,7 +373,7 @@ async function offline() {
 }
 
 /** @type {Record<string, unknown>} */
-let extra = {};
+let extra;
 try {
   if (mode === 'dev') {
     await devViews();

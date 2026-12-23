@@ -62,7 +62,7 @@ export default function About() {
           font that gives no right to any Formula 1 or FIA mark.
         </li>
         <li>
-          Weather:<ExternalLink href={CREDIT_URL}>Weather data by Open-Meteo.com</ExternalLink>, CC BY 4.0.
+          Weather: <ExternalLink href={CREDIT_URL}>Weather data by Open-Meteo.com</ExternalLink>, CC BY 4.0.
         </li>
         {credits.pictures.map(({ key, corner, picture }) => (
           <li key={key}>
