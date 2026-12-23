@@ -70,7 +70,7 @@ export default function SettingsBackup() {
     const backup = makeBackup({ ...current(), now });
     try {
       const saved = await saveFile(backupFileName(now), backupText(backup));
-      setSaid(saved ? `Saved ${backupFileName(now)}${backup.notifications ? ', with the notification settings' : ' (sign in under Series to include the notification settings)'}.` : 'Not saved.');
+      setSaid(saved ? `Saved ${backupFileName(now)}${backup.notifications ? ', with the notification settings' : ' (sign in under Series settings to include the notification settings)'}.` : 'Not saved.');
     } catch (err) {
       setSaid(`Not saved: ${(err as Error).message}`);
     }
@@ -96,7 +96,7 @@ export default function SettingsBackup() {
       setCalApp: (app) => calAppStore.set(app),
       ...(fb && user ? { saveNotifications: (s: NotificationSettings) => saveNotificationSettings(fb.db, s) } : {}),
     });
-    const note = result.notifications === 'sign in first' ? ' The notification settings in the file were left as they are: sign in under Series and import again to take them.' : '';
+    const note = result.notifications === 'sign in first' ? ' The notification settings in the file were left as they are: sign in under Series settings and import again to take them.' : '';
     setSaid(`Imported ${pending.name}.${note}`);
     setPending(null);
   };
@@ -139,7 +139,7 @@ export default function SettingsBackup() {
               </tbody>
             </table>
           )}
-          {pending.backup.notifications && !user && <p>The file&rsquo;s notification settings need a sign-in (under Series); without one they are left as they are.</p>}
+          {pending.backup.notifications && !user && <p>The file&rsquo;s notification settings need a sign-in (under Series settings); without one they are left as they are.</p>}
           <p>
             <button type="button" onClick={onApply} disabled={pending.changes.length === 0}>Apply</button>{' '}
             <button type="button" onClick={() => setPending(null)}>Cancel</button>

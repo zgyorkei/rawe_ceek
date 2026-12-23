@@ -30,7 +30,7 @@ export default function ThisPc() {
       <section>
         <h1>This PC</h1>
         <p>
-          The local service does not answer here. On a phone that is expected. On a PC, see the README&apos;s &quot;The local
+          The local service does not answer here. See the README&apos;s &quot;The local
           service&quot;: it runs {APP.name}&apos;s jobs and the work Chrome cannot do, and Chrome asks once whether this site may
           reach it.
         </p>

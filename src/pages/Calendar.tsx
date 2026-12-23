@@ -1,6 +1,7 @@
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useLocation } from 'react-router';
 import { autoView, dayIndex, entriesOf, monthSpan, nextWeekend, weekendsNow, weekendsOf, type Entry, type View, type ViewChoice } from '../lib/calendar';
+import { onPhoneOrTablet } from '../lib/device';
 import { dayFromSearch } from '../lib/notifySettings';
 import { prefsStore, usePrefs } from '../lib/prefs';
 import type { Session } from '../lib/raceData';
@@ -11,8 +12,10 @@ import { CalContext, type Cal } from '../components/cal/Bits';
 import { DaySheet } from '../components/cal/DaySheet';
 import { ListView } from '../components/cal/ListView';
 import { MonthNarrow, MonthWide } from '../components/cal/Month';
+import { HamburgerButton, MENU_ID, MenuScrim } from '../components/cal/MenuParts';
 import { ResultsSheet } from '../components/cal/ResultsSheet';
 import { SeriesMenu } from '../components/cal/SeriesMenu';
+import { useMenu } from '../components/cal/useMenu';
 import { WeekendView } from '../components/cal/WeekendView';
 import '../calendar.css';
 
@@ -21,8 +24,9 @@ import '../calendar.css';
 // Night glass mixed in; dark first). One component for the PC-sized window and the phone: it switches at 860 px of its
 // own width, so the Chrome app window and the phone each get their layout whatever the window around it.
 
-/** The width from which the calendar uses its wide layout (the design's frame rule). */
-export const WIDE_FROM = 860;
+// The width from which the calendar uses its wide layout (the design's frame rule), and the menu's state, are in
+// components/cal/useMenu.ts since RW.MENU.PAGES-IN-HAMBURGER: the other pages have the same menu.
+export { WIDE_FROM } from '../components/cal/useMenu';
 
 const VIEWS: { id: ViewChoice; label: string }[] = [
   { id: 'auto', label: 'Auto' },
@@ -32,18 +36,6 @@ const VIEWS: { id: ViewChoice; label: string }[] = [
 ];
 
 type Pop = { kind: 'day'; day: string; weekendKey?: string } | { kind: 'result'; item: Entry; session: Session } | null;
-
-function useWide(ref: React.RefObject<HTMLElement | null>): boolean {
-  const [wide, setWide] = useState(() => typeof window !== 'undefined' && window.innerWidth >= WIDE_FROM);
-  useLayoutEffect(() => {
-    const el = ref.current;
-    if (!el || typeof ResizeObserver === 'undefined') return undefined;
-    const ro = new ResizeObserver(([e]) => setWide(e.contentRect.width >= WIDE_FROM));
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, [ref]);
-  return wide;
-}
 
 /** The clock for the views: once a minute is enough for 'live' and today's date. */
 function useNow(now: () => number): number {
@@ -60,7 +52,8 @@ export default function Calendar() {
   const data = useRaceData();
   const prefs = usePrefs();
   const rootRef = useRef<HTMLDivElement>(null);
-  const wide = useWide(rootRef);
+  const menu = useMenu(rootRef);
+  const wide = menu.wide;
   const now = useNow(data.now);
   const zone = useMemo(() => viewerZone(), []);
   const today = todayIn(zone, now);
@@ -72,7 +65,6 @@ export default function Calendar() {
 
   const [month, setMonth] = useState<string | null>(null);
   const [selected, setSelected] = useState<string | null>(null);
-  const [drawer, setDrawer] = useState(false);
   const [pop, setPop] = useState<Pop>(null);
 
   // the month opens on today, or on the next weekend's month when nothing races this month any more
@@ -106,22 +98,12 @@ export default function Calendar() {
   const openResult = useCallback((item: Entry, session: Session) => setPop({ kind: 'result', item, session }), []);
   const cal: Cal = useMemo(() => ({ prefs, now, viewerZone: zone, weekends, openDay, openResult, readResult: data.readResult }), [prefs, now, zone, weekends, openDay, openResult, data.readResult]);
 
-  useEffect(() => {
-    if (!drawer) return undefined;
-    const key = (e: KeyboardEvent) => { if (e.key === 'Escape') setDrawer(false); };
-    window.addEventListener('keydown', key);
-    return () => window.removeEventListener('keydown', key);
-  }, [drawer]);
-
-  const menuOpen = wide ? prefs.menuOpen : drawer;
-  const toggleMenu = () => (wide ? prefsStore.set((p) => ({ menuOpen: !p.menuOpen })) : setDrawer((d) => !d));
-
   let body: React.ReactNode;
   if (data.state === 'no-firebase') body = <Notice title="Firebase is not set up">{data.problem}. The README&rsquo;s &ldquo;The first setup&rdquo; names the variables.</Notice>;
   else if (data.state === 'signed-out') body = <Notice title="Sign in to read the calendar"><button type="button" className="pbtn" onClick={() => data.signIn?.()}>Sign in with Google</button>{data.problem && <p role="alert">{data.problem}</p>}</Notice>;
   else if (data.state === 'loading') body = <Notice title="Reading the calendar">The data comes from Firestore; offline, from this device&rsquo;s copy.</Notice>;
   else if (data.state === 'error') body = <Notice title="The calendar could not be read">{data.problem}</Notice>;
-  else if (!data.seasons.length) body = <Notice title="No race data yet">The desktop service has not synced yet: This PC has its Fetch now.</Notice>;
+  else if (!data.seasons.length) body = <Notice title="No race data yet">{onPhoneOrTablet() ? 'The data has not synced yet: it syncs on the PC that runs Rawe Ceek.' : 'The desktop service has not synced yet: This PC has its Fetch now.'}</Notice>;
   else if (view === 'list') body = <ListView weekends={weekends} today={today} />;
   else if (view === 'weekend') body = <WeekendView weekends={weekends} today={today} chosen={prefs.view === 'weekend'} />;
   else body = wide ? <MonthWide month={shownMonth} today={today} index={index} /> : <MonthNarrow month={shownMonth} today={today} index={index} selected={selected} onSelect={setSelected} />;
@@ -131,11 +113,9 @@ export default function Calendar() {
 
   return (
     <CalContext.Provider value={cal}>
-      <div ref={rootRef} className="rw" data-mode={wide ? 'wide' : 'narrow'} data-menu={menuOpen ? 'open' : 'closed'} data-view={view}>
+      <div ref={rootRef} className="rw" data-mode={wide ? 'wide' : 'narrow'} data-menu={menu.open ? 'open' : 'closed'} data-view={view}>
         <header className="bar">
-          <button type="button" className="hb" aria-expanded={menuOpen} aria-controls="rw-series" aria-label={menuOpen ? 'Fold the series menu' : 'Open the series menu'} onClick={toggleMenu}>
-            <i /><i /><i />
-          </button>
+          <HamburgerButton menu={menu} />
           <span className="brand">Rawe Ceek</span>
           <div className="seg" role="group" aria-label="View">
             {VIEWS.map((v) => (
@@ -163,9 +143,9 @@ export default function Calendar() {
           </div>
         </header>
         <div className="shell">
-          <SeriesMenu prefs={prefs} id="rw-series" />
+          <SeriesMenu prefs={prefs} id={MENU_ID} onNavigate={menu.close} />
           <main className="view" aria-label="Calendar">{body}</main>
-          {!wide && drawer && <button type="button" className="scrim-m" aria-label="Close the series menu" onClick={() => setDrawer(false)} />}
+          <MenuScrim menu={menu} />
         </div>
         {data.state === 'ready' && <ChampionButton data={data} />}
         {pop?.kind === 'day' && (

@@ -23,14 +23,14 @@ export default function About() {
       <h2>Notifications</h2>
       <p>
         The week ahead on Monday at 09:00, a reminder 1 day and 1 hour before each session, and a finished session&rsquo;s results (with no winner
-        named unless you turn that on, as the calendar hides winners by default). Turn them on under Series, on each device that should get them;
+        named unless you turn that on, as the calendar hides winners by default). Turn them on under Series settings, on each device that should get them;
         which series and kinds go is chosen there too, for every device at once.
       </p>
       <ul className="install-steps">
-        <li>Android and a PC: open the app in Chrome, go to Series and tap Turn on on this device; Chrome asks once.</li>
+        <li>Android and a PC: open the app in Chrome, go to Series settings (in the menu) and tap Turn on on this device; Chrome asks once.</li>
         <li>
           iPhone and iPad (iOS 16.4 or later): notifications reach only the app on the Home Screen, never a Safari tab. Open the site in Safari, tap
-          Share, then Add to Home Screen, then Add. Open Rawe Ceek from the Home Screen, sign in, go to Series and tap Turn on on this device, then
+          Share, then Add to Home Screen, then Add. Open Rawe Ceek from the Home Screen, sign in, go to Series settings (in the menu) and tap Turn on on this device, then
           Allow.
         </li>
       </ul>

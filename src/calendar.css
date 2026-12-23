@@ -161,7 +161,7 @@
 /* folded rail on a wide window: 64 px, the small car and the series code */
 .rw[data-mode="wide"][data-menu="closed"] .menu { width: 66px; }
 .rw[data-mode="wide"][data-menu="closed"] :is(.menu-h, .si .nm, .si .tg) { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.rw[data-mode="wide"][data-menu="closed"] :is(.cls, .menu-f, .cal-add, .cal-sync, .theme) { display: none; }
+.rw[data-mode="wide"][data-menu="closed"] :is(.cls, .menu-f, .cal-add, .cal-sync, .theme, .pages) { display: none; }
 .rw[data-mode="wide"][data-menu="closed"] .si > button { grid-template-columns: 1fr; grid-template-areas: "car" "cd"; justify-items: center; gap: 3px; padding: 8px 2px 7px; min-height: 58px; }
 .rw[data-mode="wide"][data-menu="closed"] .si .cw img.car { width: 44px; }
 .rw[data-mode="wide"][data-menu="closed"] .si .cd { grid-area: cd; display: block; font: 700 11px var(--mono); letter-spacing: .06em; color: var(--cc); }
@@ -170,6 +170,27 @@
 .rw[data-mode="narrow"] .menu { position: absolute; top: 0; bottom: 0; left: 0; width: min(300px, 86%); background: var(--drawer); box-shadow: var(--shadow-drawer); transform: translateX(-102%); visibility: hidden; transition: transform .2s ease, visibility 0s linear .2s; }
 .rw[data-mode="narrow"][data-menu="open"] .menu { transform: none; visibility: visible; transition: transform .2s ease; }
 .rw .scrim-m { position: absolute; inset: 0; z-index: 25; padding: 0; border: 0; border-radius: 0; background: var(--scrim-menu); }
+
+/* RW.MENU.PAGES-IN-HAMBURGER: the Pages section at the top of the menu (Calendar, Series settings, About, This PC on a PC),
+   the current page marked with the cyan bar and text; rows 44 px high for a finger. In the folded wide rail it is hidden
+   like the theme and the calendar panel (the hamburger unfolds the menu). */
+.rw .pages { border-bottom: 1px solid var(--ln); }
+.rw .pages .menu-h { border-bottom: 0; padding-bottom: 4px; }
+.rw .pg { display: flex; align-items: center; min-height: 44px; padding: 0 14px 0 11px; border-left: 3px solid transparent; color: var(--fg); text-decoration: none;
+  font: 600 12px var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+.rw .pg:hover { background: var(--pn2); }
+.rw .pg[aria-current="page"] { border-left-color: var(--cy); background: color-mix(in srgb, var(--cy) 10%, transparent); color: var(--cy); }
+/* the page's name in the top bar of the other pages (the calendar's bar has the views and the month there) */
+.rw .pgname { min-width: 0; padding-left: 10px; border-left: 1px solid var(--ln2); font: 600 12px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--mut); }
+
+/* the Series settings, About and This PC pages inside the frame (PageFrame.tsx): the page's own look (styles.css) in the
+   frame's colours; the frame's resets above (lists, headings, paragraphs) give the browser's own look back here. */
+.rw main.page { padding: 16px 20px 32px; font: 15px/1.5 "Segoe UI", system-ui, sans-serif; }
+.rw .page-in { max-width: 72rem; margin: 0 auto; }
+.rw .page :is(h1, h2, h3, h4, p) { margin: revert; }
+.rw .page ul, .rw .page ol { list-style: revert; margin: revert; padding: revert; }
+.rw .page ul.series { list-style: none; padding: 0; }
+.rw .page ul.credits { padding-left: 1.2rem; }
 
 /* ---------- the backdrop of a day, a card header, a list banner ---------- */
 .rw .bg { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }

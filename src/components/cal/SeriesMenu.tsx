@@ -1,4 +1,7 @@
+import { NavLink } from 'react-router';
 import type { Prefs } from '../../lib/calendar';
+import type { DeviceEnv } from '../../lib/device';
+import { menuPages } from '../../lib/nav';
 import { prefsStore } from '../../lib/prefs';
 import { SERIES_LIST } from '../../lib/series';
 import { THEME_CHOICES, THEME_LABELS } from '../../lib/theme';
@@ -11,10 +14,23 @@ import { CalAdd, CalSyncPanel } from './CalSync';
 // Each row has RW.CAL-SYNC's one-click button that adds the series to the user's own calendar; under the rows, all the
 // series shown in one calendar and the calendar app the buttons open; then the theme (RW.THEME.LIGHT.MAKE: System by
 // default, the device's own light or dark setting, live; Light or Dark overrides it on this device).
+// RW.MENU.PAGES-IN-HAMBURGER (the user, 21 Dec 2026: "the series settings screen, about and the calendar should be
+// accessible via the hamburger menu"): at the top, the Pages section: Calendar, Series settings, About, and This PC on a
+// PC, the current page marked; a tap closes the drawer (onNavigate). The menu is on every page (PageFrame.tsx).
 
-export function SeriesMenu({ prefs, id }: { prefs: Prefs; id: string }) {
+export function SeriesMenu({ prefs, id, onNavigate, env }: { prefs: Prefs; id: string; onNavigate?: () => void; env?: DeviceEnv }) {
   return (
-    <nav className="menu" id={id} aria-label="Series">
+    <nav className="menu" id={id} aria-label="Menu">
+      <div className="pages">
+        <div className="menu-h" id={`${id}-pages`}>Pages</div>
+        <ul aria-labelledby={`${id}-pages`}>
+          {menuPages(env).map((p) => (
+            <li key={p.id}>
+              <NavLink to={p.route} end={p.route === '/'} className="pg" onClick={onNavigate}>{p.label}</NavLink>
+            </li>
+          ))}
+        </ul>
+      </div>
       <div className="menu-h">Series</div>
       <ul>
         {SERIES_LIST.map((s) => {

@@ -33,11 +33,11 @@ export default function Series() {
     return watchSyncMeta(fb.db, setMeta, (err) => setError(err.message));
   }, [fb, user]);
 
-  if (!fb) return <section><h1>Series</h1><p>Firebase is not set up: {firebaseConfig().problem}.</p></section>;
+  if (!fb) return <section><h1>Series settings</h1><p>Firebase is not set up: {firebaseConfig().problem}.</p></section>;
   if (!user) {
     return (
       <section>
-        <h1>Series</h1>
+        <h1>Series settings</h1>
         <button type="button" onClick={() => void signIn(fb).catch((err: Error) => setError(err.message))}>Sign in with Google</button>
         {error && <p role="alert">{error}</p>}
       </section>
@@ -45,7 +45,7 @@ export default function Series() {
   }
   return (
     <section>
-      <h1>Series</h1>
+      <h1>Series settings</h1>
       <p>
         Signed in as {user.email} <button type="button" onClick={() => void signOutOf(fb)}>Sign out</button>
       </p>
