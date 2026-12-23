@@ -100,13 +100,18 @@ async function exercise(page, f, theme, view, btn) {
   if (view === 'month') {
     const rel = await btn.evaluate((el) => {
       const cell = /** @type {HTMLElement} */ (el.closest('.cell'));
-      const dn = /** @type {HTMLElement} */ (cell.querySelector('.hd .dn')).getBoundingClientRect();
+      // RW.PLACE-NAME.UNDER-FLAG: the header is flag, place, date, one under the other; the mark is in the corner of its
+      // cell, beside the flag row, and covers neither the place nor the day number (the circle is 18 px in a bigger tap box)
+      const circle = /** @type {HTMLElement} */ (el.querySelector('.pci') ?? el).getBoundingClientRect();
       const a = el.getBoundingClientRect();
       const c = cell.getBoundingClientRect();
-      // the mark is next to the number on either side (left of it in a month cell, where the number is in the corner)
-      return { gap: Math.round(Math.max(a.left - dn.right, dn.left - a.right)), dy: Math.round(Math.abs(a.top + a.height / 2 - (dn.top + dn.height / 2))), inCell: a.left >= c.left && a.right <= c.right && a.top >= c.top && a.bottom <= c.bottom };
+      const hit = (/** @type {string} */ sel) => {
+        const r = cell.querySelector(sel)?.getBoundingClientRect();
+        return !!r && circle.left < r.right && circle.right > r.left && circle.top < r.bottom && circle.bottom > r.top;
+      };
+      return { overPlace: hit('.hd .loc'), overDate: hit('.hd .dn'), inCell: a.left >= c.left && a.right <= c.right && a.top >= c.top && a.bottom <= c.bottom };
     });
-    record('sits beside the day number, clear of it, inside its cell', rel.gap >= 0 && rel.gap <= 12 && rel.dy <= 14 && rel.inCell, `gap ${rel.gap} px, off-centre ${rel.dy} px, in the cell ${rel.inCell}`);
+    record('sits in the corner of its cell, clear of the place and the day number', !rel.overPlace && !rel.overDate && rel.inCell, `over the place ${rel.overPlace}, over the day number ${rel.overDate}, in the cell ${rel.inCell}`);
   }
 
   // open

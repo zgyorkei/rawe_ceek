@@ -55,6 +55,14 @@
 <p><b>2. Corner picture within 25 to 40 percent, with its scrim.</b> <code>src/calendar.css:12</code> and <code>:13</code> (<code>--pic-fade: .32</code>), <code>src/calendar.css:108</code> (opacity), <code>src/calendar.css:112</code> (scrim), <code>src/components/cal/Bits.tsx:56</code> to <code>:63</code>. Screens: pc-1, pc-3.</p>
 </div>
 
+<h2>The place under the flag, over the date (RW.PLACE-NAME.UNDER-FLAG)</h2>
+<div class="box">
+<p>The user, 21 Dec 2026: "on landscape mode in tablet, the event place name (like MEXICO or UNITED STATES) text appears at the right hand side, one letter a line. it should appear under the flag, and over the date text (between the 2), in all views (landscape and portrait)".</p>
+<p><b>Cause.</b> A month cell sets <code>overflow-wrap: anywhere</code>; the country inherited it and, in a 118 px cell (a 1180 px window with the menu open), shrank to one letter a line. <code>.rw .loc</code> now sets <code>overflow-wrap: normal</code>.</p>
+<p><b>Order, in every view and width.</b> Flag, then place, then date: the month cell and the phone's day card (<code>.rw .hd</code>, now a column, <code>src/calendar.css:201</code>), the weekend card, the list banner, the day sheet and the results sheet. The city stays beside the country where both fit, else the country goes under the city; a country wraps between its words, never inside one, and a word too wide for its box ends in an ellipsis; the full name is the <code>title</code> of the place (<code>src/components/cal/Bits.tsx:43</code>) and stays in the day button's <code>aria-label</code>. The photo credit's "i" stays in the corner of its cell.</p>
+<p>Screens (tablet landscape 1180 x 820, portrait 820 x 1180, PC 1366 x 768, phone 390 x 844; Mexico City, Austin, Miami, Las Vegas) and their measures: <code>docs/screens/RW.PLACE-NAME.UNDER-FLAG/</code>. Details: <code>docs/RW.VIEWS.md</code>.</p>
+</div>
+
 <h2>Gates</h2>
 <p>Type check, the whole unit suite (with <code>test/views.test.ts</code>, 23 cases) and the production build, through <code>aao run --heavy</code>. Results: see the chat report and the note on RW.VIEWS.</p>
 

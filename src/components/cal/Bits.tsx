@@ -34,10 +34,15 @@ export function Flag({ code, className = 'flag' }: { code: string; className?: s
   return <img className={className} src={flagSrc(code)} alt="" width={24} height={18} loading="lazy" decoding="async" />;
 }
 
-/** City and country on one row (Q's follow-up on RW.DESIGN, point 1: the PC month cell shows the country too). */
+/**
+ * City and country on one row (Q's follow-up on RW.DESIGN, point 1: the PC month cell shows the country too), under the
+ * flag and over the date (RW.PLACE-NAME.UNDER-FLAG). Where the two do not fit one row, the country goes under the city;
+ * a name too long for its box wraps between words or ends in an ellipsis (src/calendar.css `.rw .loc`), and the title
+ * carries the full name. The day header's button names the place in its aria-label.
+ */
 export function Place({ round }: { round: Round }) {
   return (
-    <span className="loc">
+    <span className="loc" title={`${round.city}, ${round.country}`}>
       <b>{round.city}</b>
       <em>{round.country}</em>
     </span>

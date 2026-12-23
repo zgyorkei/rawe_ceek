@@ -196,15 +196,18 @@
 .rw .cell.ev { background: var(--cell-ev); cursor: pointer; }
 .rw .cell.ev:hover { box-shadow: inset 0 0 0 1px var(--cy); }
 .rw .cell.ev > :not(.bg) { position: relative; z-index: 1; }
-.rw .hd { position: relative; display: flex; align-items: flex-start; gap: 2px 6px; min-width: 0; width: 100%; padding: 0 18px 0 0; background: transparent; border: 0; border-radius: 0; text-align: left; }
+/* RW.PLACE-NAME.UNDER-FLAG (the user, 21 Dec 2026): the header of a day is a column, the flag, then the place name, then the
+   date, in every view and at every width; the place never stands at the side of the flag or of the date */
+.rw .hd { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-width: 0; width: 100%; padding: 0; background: transparent; border: 0; border-radius: 0; text-align: left; }
 .rw .flag { flex: 0 0 auto; width: 20px; height: 15px; object-fit: cover; outline: 1px solid var(--flag-ln); }
-/* city and country on one row, also in the PC month cell (Q's follow-up on RW.DESIGN, point 1): a long country
-   ('United Arab Emirates') wraps inside its own box beside the city, never under the flag */
-.rw .loc { display: flex; flex-wrap: nowrap; align-items: baseline; gap: 0 6px; min-width: 0; line-height: 1.15; }
-.rw .loc b { flex: 0 0 auto; font-size: 11.5px; font-weight: 700; letter-spacing: .01em; white-space: nowrap; }
-.rw .loc em { min-width: 0; }
-.rw .loc em { font: normal 9.5px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--mut); }
-.rw .hd .dn { position: absolute; top: 0; right: 0; font: 700 11px var(--mono); color: var(--mut); }
+/* city and country on one row where they fit (Q's follow-up on RW.DESIGN, point 1), else the country under the city; the
+   country wraps between its words ('United Arab Emirates' on two lines), never inside a word: the cell's
+   overflow-wrap: anywhere is turned off here, which is what squeezed it to one letter a line in a 118 px cell. A word
+   wider than the box (or a very long city) ends in an ellipsis; the full name is the title of .loc (Bits.tsx) */
+.rw .loc { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 6px; min-width: 0; max-width: 100%; line-height: 1.15; overflow-wrap: normal; word-break: normal; }
+.rw .loc b { flex: 0 1 auto; min-width: 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis; font-size: 11.5px; font-weight: 700; letter-spacing: .01em; white-space: nowrap; }
+.rw .loc em { flex: 0 1 auto; min-width: 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis; font: normal 9.5px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--mut); }
+.rw .hd .dn { font: 700 11px var(--mono); color: var(--mut); }
 .rw .cell .rn { font: 600 9.5px/1.25 "Segoe UI", system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--rn); }
 .rw .rn2 { font: 9.5px var(--mono); color: var(--mut); }
 .rw .rn2 span { color: color-mix(in srgb, var(--c) var(--tone-p), var(--tone)); }
@@ -266,8 +269,7 @@
 .rw .daycard { margin-top: 10px; display: flex; flex-direction: column; gap: 10px; }
 .rw .cell.card { border: 1px solid var(--ln2); border-radius: 4px; padding: 10px; gap: 7px; cursor: default; background: var(--pn); }
 .rw .cell.card .hd { padding-bottom: 6px; border-bottom: 1px solid var(--ln); }
-.rw .cell.card .hd { flex-wrap: wrap; padding-right: 0; }
-.rw .cell.card .hd .dn { position: static; flex: 1 1 100%; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--am); }
+.rw .cell.card .hd .dn { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--am); }
 .rw .cell.card .loc b { font-size: 14px; }
 .rw .cell.card .rn { font-size: 14px; font-weight: 700; color: var(--strong); }
 .rw .cell.card .sl { gap: 3px; margin-top: 4px; }
@@ -283,7 +285,7 @@
 .rw .wcard, .rw .lg { background: var(--pn); border: 1px solid var(--ln2); border-radius: 6px; overflow: hidden; backdrop-filter: var(--glass); -webkit-backdrop-filter: var(--glass); box-shadow: var(--shadow-card); }
 .rw .wh { position: relative; min-height: 120px; padding: 14px 16px; border-bottom: 1px solid var(--ln); overflow: hidden; display: flex; flex-direction: column; gap: 4px; }
 .rw .wh > :not(.bg) { position: relative; z-index: 1; }
-.rw .wl { display: flex; align-items: center; gap: 8px; }
+.rw .wl { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-width: 0; }
 .rw .wl .flag { width: 26px; height: 19px; }
 .rw .wl .loc b { font-size: 15px; }
 .rw .wh .rn { font: 700 20px/1.15 "Segoe UI", system-ui, sans-serif; letter-spacing: .03em; text-transform: uppercase; color: var(--strong); }
@@ -305,9 +307,9 @@
 /* ---------- the list: a banner per weekend, dense tiles ---------- */
 .rw .list { display: flex; flex-direction: column; gap: 14px; }
 .rw .lh { position: relative; padding: 14px 16px; min-height: 112px; border-bottom: 1px solid var(--ln2); overflow: hidden; }
-.rw .lt { position: relative; z-index: 1; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "flag loc chips" "rn rn chips" "wd wd chips" "cr cr cr"; gap: 2px 12px; align-items: center; }
-.rw .lt > .flag { grid-area: flag; width: 30px; height: 22px; }
-.rw .lt > .loc { grid-area: loc; gap: 0 10px; }
+.rw .lt { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "flag chips" "loc chips" "rn chips" "wd chips" "cr cr"; gap: 3px 12px; align-items: center; }
+.rw .lt > .flag { grid-area: flag; justify-self: start; width: 30px; height: 22px; }
+.rw .lt > .loc { grid-area: loc; justify-self: start; gap: 0 10px; }
 .rw .lt > .loc b { font-size: 16px; }
 .rw .lt > .loc em { font-size: 10.5px; }
 .rw .lt > .rn { grid-area: rn; font: 700 22px/1.1 "Segoe UI", system-ui, sans-serif; letter-spacing: .03em; text-transform: uppercase; color: var(--strong); }
@@ -328,7 +330,7 @@
 .rw .lti .tm { font-size: 12.5px; }
 .rw .lti .rb { margin-left: 0; }
 .rw .lg > .pbtn { border: 0; border-top: 1px solid var(--ln2); border-radius: 0; }
-.rw[data-mode="narrow"] .lt { grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "flag loc" "rn rn" "wd wd" "chips chips" "cr cr"; }
+.rw[data-mode="narrow"] .lt { grid-template-columns: minmax(0, 1fr); grid-template-areas: "flag" "loc" "rn" "wd" "chips" "cr"; }
 .rw[data-mode="narrow"] .chips { justify-self: start; justify-content: flex-start; margin-top: 4px; }
 .rw[data-mode="narrow"] .lt > .rn { font-size: 18px; }
 .rw[data-mode="narrow"] .lti { grid-template-columns: 58px 62px minmax(0, 1fr) auto; grid-template-areas: "ld tm nm rb" "sc tm nm win"; gap: 2px 8px; }
@@ -346,7 +348,8 @@
 .rw .pc.on .pci { background: color-mix(in srgb, var(--cy) 6%, var(--row)); }
 .rw .pc.mark { justify-content: center; width: 24px; height: 24px; }
 .rw .cell.ev > .pc.mark { position: absolute; top: 0; right: 19px; z-index: 2; }
-.rw .hd.cr { padding-right: 42px; }
+/* the mark stays in the corner of its cell, beside the flag row: the flag row is the only one at its height, so the place
+   (under the flag) and the date (under the place) stay clear of it; a card makes room for its bigger mark below */
 .rw .cell.ev.card > .pc.mark { top: 8px; right: 8px; width: 40px; height: 40px; }
 .rw .cell.card .hd.cr { padding-right: 44px; }
 .rw .cell.card > .pc.mark .pci { width: 24px; height: 24px; font-size: 14px; }
@@ -362,7 +365,7 @@
 .rw[data-mode="narrow"] .pc.line::after { inset: -4px -2px; }
 @media (pointer: coarse) {
   .rw .cell.ev:not(.card) > .pc.mark { width: 32px; height: 32px; right: 16px; }
-  .rw .hd.cr { padding-right: 50px; }
+  .rw .cell:not(.card) .hd.cr .flag { margin-bottom: 5px; }
   .rw .pc.line { min-height: 32px; }
   .rw .pc.line::after { inset: -4px -2px; }
 }
@@ -384,7 +387,7 @@
 @keyframes rw-up { from { transform: translateY(24px); opacity: 0; } }
 .rw .ph { position: sticky; top: 0; z-index: 2; padding: 16px 56px 12px 16px; border-bottom: 1px solid var(--ln2); background: var(--sheet-head); overflow: hidden; display: flex; flex-direction: column; gap: 4px; }
 .rw .ph > :not(.bg) { position: relative; z-index: 1; }
-.rw .pl { display: flex; align-items: center; gap: 8px; }
+.rw .pl { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-width: 0; }
 .rw .pl .loc b { font-size: 15px; }
 .rw .ph .rn { font: 700 19px/1.15 "Segoe UI", system-ui, sans-serif; letter-spacing: .03em; text-transform: uppercase; color: var(--strong); }
 .rw .pd { font: 11.5px var(--mono); color: var(--mut); }

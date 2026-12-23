@@ -1,0 +1,2633 @@
+{
+ "label": "after",
+ "errors": [],
+ "weather400": [
+  "tablet-landscape feb: 400 api.open-meteo.com",
+  "tablet-landscape feb: 400 api.open-meteo.com",
+  "tablet-portrait feb: 400 api.open-meteo.com",
+  "tablet-portrait feb: 400 api.open-meteo.com",
+  "pc feb: 400 api.open-meteo.com",
+  "pc feb: 400 api.open-meteo.com",
+  "phone feb: 400 api.open-meteo.com",
+  "phone feb: 400 api.open-meteo.com"
+ ],
+ "badShots": [],
+ "shots": [
+  {
+   "shot": "after-tablet-landscape-jan-month.jpg",
+   "size": "tablet-landscape",
+   "places": [
+    {
+     "place": "Mexico City, Mexico",
+     "width": 108,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Mexico City, Mexico"
+    },
+    {
+     "place": "Mexico City, Mexico",
+     "width": 108,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Mexico City, Mexico"
+    },
+    {
+     "place": "Austin, United States",
+     "width": 108,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 2,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Austin, United States"
+    }
+   ],
+   "overflow": false
+  },
+  {
+   "shot": "after-tablet-landscape-feb-month.jpg",
+   "size": "tablet-landscape",
+   "places": [
+    {
+     "place": "Austin, United States",
+     "width": 108,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 2,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Austin, United States"
+    },
+    {
+     "place": "Miami, United States",
+     "width": 108,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 2,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Miami, United States"
+    },
+    {
+     "place": "Sao Paulo, Brazil",
+     "width": 98,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Sao Paulo, Brazil"
+    }
+   ],
+   "overflow": false
+  },
+  {
+   "shot": "after-tablet-landscape-nov-month.jpg",
+   "size": "tablet-landscape",
+   "places": [
+    {
+     "place": "Monza, Italy",
+     "width": 75,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Monza, Italy"
+    },
+    {
+     "place": "Monza, Italy",
+     "width": 75,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Monza, Italy"
+    },
+    {
+     "place": "Monza, Italy",
+     "width": 75,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Monza, Italy"
+    },
+    {
+     "place": "Las Vegas, United States",
+     "width": 108,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 2,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Las Vegas, United States"
+    },
+    {
+     "place": "Las Vegas, United States",
+     "width": 108,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 2,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Las Vegas, United States"
+    },
+    {
+     "place": "Las Vegas, United States",
+     "width": 108,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 2,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Las Vegas, United States"
+    },
+    {
+     "place": "Lusail, Qatar",
+     "width": 69,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Lusail, Qatar"
+    },
+    {
+     "place": "Lusail, Qatar",
+     "width": 69,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Lusail, Qatar"
+    },
+    {
+     "place": "Lusail, Qatar",
+     "width": 69,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Lusail, Qatar"
+    },
+    {
+     "place": "Abu Dhabi, United Arab Emirates",
+     "width": 108,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 2,
+     "countryWords": 3,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Abu Dhabi, United Arab Emirates"
+    },
+    {
+     "place": "Abu Dhabi, United Arab Emirates",
+     "width": 108,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 2,
+     "countryWords": 3,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Abu Dhabi, United Arab Emirates"
+    },
+    {
+     "place": "Abu Dhabi, United Arab Emirates",
+     "width": 108,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 2,
+     "countryWords": 3,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Abu Dhabi, United Arab Emirates"
+    }
+   ],
+   "overflow": false
+  },
+  {
+   "shot": "after-tablet-landscape-jan-weekend.jpg",
+   "size": "tablet-landscape",
+   "places": [
+    {
+     "place": "Mexico City, Mexico",
+     "width": 129,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Mexico City, Mexico"
+    }
+   ],
+   "overflow": false
+  },
+  {
+   "shot": "after-tablet-landscape-feb-list.jpg",
+   "size": "tablet-landscape",
+   "places": [
+    {
+     "place": "Imola, Italy",
+     "width": 88,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Imola, Italy"
+    },
+    {
+     "place": "Montreal, Canada",
+     "width": 122,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Montreal, Canada"
+    },
+    {
+     "place": "Monte Carlo, Monaco",
+     "width": 147,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Monte Carlo, Monaco"
+    },
+    {
+     "place": "Le Mans, France",
+     "width": 115,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Le Mans, France"
+    },
+    {
+     "place": "Silverstone, United Kingdom",
+     "width": 193,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 2,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Silverstone, United Kingdom"
+    },
+    {
+     "place": "Madrid, Spain",
+     "width": 101,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Madrid, Spain"
+    },
+    {
+     "place": "Singapore, Singapore",
+     "width": 151,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Singapore, Singapore"
+    },
+    {
+     "place": "Monza, Italy",
+     "width": 97,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Monza, Italy"
+    },
+    {
+     "place": "Las Vegas, United States",
+     "width": 174,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 2,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Las Vegas, United States"
+    },
+    {
+     "place": "Lusail, Qatar",
+     "width": 89,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Lusail, Qatar"
+    },
+    {
+     "place": "Abu Dhabi, United Arab Emirates",
+     "width": 231,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 3,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Abu Dhabi, United Arab Emirates"
+    },
+    {
+     "place": "Mexico City, Mexico",
+     "width": 142,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Mexico City, Mexico"
+    },
+    {
+     "place": "Austin, United States",
+     "width": 150,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 2,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Austin, United States"
+    },
+    {
+     "place": "Miami, United States",
+     "width": 149,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 2,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Miami, United States"
+    },
+    {
+     "place": "Sao Paulo, Brazil",
+     "width": 127,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Sao Paulo, Brazil"
+    },
+    {
+     "place": "Lusail, Qatar",
+     "width": 89,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Lusail, Qatar"
+    },
+    {
+     "place": "Sanya, China",
+     "width": 90,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Sanya, China"
+    },
+    {
+     "place": "Imola, Italy",
+     "width": 88,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Imola, Italy"
+    },
+    {
+     "place": "Jeddah, Saudi Arabia",
+     "width": 149,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 2,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Jeddah, Saudi Arabia"
+    },
+    {
+     "place": "Silverstone, United Kingdom",
+     "width": 193,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 2,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Silverstone, United Kingdom"
+    },
+    {
+     "place": "Monte Carlo, Monaco",
+     "width": 147,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Monte Carlo, Monaco"
+    },
+    {
+     "place": "Berlin, Germany",
+     "width": 104,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Berlin, Germany"
+    },
+    {
+     "place": "Stavelot, Belgium",
+     "width": 121,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Stavelot, Belgium"
+    },
+    {
+     "place": "London, United Kingdom",
+     "width": 166,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 2,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "London, United Kingdom"
+    },
+    {
+     "place": "Le Mans, France",
+     "width": 115,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Le Mans, France"
+    },
+    {
+     "place": "Zandvoort, Netherlands",
+     "width": 167,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Zandvoort, Netherlands"
+    },
+    {
+     "place": "Madrid, Spain",
+     "width": 101,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Madrid, Spain"
+    },
+    {
+     "place": "Shanghai, China",
+     "width": 116,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Shanghai, China"
+    },
+    {
+     "place": "Sao Paulo, Brazil",
+     "width": 127,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Sao Paulo, Brazil"
+    },
+    {
+     "place": "Tokyo, Japan",
+     "width": 91,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Tokyo, Japan"
+    },
+    {
+     "place": "Austin, United States",
+     "width": 150,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 2,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Austin, United States"
+    },
+    {
+     "place": "Oyama, Japan",
+     "width": 98,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Oyama, Japan"
+    },
+    {
+     "place": "Sakhir, Bahrain",
+     "width": 107,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Sakhir, Bahrain"
+    }
+   ],
+   "overflow": false
+  },
+  {
+   "shot": "after-tablet-landscape-feb-daysheet.jpg",
+   "size": "tablet-landscape",
+   "places": [
+    {
+     "place": "Austin, United States",
+     "width": 108,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 2,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Austin, United States"
+    },
+    {
+     "place": "Miami, United States",
+     "width": 108,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 2,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Miami, United States"
+    },
+    {
+     "place": "Sao Paulo, Brazil",
+     "width": 98,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Sao Paulo, Brazil"
+    },
+    {
+     "place": "Austin, United States",
+     "width": 135,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 2,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Austin, United States"
+    }
+   ],
+   "overflow": false
+  },
+  {
+   "shot": "after-tablet-landscape-nov-results.jpg",
+   "size": "tablet-landscape",
+   "places": [
+    {
+     "place": "Monza, Italy",
+     "width": 75,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Monza, Italy"
+    },
+    {
+     "place": "Monza, Italy",
+     "width": 75,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Monza, Italy"
+    },
+    {
+     "place": "Monza, Italy",
+     "width": 75,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Monza, Italy"
+    },
+    {
+     "place": "Las Vegas, United States",
+     "width": 108,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 2,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Las Vegas, United States"
+    },
+    {
+     "place": "Las Vegas, United States",
+     "width": 108,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 2,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Las Vegas, United States"
+    },
+    {
+     "place": "Las Vegas, United States",
+     "width": 108,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 2,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Las Vegas, United States"
+    },
+    {
+     "place": "Lusail, Qatar",
+     "width": 69,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Lusail, Qatar"
+    },
+    {
+     "place": "Lusail, Qatar",
+     "width": 69,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Lusail, Qatar"
+    },
+    {
+     "place": "Lusail, Qatar",
+     "width": 69,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Lusail, Qatar"
+    },
+    {
+     "place": "Abu Dhabi, United Arab Emirates",
+     "width": 108,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 2,
+     "countryWords": 3,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Abu Dhabi, United Arab Emirates"
+    },
+    {
+     "place": "Abu Dhabi, United Arab Emirates",
+     "width": 108,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 2,
+     "countryWords": 3,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Abu Dhabi, United Arab Emirates"
+    },
+    {
+     "place": "Abu Dhabi, United Arab Emirates",
+     "width": 108,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 2,
+     "countryWords": 3,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Abu Dhabi, United Arab Emirates"
+    },
+    {
+     "place": "Monza, Italy",
+     "width": 86,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Monza, Italy"
+    }
+   ],
+   "overflow": false
+  },
+  {
+   "shot": "after-tablet-portrait-jan-month.jpg",
+   "size": "tablet-portrait",
+   "places": [
+    {
+     "place": "Mexico City, Mexico",
+     "width": 123,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Mexico City, Mexico"
+    }
+   ],
+   "overflow": false
+  },
+  {
+   "shot": "after-tablet-portrait-feb-month.jpg",
+   "size": "tablet-portrait",
+   "places": [
+    {
+     "place": "Miami, United States",
+     "width": 131,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 2,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Miami, United States"
+    }
+   ],
+   "overflow": false
+  },
+  {
+   "shot": "after-tablet-portrait-nov-month.jpg",
+   "size": "tablet-portrait",
+   "places": [
+    {
+     "place": "Lusail, Qatar",
+     "width": 76,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Lusail, Qatar"
+    }
+   ],
+   "overflow": false
+  },
+  {
+   "shot": "after-tablet-portrait-jan-weekend.jpg",
+   "size": "tablet-portrait",
+   "places": [
+    {
+     "place": "Mexico City, Mexico",
+     "width": 129,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Mexico City, Mexico"
+    }
+   ],
+   "overflow": false
+  },
+  {
+   "shot": "after-tablet-portrait-feb-list.jpg",
+   "size": "tablet-portrait",
+   "places": [
+    {
+     "place": "Imola, Italy",
+     "width": 88,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Imola, Italy"
+    },
+    {
+     "place": "Montreal, Canada",
+     "width": 122,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Montreal, Canada"
+    },
+    {
+     "place": "Monte Carlo, Monaco",
+     "width": 147,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Monte Carlo, Monaco"
+    },
+    {
+     "place": "Le Mans, France",
+     "width": 115,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Le Mans, France"
+    },
+    {
+     "place": "Silverstone, United Kingdom",
+     "width": 193,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 2,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Silverstone, United Kingdom"
+    },
+    {
+     "place": "Madrid, Spain",
+     "width": 101,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Madrid, Spain"
+    },
+    {
+     "place": "Singapore, Singapore",
+     "width": 151,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Singapore, Singapore"
+    },
+    {
+     "place": "Monza, Italy",
+     "width": 97,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Monza, Italy"
+    },
+    {
+     "place": "Las Vegas, United States",
+     "width": 174,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 2,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Las Vegas, United States"
+    },
+    {
+     "place": "Lusail, Qatar",
+     "width": 89,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Lusail, Qatar"
+    },
+    {
+     "place": "Abu Dhabi, United Arab Emirates",
+     "width": 231,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 3,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Abu Dhabi, United Arab Emirates"
+    },
+    {
+     "place": "Mexico City, Mexico",
+     "width": 142,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Mexico City, Mexico"
+    },
+    {
+     "place": "Austin, United States",
+     "width": 150,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 2,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Austin, United States"
+    },
+    {
+     "place": "Miami, United States",
+     "width": 149,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 2,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Miami, United States"
+    },
+    {
+     "place": "Sao Paulo, Brazil",
+     "width": 127,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Sao Paulo, Brazil"
+    },
+    {
+     "place": "Lusail, Qatar",
+     "width": 89,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Lusail, Qatar"
+    },
+    {
+     "place": "Sanya, China",
+     "width": 90,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Sanya, China"
+    },
+    {
+     "place": "Imola, Italy",
+     "width": 88,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Imola, Italy"
+    },
+    {
+     "place": "Jeddah, Saudi Arabia",
+     "width": 149,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 2,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Jeddah, Saudi Arabia"
+    },
+    {
+     "place": "Silverstone, United Kingdom",
+     "width": 193,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 2,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Silverstone, United Kingdom"
+    },
+    {
+     "place": "Monte Carlo, Monaco",
+     "width": 147,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Monte Carlo, Monaco"
+    },
+    {
+     "place": "Berlin, Germany",
+     "width": 104,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Berlin, Germany"
+    },
+    {
+     "place": "Stavelot, Belgium",
+     "width": 121,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Stavelot, Belgium"
+    },
+    {
+     "place": "London, United Kingdom",
+     "width": 166,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 2,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "London, United Kingdom"
+    },
+    {
+     "place": "Le Mans, France",
+     "width": 115,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Le Mans, France"
+    },
+    {
+     "place": "Zandvoort, Netherlands",
+     "width": 167,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Zandvoort, Netherlands"
+    },
+    {
+     "place": "Madrid, Spain",
+     "width": 101,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Madrid, Spain"
+    },
+    {
+     "place": "Shanghai, China",
+     "width": 116,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Shanghai, China"
+    },
+    {
+     "place": "Sao Paulo, Brazil",
+     "width": 127,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Sao Paulo, Brazil"
+    },
+    {
+     "place": "Tokyo, Japan",
+     "width": 91,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Tokyo, Japan"
+    },
+    {
+     "place": "Austin, United States",
+     "width": 150,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 2,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Austin, United States"
+    },
+    {
+     "place": "Oyama, Japan",
+     "width": 98,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Oyama, Japan"
+    },
+    {
+     "place": "Sakhir, Bahrain",
+     "width": 107,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Sakhir, Bahrain"
+    }
+   ],
+   "overflow": false
+  },
+  {
+   "shot": "after-tablet-portrait-feb-daysheet.jpg",
+   "size": "tablet-portrait",
+   "places": [
+    {
+     "place": "Miami, United States",
+     "width": 131,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 2,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Miami, United States"
+    },
+    {
+     "place": "Miami, United States",
+     "width": 134,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 2,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Miami, United States"
+    }
+   ],
+   "overflow": false
+  },
+  {
+   "shot": "after-tablet-portrait-nov-results.jpg",
+   "size": "tablet-portrait",
+   "places": [
+    {
+     "place": "Monza, Italy",
+     "width": 83,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Monza, Italy"
+    },
+    {
+     "place": "Monza, Italy",
+     "width": 86,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Monza, Italy"
+    }
+   ],
+   "overflow": false
+  },
+  {
+   "shot": "after-pc-jan-month.jpg",
+   "size": "pc",
+   "places": [
+    {
+     "place": "Mexico City, Mexico",
+     "width": 109,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Mexico City, Mexico"
+    },
+    {
+     "place": "Mexico City, Mexico",
+     "width": 109,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Mexico City, Mexico"
+    },
+    {
+     "place": "Austin, United States",
+     "width": 124,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 2,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Austin, United States"
+    }
+   ],
+   "overflow": false
+  },
+  {
+   "shot": "after-pc-feb-month.jpg",
+   "size": "pc",
+   "places": [
+    {
+     "place": "Austin, United States",
+     "width": 124,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 2,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Austin, United States"
+    },
+    {
+     "place": "Miami, United States",
+     "width": 123,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 2,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Miami, United States"
+    },
+    {
+     "place": "Sao Paulo, Brazil",
+     "width": 98,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Sao Paulo, Brazil"
+    }
+   ],
+   "overflow": false
+  },
+  {
+   "shot": "after-pc-nov-month.jpg",
+   "size": "pc",
+   "places": [
+    {
+     "place": "Monza, Italy",
+     "width": 75,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Monza, Italy"
+    },
+    {
+     "place": "Monza, Italy",
+     "width": 75,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Monza, Italy"
+    },
+    {
+     "place": "Monza, Italy",
+     "width": 75,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Monza, Italy"
+    },
+    {
+     "place": "Las Vegas, United States",
+     "width": 141,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 2,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Las Vegas, United States"
+    },
+    {
+     "place": "Las Vegas, United States",
+     "width": 141,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 2,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Las Vegas, United States"
+    },
+    {
+     "place": "Las Vegas, United States",
+     "width": 141,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 2,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Las Vegas, United States"
+    },
+    {
+     "place": "Lusail, Qatar",
+     "width": 69,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Lusail, Qatar"
+    },
+    {
+     "place": "Lusail, Qatar",
+     "width": 69,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Lusail, Qatar"
+    },
+    {
+     "place": "Lusail, Qatar",
+     "width": 69,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Lusail, Qatar"
+    },
+    {
+     "place": "Abu Dhabi, United Arab Emirates",
+     "width": 147,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 3,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Abu Dhabi, United Arab Emirates"
+    },
+    {
+     "place": "Abu Dhabi, United Arab Emirates",
+     "width": 147,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 3,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Abu Dhabi, United Arab Emirates"
+    },
+    {
+     "place": "Abu Dhabi, United Arab Emirates",
+     "width": 147,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 3,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Abu Dhabi, United Arab Emirates"
+    }
+   ],
+   "overflow": false
+  },
+  {
+   "shot": "after-pc-jan-weekend.jpg",
+   "size": "pc",
+   "places": [
+    {
+     "place": "Mexico City, Mexico",
+     "width": 129,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Mexico City, Mexico"
+    }
+   ],
+   "overflow": false
+  },
+  {
+   "shot": "after-pc-feb-list.jpg",
+   "size": "pc",
+   "places": [
+    {
+     "place": "Imola, Italy",
+     "width": 88,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Imola, Italy"
+    },
+    {
+     "place": "Montreal, Canada",
+     "width": 122,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Montreal, Canada"
+    },
+    {
+     "place": "Monte Carlo, Monaco",
+     "width": 147,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Monte Carlo, Monaco"
+    },
+    {
+     "place": "Le Mans, France",
+     "width": 115,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Le Mans, France"
+    },
+    {
+     "place": "Silverstone, United Kingdom",
+     "width": 193,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 2,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Silverstone, United Kingdom"
+    },
+    {
+     "place": "Madrid, Spain",
+     "width": 101,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Madrid, Spain"
+    },
+    {
+     "place": "Singapore, Singapore",
+     "width": 151,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Singapore, Singapore"
+    },
+    {
+     "place": "Monza, Italy",
+     "width": 97,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Monza, Italy"
+    },
+    {
+     "place": "Las Vegas, United States",
+     "width": 174,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 2,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Las Vegas, United States"
+    },
+    {
+     "place": "Lusail, Qatar",
+     "width": 89,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Lusail, Qatar"
+    },
+    {
+     "place": "Abu Dhabi, United Arab Emirates",
+     "width": 231,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 3,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Abu Dhabi, United Arab Emirates"
+    },
+    {
+     "place": "Mexico City, Mexico",
+     "width": 142,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Mexico City, Mexico"
+    },
+    {
+     "place": "Austin, United States",
+     "width": 150,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 2,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Austin, United States"
+    },
+    {
+     "place": "Miami, United States",
+     "width": 149,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 2,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Miami, United States"
+    },
+    {
+     "place": "Sao Paulo, Brazil",
+     "width": 127,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Sao Paulo, Brazil"
+    },
+    {
+     "place": "Lusail, Qatar",
+     "width": 89,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Lusail, Qatar"
+    },
+    {
+     "place": "Sanya, China",
+     "width": 90,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Sanya, China"
+    },
+    {
+     "place": "Imola, Italy",
+     "width": 88,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Imola, Italy"
+    },
+    {
+     "place": "Jeddah, Saudi Arabia",
+     "width": 149,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 2,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Jeddah, Saudi Arabia"
+    },
+    {
+     "place": "Silverstone, United Kingdom",
+     "width": 193,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 2,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Silverstone, United Kingdom"
+    },
+    {
+     "place": "Monte Carlo, Monaco",
+     "width": 147,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Monte Carlo, Monaco"
+    },
+    {
+     "place": "Berlin, Germany",
+     "width": 104,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Berlin, Germany"
+    },
+    {
+     "place": "Stavelot, Belgium",
+     "width": 121,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Stavelot, Belgium"
+    },
+    {
+     "place": "London, United Kingdom",
+     "width": 166,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 2,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "London, United Kingdom"
+    },
+    {
+     "place": "Le Mans, France",
+     "width": 115,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Le Mans, France"
+    },
+    {
+     "place": "Zandvoort, Netherlands",
+     "width": 167,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Zandvoort, Netherlands"
+    },
+    {
+     "place": "Madrid, Spain",
+     "width": 101,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Madrid, Spain"
+    },
+    {
+     "place": "Shanghai, China",
+     "width": 116,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Shanghai, China"
+    },
+    {
+     "place": "Sao Paulo, Brazil",
+     "width": 127,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Sao Paulo, Brazil"
+    },
+    {
+     "place": "Tokyo, Japan",
+     "width": 91,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Tokyo, Japan"
+    },
+    {
+     "place": "Austin, United States",
+     "width": 150,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 2,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Austin, United States"
+    },
+    {
+     "place": "Oyama, Japan",
+     "width": 98,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Oyama, Japan"
+    },
+    {
+     "place": "Sakhir, Bahrain",
+     "width": 107,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Sakhir, Bahrain"
+    }
+   ],
+   "overflow": false
+  },
+  {
+   "shot": "after-pc-feb-daysheet.jpg",
+   "size": "pc",
+   "places": [
+    {
+     "place": "Austin, United States",
+     "width": 124,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 2,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Austin, United States"
+    },
+    {
+     "place": "Miami, United States",
+     "width": 123,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 2,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Miami, United States"
+    },
+    {
+     "place": "Sao Paulo, Brazil",
+     "width": 98,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Sao Paulo, Brazil"
+    },
+    {
+     "place": "Austin, United States",
+     "width": 135,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 2,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Austin, United States"
+    }
+   ],
+   "overflow": false
+  },
+  {
+   "shot": "after-pc-nov-results.jpg",
+   "size": "pc",
+   "places": [
+    {
+     "place": "Monza, Italy",
+     "width": 75,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Monza, Italy"
+    },
+    {
+     "place": "Monza, Italy",
+     "width": 75,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Monza, Italy"
+    },
+    {
+     "place": "Monza, Italy",
+     "width": 75,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Monza, Italy"
+    },
+    {
+     "place": "Las Vegas, United States",
+     "width": 141,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 2,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Las Vegas, United States"
+    },
+    {
+     "place": "Las Vegas, United States",
+     "width": 141,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 2,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Las Vegas, United States"
+    },
+    {
+     "place": "Las Vegas, United States",
+     "width": 141,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 2,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Las Vegas, United States"
+    },
+    {
+     "place": "Lusail, Qatar",
+     "width": 69,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Lusail, Qatar"
+    },
+    {
+     "place": "Lusail, Qatar",
+     "width": 69,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Lusail, Qatar"
+    },
+    {
+     "place": "Lusail, Qatar",
+     "width": 69,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Lusail, Qatar"
+    },
+    {
+     "place": "Abu Dhabi, United Arab Emirates",
+     "width": 147,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 3,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Abu Dhabi, United Arab Emirates"
+    },
+    {
+     "place": "Abu Dhabi, United Arab Emirates",
+     "width": 147,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 3,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Abu Dhabi, United Arab Emirates"
+    },
+    {
+     "place": "Abu Dhabi, United Arab Emirates",
+     "width": 147,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 3,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Abu Dhabi, United Arab Emirates"
+    },
+    {
+     "place": "Monza, Italy",
+     "width": 86,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Monza, Italy"
+    }
+   ],
+   "overflow": false
+  },
+  {
+   "shot": "after-phone-jan-month.jpg",
+   "size": "phone",
+   "places": [
+    {
+     "place": "Mexico City, Mexico",
+     "width": 123,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Mexico City, Mexico"
+    }
+   ],
+   "overflow": false
+  },
+  {
+   "shot": "after-phone-feb-month.jpg",
+   "size": "phone",
+   "places": [
+    {
+     "place": "Miami, United States",
+     "width": 131,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 2,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Miami, United States"
+    }
+   ],
+   "overflow": false
+  },
+  {
+   "shot": "after-phone-nov-month.jpg",
+   "size": "phone",
+   "places": [
+    {
+     "place": "Lusail, Qatar",
+     "width": 76,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Lusail, Qatar"
+    }
+   ],
+   "overflow": false
+  },
+  {
+   "shot": "after-phone-jan-weekend.jpg",
+   "size": "phone",
+   "places": [
+    {
+     "place": "Mexico City, Mexico",
+     "width": 129,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Mexico City, Mexico"
+    }
+   ],
+   "overflow": false
+  },
+  {
+   "shot": "after-phone-feb-list.jpg",
+   "size": "phone",
+   "places": [
+    {
+     "place": "Imola, Italy",
+     "width": 88,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Imola, Italy"
+    },
+    {
+     "place": "Montreal, Canada",
+     "width": 122,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Montreal, Canada"
+    },
+    {
+     "place": "Monte Carlo, Monaco",
+     "width": 147,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Monte Carlo, Monaco"
+    },
+    {
+     "place": "Le Mans, France",
+     "width": 115,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Le Mans, France"
+    },
+    {
+     "place": "Silverstone, United Kingdom",
+     "width": 193,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 2,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Silverstone, United Kingdom"
+    },
+    {
+     "place": "Madrid, Spain",
+     "width": 101,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Madrid, Spain"
+    },
+    {
+     "place": "Singapore, Singapore",
+     "width": 151,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Singapore, Singapore"
+    },
+    {
+     "place": "Monza, Italy",
+     "width": 97,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Monza, Italy"
+    },
+    {
+     "place": "Las Vegas, United States",
+     "width": 174,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 2,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Las Vegas, United States"
+    },
+    {
+     "place": "Lusail, Qatar",
+     "width": 89,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Lusail, Qatar"
+    },
+    {
+     "place": "Abu Dhabi, United Arab Emirates",
+     "width": 231,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 3,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Abu Dhabi, United Arab Emirates"
+    },
+    {
+     "place": "Mexico City, Mexico",
+     "width": 142,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Mexico City, Mexico"
+    },
+    {
+     "place": "Austin, United States",
+     "width": 150,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 2,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Austin, United States"
+    },
+    {
+     "place": "Miami, United States",
+     "width": 149,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 2,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Miami, United States"
+    },
+    {
+     "place": "Sao Paulo, Brazil",
+     "width": 127,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Sao Paulo, Brazil"
+    },
+    {
+     "place": "Lusail, Qatar",
+     "width": 89,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Lusail, Qatar"
+    },
+    {
+     "place": "Sanya, China",
+     "width": 90,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Sanya, China"
+    },
+    {
+     "place": "Imola, Italy",
+     "width": 88,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Imola, Italy"
+    },
+    {
+     "place": "Jeddah, Saudi Arabia",
+     "width": 149,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 2,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Jeddah, Saudi Arabia"
+    },
+    {
+     "place": "Silverstone, United Kingdom",
+     "width": 193,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 2,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Silverstone, United Kingdom"
+    },
+    {
+     "place": "Monte Carlo, Monaco",
+     "width": 147,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Monte Carlo, Monaco"
+    },
+    {
+     "place": "Berlin, Germany",
+     "width": 104,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Berlin, Germany"
+    },
+    {
+     "place": "Stavelot, Belgium",
+     "width": 121,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Stavelot, Belgium"
+    },
+    {
+     "place": "London, United Kingdom",
+     "width": 166,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 2,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "London, United Kingdom"
+    },
+    {
+     "place": "Le Mans, France",
+     "width": 115,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Le Mans, France"
+    },
+    {
+     "place": "Zandvoort, Netherlands",
+     "width": 167,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Zandvoort, Netherlands"
+    },
+    {
+     "place": "Madrid, Spain",
+     "width": 101,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Madrid, Spain"
+    },
+    {
+     "place": "Shanghai, China",
+     "width": 116,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Shanghai, China"
+    },
+    {
+     "place": "Sao Paulo, Brazil",
+     "width": 127,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Sao Paulo, Brazil"
+    },
+    {
+     "place": "Tokyo, Japan",
+     "width": 91,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Tokyo, Japan"
+    },
+    {
+     "place": "Austin, United States",
+     "width": 150,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 2,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Austin, United States"
+    },
+    {
+     "place": "Oyama, Japan",
+     "width": 98,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Oyama, Japan"
+    },
+    {
+     "place": "Sakhir, Bahrain",
+     "width": 107,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Sakhir, Bahrain"
+    }
+   ],
+   "overflow": false
+  },
+  {
+   "shot": "after-phone-feb-daysheet.jpg",
+   "size": "phone",
+   "places": [
+    {
+     "place": "Miami, United States",
+     "width": 131,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 2,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Miami, United States"
+    },
+    {
+     "place": "Miami, United States",
+     "width": 134,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 2,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Miami, United States"
+    }
+   ],
+   "overflow": false
+  },
+  {
+   "shot": "after-phone-nov-results.jpg",
+   "size": "phone",
+   "places": [
+    {
+     "place": "Monza, Italy",
+     "width": 83,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Monza, Italy"
+    },
+    {
+     "place": "Monza, Italy",
+     "width": 86,
+     "flagAbove": true,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": "Monza, Italy"
+    }
+   ],
+   "overflow": false
+  }
+ ]
+}

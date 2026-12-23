@@ -1,0 +1,248 @@
+{
+ "label": "before",
+ "errors": [],
+ "badShots": [
+  "before-tablet-landscape-jan-month.jpg",
+  "before-tablet-landscape-feb-month.jpg",
+  "before-tablet-portrait-jan-month.jpg",
+  "before-tablet-portrait-feb-month.jpg",
+  "before-pc-jan-month.jpg",
+  "before-pc-feb-month.jpg",
+  "before-phone-jan-month.jpg",
+  "before-phone-feb-month.jpg"
+ ],
+ "shots": [
+  {
+   "shot": "before-tablet-landscape-jan-month.jpg",
+   "size": "tablet-landscape",
+   "places": [
+    {
+     "place": "Mexico City, Mexico",
+     "width": 32,
+     "flagAbove": false,
+     "dateBelow": false,
+     "countryLines": 6,
+     "countryWords": 1,
+     "brokenWord": true,
+     "cut": true,
+     "titled": null
+    },
+    {
+     "place": "Mexico City, Mexico",
+     "width": 32,
+     "flagAbove": false,
+     "dateBelow": false,
+     "countryLines": 6,
+     "countryWords": 1,
+     "brokenWord": true,
+     "cut": true,
+     "titled": null
+    },
+    {
+     "place": "Austin, United States",
+     "width": 32,
+     "flagAbove": false,
+     "dateBelow": false,
+     "countryLines": 12,
+     "countryWords": 2,
+     "brokenWord": true,
+     "cut": true,
+     "titled": null
+    }
+   ],
+   "overflow": false
+  },
+  {
+   "shot": "before-tablet-landscape-feb-month.jpg",
+   "size": "tablet-landscape",
+   "places": [
+    {
+     "place": "Austin, United States",
+     "width": 32,
+     "flagAbove": false,
+     "dateBelow": false,
+     "countryLines": 12,
+     "countryWords": 2,
+     "brokenWord": true,
+     "cut": true,
+     "titled": null
+    },
+    {
+     "place": "Miami, United States",
+     "width": 64,
+     "flagAbove": false,
+     "dateBelow": false,
+     "countryLines": 4,
+     "countryWords": 2,
+     "brokenWord": true,
+     "cut": false,
+     "titled": null
+    },
+    {
+     "place": "Sao Paulo, Brazil",
+     "width": 64,
+     "flagAbove": false,
+     "dateBelow": false,
+     "countryLines": 6,
+     "countryWords": 1,
+     "brokenWord": true,
+     "cut": true,
+     "titled": null
+    }
+   ],
+   "overflow": false
+  },
+  {
+   "shot": "before-tablet-portrait-jan-month.jpg",
+   "size": "tablet-portrait",
+   "places": [
+    {
+     "place": "Mexico City, Mexico",
+     "width": 123,
+     "flagAbove": false,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": null
+    }
+   ],
+   "overflow": false
+  },
+  {
+   "shot": "before-tablet-portrait-feb-month.jpg",
+   "size": "tablet-portrait",
+   "places": [
+    {
+     "place": "Miami, United States",
+     "width": 131,
+     "flagAbove": false,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 2,
+     "brokenWord": false,
+     "cut": false,
+     "titled": null
+    }
+   ],
+   "overflow": false
+  },
+  {
+   "shot": "before-pc-jan-month.jpg",
+   "size": "pc",
+   "places": [
+    {
+     "place": "Mexico City, Mexico",
+     "width": 79,
+     "flagAbove": false,
+     "dateBelow": false,
+     "countryLines": 6,
+     "countryWords": 1,
+     "brokenWord": true,
+     "cut": false,
+     "titled": null
+    },
+    {
+     "place": "Mexico City, Mexico",
+     "width": 79,
+     "flagAbove": false,
+     "dateBelow": false,
+     "countryLines": 6,
+     "countryWords": 1,
+     "brokenWord": true,
+     "cut": false,
+     "titled": null
+    },
+    {
+     "place": "Austin, United States",
+     "width": 79,
+     "flagAbove": false,
+     "dateBelow": false,
+     "countryLines": 4,
+     "countryWords": 2,
+     "brokenWord": true,
+     "cut": false,
+     "titled": null
+    }
+   ],
+   "overflow": false
+  },
+  {
+   "shot": "before-pc-feb-month.jpg",
+   "size": "pc",
+   "places": [
+    {
+     "place": "Austin, United States",
+     "width": 79,
+     "flagAbove": false,
+     "dateBelow": false,
+     "countryLines": 4,
+     "countryWords": 2,
+     "brokenWord": true,
+     "cut": false,
+     "titled": null
+    },
+    {
+     "place": "Miami, United States",
+     "width": 103,
+     "flagAbove": false,
+     "dateBelow": false,
+     "countryLines": 2,
+     "countryWords": 2,
+     "brokenWord": false,
+     "cut": false,
+     "titled": null
+    },
+    {
+     "place": "Sao Paulo, Brazil",
+     "width": 98,
+     "flagAbove": false,
+     "dateBelow": false,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": null
+    }
+   ],
+   "overflow": false
+  },
+  {
+   "shot": "before-phone-jan-month.jpg",
+   "size": "phone",
+   "places": [
+    {
+     "place": "Mexico City, Mexico",
+     "width": 123,
+     "flagAbove": false,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 1,
+     "brokenWord": false,
+     "cut": false,
+     "titled": null
+    }
+   ],
+   "overflow": false
+  },
+  {
+   "shot": "before-phone-feb-month.jpg",
+   "size": "phone",
+   "places": [
+    {
+     "place": "Miami, United States",
+     "width": 131,
+     "flagAbove": false,
+     "dateBelow": true,
+     "countryLines": 1,
+     "countryWords": 2,
+     "brokenWord": false,
+     "cut": false,
+     "titled": null
+    }
+   ],
+   "overflow": false
+  }
+ ]
+}

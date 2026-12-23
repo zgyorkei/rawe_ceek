@@ -25,9 +25,11 @@ precache (`vite.config.ts`, `skip: [/^corners\//]`).
 The user picked option A, the small info mark (`docs/proposals/photo-credits/a-info-mark.html`), and answered: beside the
 day number in a month cell; on the list banner and the weekend card a short line first, the full credit on a tap.
 
-- Month: a round "i" button beside the day number (to its left) on every race day whose lead circuit has a picture, wide
-  cells and the phone's selected-day card alike: `src/components/cal/Month.tsx:48`. The compact phone grid has no room
-  for one; the card under it has the mark.
+- Month: a round "i" button on every race day whose lead circuit has a picture, wide cells and the phone's
+  selected-day card alike: `src/components/cal/Month.tsx:48`. It was beside the day number (to its left, in the top
+  right corner); since RW.PLACE-NAME.UNDER-FLAG the day number stands under the place, so the mark stays in the corner of
+  its cell, beside the flag row, and covers neither the place nor the day number (checked by `docs/parity/credit-check.mjs`).
+  The compact phone grid has no room for one; the card under it has the mark.
 - List banner and weekend card: a line "Photo: author, licence" with the same "i", the whole line is the button:
   `src/components/cal/ListView.tsx:34`, `src/components/cal/WeekendView.tsx:25`. Deviation from the picture on the
   design page: the line is the last row of the banner and the card's header (not beside the title), so the title and
@@ -51,14 +53,44 @@ day number in a month cell; on the list banner and the weekend card a short line
 
 ## Q's follow-up on RW.DESIGN
 
-1. PC month view, a race day shows the flag top left with the city and the country on the same row:
-   `src/components/cal/Month.tsx:40` (the flag) and `src/components/cal/Month.tsx:41` (the place), `src/components/cal/Bits.tsx:37`
-   (city and country in one row), `src/calendar.css:130` to `src/calendar.css:135` (one row, no wrap between flag, city and
-   country; a long country such as United Arab Emirates wraps inside its own box beside the city). Screens: pc-2-month.png.
+1. PC month view, a race day shows the flag top left with the city and the country on the same row (since
+   RW.PLACE-NAME.UNDER-FLAG the place stands under the flag, see the next section):
+   `src/components/cal/Month.tsx:44` (the flag) and `src/components/cal/Month.tsx:45` (the place), `src/components/cal/Bits.tsx:43`
+   (city and country in one row), `src/calendar.css:207` to `src/calendar.css:209` (one row where it fits, else the
+   country under the city; a long country such as United Arab Emirates wraps between its words). Screens: pc-2-month.png.
 2. The faded corner picture stays within 25 to 40 percent, with its scrim: `src/calendar.css:12` and `src/calendar.css:13`
    (`--pic-fade: .32`), `src/calendar.css:108` (the picture's opacity), `src/calendar.css:112` (the scrim),
    `src/components/cal/Bits.tsx:56` to `src/components/cal/Bits.tsx:63` (picture, tint, outline, scrim). Screens:
    pc-1-weekend-auto.png, pc-3-day-sheet-weather.png.
+
+## The place under the flag, over the date (RW.PLACE-NAME.UNDER-FLAG)
+
+The user, 21 Dec 2026: "on landscape mode in tablet, the event place name (like MEXICO or UNITED STATES) text appears at
+the right hand side, one letter a line. it should appear under the flag, and over the date text (between the 2), in all
+views (landscape and portrait)".
+
+- Cause: a month cell sets `overflow-wrap: anywhere` (so a session name never pushes the cell wider), and the country
+  inside `.loc` inherited it; in a 118 px cell (a 1180 px window with the series menu open) the flex box gave the country
+  what was left beside the city, and with `anywhere` a box can shrink to one letter. `.rw .loc` now sets
+  `overflow-wrap: normal`.
+- Order, in every view and at every width: the flag, then the place, then the date, one under the other.
+  Month cell and the phone's day card: `.rw .hd` is a column (`src/calendar.css:201`), the date being the day number in a
+  cell and the long date in the card (the day number used to be top right, beside the place). Weekend card (`.wl`), list
+  banner (`.lt`, its grid areas), day sheet and results sheet (`.pl`): the flag over the place, then the race name, then
+  the date line. The mark of the photo credit stays in the corner of its cell, beside the flag row.
+- Place: the city (bold) and the country (small capitals, grey) stay on one row where they fit, as the design showed them
+  (the city is kept). Where they do not fit, the country goes under the city; a country wider than the cell wraps
+  between its words (UNITED ARAB EMIRATES on two lines) and never inside a word; a word or a city wider than the box ends
+  in an ellipsis (`src/calendar.css:207` to `src/calendar.css:209`). The full name is the `title` of `.loc`
+  (`src/components/cal/Bits.tsx:43`) and the day header's button keeps it in its `aria-label` (`Month.tsx:37`).
+- Screens, Edge started by Playwright itself over a pipe, the demo data pinned with `&at=`: tablet landscape 1180 x 820,
+  tablet portrait 820 x 1180, PC 1366 x 768 and phone 390 x 844, January 2027 (Mexico City), February 2027 (Austin,
+  Miami, Sao Paulo), then the weekend card, the list, the day sheet and the results sheet: `docs/screens/RW.PLACE-NAME.UNDER-FLAG/`
+  (`before-*` the month before the change, `after-*` after, with the measures in `before-report.json` and
+  `after-report.json`: the order of flag, place and date, no word of the place broken, no sideways scroll). Made by
+  `node docs/screens/place-shots.mjs <before|after> [the folder of playwright-core]`.
+- The Chrome app and the desktop app draw this one page from the same `src/calendar.css`, so a PC shows no difference
+  between them: `docs/CHROME-PARITY.html` says so.
 
 ## Looking at it without Firebase
 

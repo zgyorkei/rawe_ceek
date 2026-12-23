@@ -187,8 +187,10 @@ describe('the style of the credit', () => {
     // the short line: its box is 28 px, the ::after reaches 6 px more each way (40 px), on a phone 32 and 4 (40 px)
     expect(px(rule('.rw .pc.line'), 'min-height') + 12).toBeGreaterThanOrEqual(40);
     expect(px(rule('.rw[data-mode="narrow"] .pc.line'), 'min-height') + 8).toBeGreaterThanOrEqual(40);
-    // a month cell makes room for the mark next to the day number, and a card for its corner
-    expect(px(rule('.rw .hd.cr'), 'padding-right')).toBeGreaterThanOrEqual(18 + 24);
+    // a card makes room for the mark in its corner; a month cell keeps it in the corner beside the flag row, and the
+    // place and the date (RW.PLACE-NAME.UNDER-FLAG: flag, place, date, one under the other) stand clear of it, which
+    // the parity check measures (docs/parity/credit-check.mjs)
     expect(px(rule('.rw .cell.card .hd.cr'), 'padding-right')).toBeGreaterThanOrEqual(40);
+    expect(rule('.rw .hd')).toContain('flex-direction: column');
   });
 });

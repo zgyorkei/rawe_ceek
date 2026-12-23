@@ -49,6 +49,14 @@ Each entry holds the user's words verbatim (a quote is the user's own, never an 
 - Applies to: docs/research/RW.CAL-SYNC.md, section 3; docs/GOOGLE-CALENDAR-SETUP.md; service/sync/google.mjs; service/rawe-ceek-daily.mjs; scripts/google-consent.mjs; src/components/cal/GoogleCal.tsx
 - Status: live
 
+## D-RAWECE-0006: RW.PLACE-NAME.UNDER-FLAG: the place name under the flag and over the date, in every view
+
+- Date: 2026-12-21
+- The user: "on landscape mode in tablet, the event place name (like MEXICO or UNITED STATES) text appears at the right hand side, one letter a line. it should appear under the flag, and over the date text (between the 2), in all views (landscape and portrait)"
+- Decision: A day's header is the flag, then the place (city and country), then the date, one under the other, in every view and at every width; the city stays beside the country where both fit and the country goes under it where they do not; the country wraps between words, never inside one, and a name too wide for its box ends in an ellipsis, its full text kept in the title and the accessible label.
+- Applies to: docs/RW.VIEWS.md, The place under the flag, over the date; src/calendar.css (.rw .hd, .rw .loc); src/components/cal/Bits.tsx (Place)
+- Status: live
+
 ## Left out
 
 Quotes the extractor found that are not the user's own words (a template, an agent's example, a quote of someone else), kept so a re-run does not add them again.
