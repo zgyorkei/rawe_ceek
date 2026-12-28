@@ -5,6 +5,7 @@
 //   --desktop-kit <dir>  the desktop-kit checkout (default DESKTOP_KIT_DIR, else ../desktop-kit)
 //   --pwa-kit <dir>      the pwa-kit checkout (default PWA_KIT_DIR, else ../pwa-kit)
 //   --no-build           packs both as they are built; --no-build=desktop-kit (or pwa-kit) skips one kit's build
+//   --only <kit>         packs that kit alone and leaves the other's tarball as it is (npm run pwa-kit:refresh is --only pwa-kit)
 import { execFileSync, execSync } from 'node:child_process';
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
@@ -15,10 +16,13 @@ const KITS = /** @type {const} */ (['desktop-kit', 'pwa-kit']);
 const given = {};
 /** @type {Set<string>} */
 const noBuild = new Set();
+/** @type {string | undefined} */
+let only;
 const argv = process.argv.slice(2);
 for (let i = 0; i < argv.length; i++) {
   const a = argv[i];
   if (a === '--desktop-kit' || a === '--pwa-kit') given[a.slice(2)] = argv[++i];
+  else if (a === '--only') only = argv[++i];
   else if (a === '--no-build') KITS.forEach((k) => noBuild.add(k));
   else if (a.startsWith('--no-build=')) noBuild.add(a.slice('--no-build='.length));
   else throw new Error(`kits-refresh: unknown argument ${a}`);
@@ -34,12 +38,14 @@ const quote = (a) => (/^[\w./:=@-]+$/.test(a) ? a : `"${a.replace(/"/g, '\\"')}"
 const run = (args, cwd) => (npmCli
   ? execFileSync(process.execPath, [npmCli, ...args], { cwd, stdio: 'inherit' })
   : execSync([process.platform === 'win32' ? 'npm.cmd' : 'npm', ...args].map(quote).join(' '), { cwd, stdio: 'inherit' }));
+if (only !== undefined && !/** @type {readonly string[]} */ (KITS).includes(only)) throw new Error(`kits-refresh: --only takes ${KITS.join(' or ')}, not ${only}`);
 const vendor = join(root, 'vendor');
 mkdirSync(vendor, { recursive: true });
 const pkgPath = join(root, 'package.json');
 const pkg = JSON.parse(readFileSync(pkgPath, 'utf8'));
 
 for (const kit of KITS) {
+  if (only !== undefined && kit !== only) continue;
   const envDir = process.env[kit === 'desktop-kit' ? 'DESKTOP_KIT_DIR' : 'PWA_KIT_DIR'];
   const dir = resolve(given[kit] ?? envDir ?? join(root, '..', kit));
   if (!existsSync(join(dir, 'package.json'))) throw new Error(`kits-refresh: no ${kit} checkout at ${dir}`);

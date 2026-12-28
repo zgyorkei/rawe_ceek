@@ -74,6 +74,14 @@ Each entry holds the user's words verbatim (a quote is the user's own, never an 
 - Applies to: README.md, The font; docs/RW.VIEWS.md, The font; docs/research/RW.FONT.F1-LIKE.html; public/fonts/titillium-web/; src/fonts.css; src/calendar.css (--sans, .rn rules); src/pages/About.tsx (the credit)
 - Status: live
 
+## D-RAWECE-0009: PWA.SERVICE.EXIT.RW: the page connects to the tray's event stream, so the app can come back from Exit
+
+- Date: 2026-12-28
+- The user: "the chrome apps should have an exit (close) option that truly closes them, not just to the tray"
+- Decision: The tray's Exit closes Rawe Ceek for real (icon, timed jobs and windows), and the app returns from it only when a window opens and its page's event stream connects (desktop-kit's README, Exit, point 4), so the page holds that link (src/lib/trayService.ts, called once from src/App.tsx on a PC, pwa-kit 0.8.0 vendored) and the app comes back from an Exit only after the deployed page has it; the icon's count is 0, as the app keeps no count of unseen things
+- Applies to: README.md, The tray's Exit, and the way back; src/lib/trayService.ts; src/App.tsx; test/trayService.test.ts
+- Status: live
+
 ## Left out
 
 Quotes the extractor found that are not the user's own words (a template, an agent's example, a quote of someone else), kept so a re-run does not add them again.

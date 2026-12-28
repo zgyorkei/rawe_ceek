@@ -76,7 +76,8 @@ describe('the icon files', () => {
       if (name.endsWith('.png')) expect(pngHeader(committed), name).toEqual(pngHeader(b));
       else expect(committed.length, name).toBe(b.length);
     }
-  });
+    // seven renders by resvg: about 4 s alone, more beside the other spec files, so not the default 5 s
+  }, 30_000);
 });
 
 describe('the encoders', () => {
@@ -98,7 +99,10 @@ describe('the encoders', () => {
 });
 
 describe('the site serves the icons, not index.html', () => {
-  const vercel = JSON.parse(bytes('vercel.json').toString('utf8')) as { rewrites: { source: string; destination: string }[] };
+  const vercel = JSON.parse(bytes('vercel.json').toString('utf8')) as {
+    rewrites: { source: string; destination: string }[];
+    headers: { source: string; headers: { key: string; value: string }[] }[];
+  };
   const html = bytes('index.html').toString('utf8');
   const paths = [
     '/favicon.ico', '/favicon-32.png', '/apple-touch-icon.png', '/icon.svg', '/icon-192.png', '/icon-512.png',
@@ -117,6 +121,19 @@ describe('the site serves the icons, not index.html', () => {
       expect(at, p).toBeGreaterThan(-1);
       expect(at, p).toBeLessThan(catchAll);
     }
+  });
+
+  it('serves the content-named copies pwa-kit 0.8.0 writes (/app-icons/) ahead of the catch-all too, and as immutable', () => {
+    const catchAll = vercel.rewrites.findIndex((r) => r.destination === '/index.html');
+    const at = vercel.rewrites.findIndex((r) => r.source === '/app-icons/(.*)' && r.destination === '/app-icons/$1');
+    expect(at).toBeGreaterThan(-1);
+    expect(at).toBeLessThan(catchAll);
+    const rule = vercel.headers.find((h) => h.source === '/app-icons/:path*');
+    expect(rule?.headers).toContainEqual({ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' });
+  });
+
+  it('keeps the plain copy of the notification icon in the precache, as the worker names it', () => {
+    expect(bytes('vite.config.ts').toString('utf8')).toContain("keepPlainIcons: ['/icon-192.png']");
   });
 
   it('links the ICO, the SVG and the touch PNG from the page, never the touch icon as an SVG', () => {

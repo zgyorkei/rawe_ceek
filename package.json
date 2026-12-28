@@ -17,6 +17,7 @@
     "app": "tsx scripts/app.mjs",
     "icons": "node scripts/icons.mjs",
     "kits:refresh": "node scripts/kits-refresh.mjs",
+    "pwa-kit:refresh": "node scripts/kits-refresh.mjs --only pwa-kit",
     "google-consent": "node scripts/google-consent.mjs"
   },
   "dependencies": {
@@ -24,7 +25,7 @@
     "dotenv": "^17.2.3",
     "express": "^4.21.2",
     "firebase": "^12.12.1",
-    "pwa-kit": "file:vendor/pwa-kit-0.4.0.tgz",
+    "pwa-kit": "file:vendor/pwa-kit-0.8.0.tgz",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "react-router": "^7.14.2"
