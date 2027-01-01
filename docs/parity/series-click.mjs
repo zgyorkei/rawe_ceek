@@ -228,7 +228,7 @@ try {
       const last = p.locator('.rw .si').last().locator(':scope > button:not(.cal-add)');
       const vh = await p.evaluate(() => window.innerHeight);
       /** @type {{ x: number, y: number, width: number, height: number } | null} */
-      let box = null;
+      let box;
       // a little at a time, as a hand on the wheel does, until the last row is wholly on screen
       for (let i = 0; i < 40; i++) {
         box = await last.boundingBox();
