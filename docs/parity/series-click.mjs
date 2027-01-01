@@ -85,10 +85,15 @@ async function toggleRow(page, act, n = 1) {
   return `hidden (${off.tag || off.cls}) then shown again`;
 }
 
-/** @param {import('playwright-core').BrowserContextOptions} options */
-async function open(options, url = `${BASE}/${DEMO}`) {
+/**
+ * @param {import('playwright-core').BrowserContextOptions} options
+ * @param {string} [url]
+ * @param {boolean} [withSecret] false: a device that never had the feed secret pasted (every new device), where each row's calendar
+ *   button is a disabled button and not a link; this is the state the user reported from ("a disabled icon instead of the pointer")
+ */
+async function open(options, url = `${BASE}/${DEMO}`, withSecret = true) {
   const ctx = await browser.newContext(options);
-  await ctx.addInitScript(() => localStorage.setItem('rw.feedsecret.v1', 'stand-in-secret-for-the-screens-0000'));
+  if (withSecret) await ctx.addInitScript(() => localStorage.setItem('rw.feedsecret.v1', 'stand-in-secret-for-the-screens-0000'));
   const page = await ctx.newPage();
   await page.goto(url).catch(async () => { await page.waitForTimeout(3000); await page.goto(url); });
   await page.waitForSelector('.rw .si', { state: 'attached', timeout: 60_000 });
@@ -250,6 +255,69 @@ try {
   await check('touchscreen PC, off-season clock: tap a series row twice, the row itself shows it', async () => toggleRow(touchPc.page, (b) => b.tap({ timeout: 5000 })));
   await check('touchscreen PC, off-season clock: click a series row twice', async () => toggleRow(touchPc.page, (b) => b.click({ timeout: 5000 }), 3));
   await touchPc.ctx.close();
+
+  // THE CAUSE (the user, 1 Jan 2027: "it click on the whole menu item, shows a disabled icon instead of the mouse pointer"): on a device
+  // that never had the feed secret pasted, a row's calendar button is a disabled <button class="cal-add">, a direct child of the row,
+  // and the row's own rule (.si > button: width 100%, min-height 54px) also matched it, so it lay over the whole row and swallowed
+  // every click. Every check above ran with the secret set (the button is then a link, which that rule does not match).
+  const bare = await open({ viewport: { width: 1400, height: 900 } }, `${BASE}/${DEMO}`, false);
+  const bp = bare.page;
+  await check('no feed secret on this device: the calendar buttons are disabled, and small, at the right end of the row', async () => {
+    const boxes = await bp.evaluate(() => [...document.querySelectorAll('.rw .si')].map((li) => {
+      const add = li.querySelector('.cal-add');
+      const r = add?.getBoundingClientRect();
+      const row = li.getBoundingClientRect();
+      return { tag: add?.tagName, disabled: add instanceof HTMLButtonElement ? add.disabled : null, w: Math.round(r?.width ?? 0), h: Math.round(r?.height ?? 0), rowW: Math.round(row.width) };
+    }));
+    const wrong = boxes.filter((b) => b.tag !== 'BUTTON' || !b.disabled || b.w > 40 || b.h > 40);
+    if (wrong.length) throw new Error(`a disabled calendar button is not 34 x 34 px: ${JSON.stringify(wrong[0])} (the row is ${wrong[0].rowW} px wide)`);
+    return `${boxes.length} disabled calendar buttons, each ${boxes[0].w} x ${boxes[0].h} px in a row ${boxes[0].rowW} px wide`;
+  });
+  await check('no feed secret: the pointer over the row is the row button\'s own, not the not-allowed sign', async () => {
+    const seen = await bp.evaluate(() => [...document.querySelectorAll('.rw .si')].map((li) => {
+      const btn = li.querySelector(':scope > button:not(.cal-add)');
+      if (!btn) return 'no button';
+      const r = btn.getBoundingClientRect();
+      const at = document.elementFromPoint(r.left + Math.min(40, r.width / 3), r.top + r.height / 2);
+      return at && btn.contains(at) ? `ok ${getComputedStyle(at).cursor}` : `covered by ${at?.tagName}.${at?.className} (cursor ${at ? getComputedStyle(at).cursor : ''})`;
+    }));
+    const bad = seen.filter((s) => !s.startsWith('ok') || s.includes('not-allowed'));
+    if (bad.length) throw new Error(`${bad.length} of ${seen.length} rows: ${bad[0]}`);
+    return `${seen.length} rows take the pointer themselves`;
+  });
+  await check('no feed secret, wide rail open: click every row twice', async () => {
+    const n = await bp.locator('.rw .si').count();
+    for (let i = 0; i < n; i++) await toggleRow(bp, (b) => b.click({ timeout: 5000 }), i);
+    return `${n} rows, each hidden and shown again`;
+  });
+  await check('no feed secret, wide rail open: a click at the row\'s own coordinates hides the row', async () => {
+    const btn = bp.locator('.rw .si').nth(1).locator(':scope > button:not(.cal-add)');
+    const box = await btn.boundingBox();
+    if (!box) throw new Error('the row has no box');
+    await bp.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+    await bp.waitForTimeout(150);
+    if ((await btn.getAttribute('aria-pressed')) !== 'false') throw new Error('a click in the middle of the row did not hide it');
+    await bp.mouse.click(box.x + 40, box.y + 8);
+    await bp.waitForTimeout(150);
+    if ((await btn.getAttribute('aria-pressed')) !== 'true') throw new Error('a click near the top left of the row did not show it again');
+    return 'the middle and the top left of the row both take the click';
+  });
+  await check('no feed secret, wide rail folded: click a series row twice', async () => {
+    await bp.locator('.rw .hb').click({ timeout: 5000 });
+    if ((await bp.locator('.rw').getAttribute('data-menu')) !== 'closed') throw new Error('the rail did not fold');
+    return toggleRow(bp, (b) => b.click({ timeout: 5000 }));
+  });
+  await bare.ctx.close();
+
+  const barePhone = await open({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true }, `${BASE}/${DEMO}`, false);
+  await check('no feed secret, phone drawer: tap every series row twice', async () => {
+    await barePhone.page.locator('.rw .hb').tap({ timeout: 5000 });
+    await barePhone.page.waitForTimeout(400);
+    const n = await barePhone.page.locator('.rw .si').count();
+    for (let i = 0; i < n; i++) await toggleRow(barePhone.page, (b) => b.tap({ timeout: 5000 }), i);
+    return `${n} rows, each hidden and shown again`;
+  });
+  await barePhone.ctx.close();
 
   const series = await open({ viewport: { width: 1400, height: 900 } }, `${BASE}/series${DEMO}`);
   await check('the menu of the Series settings page: click a series row twice', async () => toggleRow(series.page, (b) => b.click({ timeout: 5000 })));

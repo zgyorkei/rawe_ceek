@@ -102,9 +102,12 @@
   background: var(--rail); border-right: 1px solid var(--ln); backdrop-filter: var(--glass); -webkit-backdrop-filter: var(--glass); }
 .rw .menu-h { padding: 12px 14px 8px; font: 600 10.5px var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--mut); border-bottom: 1px solid var(--ln); }
 .rw .si { border-bottom: 1px solid var(--ln); }
-.rw .si > button { width: 100%; min-height: 54px; display: grid; grid-template-columns: 66px minmax(0, 1fr); grid-template-areas: "car nm" "car tg"; align-items: center; gap: 0 10px; padding: 6px 12px 6px 9px;
+/* RW.MENU.SERIES-CLICK: these rules are for the row's own button only. A device without the feed secret has the row's calendar
+   button as a disabled <button class="cal-add"> too, a direct child of the row: `.si > button` alone matched it, made it the whole
+   row's size (width 100%, min-height 54px) on top of its absolute position, and it took every click with the not-allowed sign. */
+.rw .si > button:not(.cal-add) { width: 100%; min-height: 54px; display: grid; grid-template-columns: 66px minmax(0, 1fr); grid-template-areas: "car nm" "car tg"; align-items: center; gap: 0 10px; padding: 6px 12px 6px 9px;
   background: transparent; border: 0; border-left: 3px solid color-mix(in srgb, var(--c) var(--bar-p), #888); border-radius: 0; text-align: left; --cc: color-mix(in srgb, var(--c) var(--tone-p), var(--tone)); }
-.rw .si > button:hover { background: var(--pn2); }
+.rw .si > button:not(.cal-add):hover { background: var(--pn2); }
 .rw .si .cw { grid-area: car; display: block; }
 .rw .si .cw img.car { width: 64px; height: auto; filter: var(--car-sat) var(--car-shadow); }
 .rw .si .cd { display: none; }
@@ -116,7 +119,7 @@
 .rw .si.off .nm { color: var(--mut); }
 /* RW.CAL-SYNC: the one-click calendar button at the right of each row, and the panel under the rows */
 .rw .si { position: relative; }
-.rw .si > button { padding-right: 50px; }
+.rw .si > button:not(.cal-add) { padding-right: 50px; }
 .rw .cal-add { position: absolute; top: 11px; right: 8px; z-index: 1; width: 34px; height: 34px; display: grid; place-items: center; padding: 0;
   background: var(--btn-bg); border: 1px solid var(--ln2); border-radius: 3px; color: color-mix(in srgb, var(--c, var(--cy)) var(--tone-p), var(--tone)); }
 .rw .cal-add:hover { border-color: var(--cy); background: color-mix(in srgb, var(--cy) 14%, transparent); }
@@ -168,7 +171,7 @@
 .rw[data-mode="wide"][data-menu="closed"] .menu { width: 66px; }
 .rw[data-mode="wide"][data-menu="closed"] :is(.menu-h, .si .nm, .si .tg) { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .rw[data-mode="wide"][data-menu="closed"] :is(.cls, .menu-f, .cal-add, .cal-sync, .theme, .pages) { display: none; }
-.rw[data-mode="wide"][data-menu="closed"] .si > button { grid-template-columns: 1fr; grid-template-areas: "car" "cd"; justify-items: center; gap: 3px; padding: 8px 2px 7px; min-height: 58px; }
+.rw[data-mode="wide"][data-menu="closed"] .si > button:not(.cal-add) { grid-template-columns: 1fr; grid-template-areas: "car" "cd"; justify-items: center; gap: 3px; padding: 8px 2px 7px; min-height: 58px; }
 .rw[data-mode="wide"][data-menu="closed"] .si .cw img.car { width: 44px; }
 .rw[data-mode="wide"][data-menu="closed"] .si .cd { grid-area: cd; display: block; font: 700 11px var(--sans); letter-spacing: .06em; color: var(--cc); }
 
