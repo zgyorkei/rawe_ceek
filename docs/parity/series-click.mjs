@@ -15,20 +15,29 @@ import { pathToFileURL } from 'node:url';
 
 const ROOT = path.resolve(import.meta.dirname, '../..');
 const PORT = 5299;
-const BASE = `http://127.0.0.1:${PORT}`;
 const args = process.argv.slice(2);
 // --prod: the built site (npm run build first) through vite preview, with its service worker, as the desktop app serves it
 const prod = args.includes('--prod');
+// --url=https://rawe-ceek.vercel.app: the deployed site itself (signed out, so no race data: the menu is there, the calendar shows
+// "Sign in"); nothing is started here and no ?demo is added
+const remote = args.find((a) => a.startsWith('--url='))?.slice('--url='.length);
+const BASE = remote ?? `http://127.0.0.1:${PORT}`;
+const DEMO = remote ? '' : '?demo';
 const pw = args.find((a) => !a.startsWith('--'));
 /** @type {typeof import('playwright-core')} */
 const { chromium } = pw ? await import(pathToFileURL(path.join(pw, 'index.mjs')).href) : await import(/* @vite-ignore */ 'playwright-core');
 process.env.VITE_PUBLIC_ORIGIN ??= 'https://rawe-ceek.example';
-const { createServer, preview } = await import('vite');
 
-const vite = prod
-  ? await preview({ root: ROOT, configFile: path.join(ROOT, 'vite.config.ts'), preview: { host: '127.0.0.1', port: PORT, strictPort: true } })
-  : await createServer({ root: ROOT, configFile: path.join(ROOT, 'vite.config.ts'), server: { host: '127.0.0.1', port: PORT, strictPort: true, hmr: false }, logLevel: 'warn' });
-if ('listen' in vite) await vite.listen();
+/** @type {{ close: () => Promise<void> }} */
+let vite = { close: async () => {} };
+if (!remote) {
+  const { createServer, preview } = await import('vite');
+  const server = prod
+    ? await preview({ root: ROOT, configFile: path.join(ROOT, 'vite.config.ts'), preview: { host: '127.0.0.1', port: PORT, strictPort: true } })
+    : await createServer({ root: ROOT, configFile: path.join(ROOT, 'vite.config.ts'), server: { host: '127.0.0.1', port: PORT, strictPort: true, hmr: false }, logLevel: 'warn' });
+  if ('listen' in server) await server.listen();
+  vite = server;
+}
 const browser = await chromium.launch({ channel: 'msedge', headless: true });
 
 /** @type {{ name: string, ok: boolean, seen: string }[]} */
@@ -77,7 +86,7 @@ async function toggleRow(page, act, n = 1) {
 }
 
 /** @param {import('playwright-core').BrowserContextOptions} options */
-async function open(options, url = `${BASE}/?demo`) {
+async function open(options, url = `${BASE}/${DEMO}`) {
   const ctx = await browser.newContext(options);
   await ctx.addInitScript(() => localStorage.setItem('rw.feedsecret.v1', 'stand-in-secret-for-the-screens-0000'));
   const page = await ctx.newPage();
@@ -101,6 +110,7 @@ try {
     return `${n} rows`;
   });
   await check('wide rail, open: a hidden series leaves the calendar and comes back', async () => {
+    if (remote) return 'skipped: the deployed site shows no race data until someone signs in';
     const pill = () => page.locator('.rw main.view').innerText();
     const all = await pill();
     await page.locator('.rw .si > button').nth(0).click({ timeout: 5000 });
@@ -156,7 +166,92 @@ try {
   });
   await phone.ctx.close();
 
-  const series = await open({ viewport: { width: 1400, height: 900 } }, `${BASE}/series?demo`);
+  // The layout sweep: whatever the window (a laptop at 150 percent scaling is 910 x 512 CSS px, a small Chrome app window,
+  // a phone turned sideways), the element at the centre of each series row must be that row's own button, and the row's
+  // calendar button the element at its own centre. elementFromPoint is the same hit test a real click uses.
+  const SIZES = [[320, 568], [375, 667], [414, 896], [600, 800], [768, 1024], [859, 600], [860, 600], [910, 512], [1024, 600], [1280, 720], [1366, 768], [1600, 900], [1920, 1080]];
+  for (const variant of ['open', 'folded']) {
+    const sweep = await open({ viewport: { width: 1400, height: 900 } });
+    await sweep.page.evaluate((v) => localStorage.setItem('rw.prefs.v1', JSON.stringify({ menuOpen: v === 'open' })), variant);
+    await sweep.page.reload();
+    await sweep.page.waitForSelector('.rw .si', { state: 'attached', timeout: 60_000 });
+    await check(`layout sweep (${variant}): each row's own button is under its centre, ${SIZES.length} window sizes`, async () => {
+      const bad = [];
+      for (const [w, h] of SIZES) {
+        await sweep.page.setViewportSize({ width: w, height: h });
+        await sweep.page.waitForTimeout(250);
+        if ((await sweep.page.locator('.rw').getAttribute('data-mode')) === 'narrow' && (await sweep.page.locator('.rw').getAttribute('data-menu')) !== 'open') {
+          await sweep.page.locator('.rw .hb').click({ timeout: 5000 });
+          await sweep.page.waitForTimeout(350);
+        }
+        const hits = await sweep.page.evaluate(() => {
+          const out = [];
+          for (const li of document.querySelectorAll('.rw .si')) {
+            const btn = li.querySelector(':scope > button:not(.cal-add)');
+            if (!btn) { out.push('no button'); continue; }
+            btn.scrollIntoView({ block: 'center' });
+            const r = btn.getBoundingClientRect();
+            // the left part of the row: the car and the name, clear of the calendar button at its right
+            const at = document.elementFromPoint(r.left + Math.min(40, r.width / 3), r.top + r.height / 2);
+            if (!at || !btn.contains(at)) out.push(`${li.textContent?.slice(0, 16)} covered by ${at ? `${at.tagName}.${at.className}` : 'nothing'}`);
+          }
+          return out;
+        });
+        for (const h1 of hits) bad.push(`${w}x${h}: ${h1}`);
+      }
+      if (bad.length) throw new Error(bad.slice(0, 5).join('; '));
+      return `no row covered at any of ${SIZES.length} sizes`;
+    });
+    await sweep.ctx.close();
+  }
+
+  // A short window (a laptop at 150 percent scaling, the Chrome app's own title bar): the Pages section sits above the series, so
+  // the lower rows are below the fold. The user reaches them only by scrolling the menu with the wheel, then clicks at the
+  // row's own coordinates: no scrollIntoView and no Playwright auto-scroll in between.
+  for (const [w, h] of [[1280, 560], [1024, 480], [910, 512]]) {
+    const short = await open({ viewport: { width: w, height: h } });
+    await check(`short window ${w}x${h}: wheel-scroll the menu, then click the last series row at its own coordinates`, async () => {
+      const p = short.page;
+      if ((await p.locator('.rw').getAttribute('data-mode')) === 'narrow') {
+        await p.locator('.rw .hb').click({ timeout: 5000 });
+        await p.waitForTimeout(400);
+      }
+      const menuBox = await p.locator('.rw .menu').boundingBox();
+      if (!menuBox) throw new Error('the menu has no box');
+      const info = await p.evaluate(() => { const m = document.querySelector('.rw .menu'); return { sh: m?.scrollHeight ?? 0, ch: m?.clientHeight ?? 0, ov: m ? getComputedStyle(m).overflowY : '' }; });
+      await p.mouse.move(menuBox.x + 60, menuBox.y + 120);
+      const last = p.locator('.rw .si').last().locator(':scope > button:not(.cal-add)');
+      const vh = await p.evaluate(() => window.innerHeight);
+      /** @type {{ x: number, y: number, width: number, height: number } | null} */
+      let box = null;
+      // a little at a time, as a hand on the wheel does, until the last row is wholly on screen
+      for (let i = 0; i < 40; i++) {
+        box = await last.boundingBox();
+        if (box && box.y >= 0 && box.y + box.height <= vh) break;
+        await p.mouse.wheel(0, 60);
+        await p.waitForTimeout(60);
+      }
+      await p.waitForTimeout(150);
+      box = await last.boundingBox();
+      const top = await p.evaluate(() => document.querySelector('.rw .menu')?.scrollTop ?? 0);
+      if (!box) throw new Error('the last row has no box');
+      if (box.y < 0 || box.y + box.height > vh) throw new Error(`the last row is not on screen after the wheel (y ${Math.round(box.y)}, height ${Math.round(box.height)}, window ${vh}; menu scrollHeight ${info.sh}, clientHeight ${info.ch}, overflow-y ${info.ov}, scrollTop ${top})`);
+      await p.mouse.click(box.x + 40, box.y + box.height / 2);
+      await p.waitForTimeout(200);
+      if ((await last.getAttribute('aria-pressed')) !== 'false') throw new Error('the click at the row’s coordinates did not hide it');
+      return `reached by the wheel (scrollTop ${top} of ${info.sh - info.ch}), a click hid it`;
+    });
+    await short.ctx.close();
+  }
+
+  // A touchscreen PC: a wide window whose taps are touch events, on the off-season clock of 1 Jan 2027 (the day this was reported:
+  // no round is near, the month is empty), where hiding or showing a series changes nothing in the calendar itself.
+  const touchPc = await open({ viewport: { width: 1280, height: 720 }, hasTouch: true }, `${BASE}/${DEMO ? `${DEMO}&at=2027-01-01T08:00:00Z` : ''}`);
+  await check('touchscreen PC, off-season clock: tap a series row twice, the row itself shows it', async () => toggleRow(touchPc.page, (b) => b.tap({ timeout: 5000 })));
+  await check('touchscreen PC, off-season clock: click a series row twice', async () => toggleRow(touchPc.page, (b) => b.click({ timeout: 5000 }), 3));
+  await touchPc.ctx.close();
+
+  const series = await open({ viewport: { width: 1400, height: 900 } }, `${BASE}/series${DEMO}`);
   await check('the menu of the Series settings page: click a series row twice', async () => toggleRow(series.page, (b) => b.click({ timeout: 5000 })));
   await series.ctx.close();
 } finally {
